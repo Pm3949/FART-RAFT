@@ -14,9 +14,11 @@ signal coin_collected(amount: int)
 @export_group("References")
 @export var raft_path: NodePath
 @export var camera_rig_path: NodePath
+@export var input_provider_path: NodePath
 
 var _raft: RaftController
 var _camera_rig: Node3D
+var _input_provider: PlayerInput
 var _fart_propulsion: FartPropulsion
 var _visual_root: Node3D
 var _left_limb: Node3D
@@ -28,11 +30,6 @@ var _anim_time: float = 0.0
 var _ocean: OceanWaveSystem
 var _respawn_timer: float = 0.0
 var _outcome_state: String = "playing"
-
-# External/mobile touch input overrides (combined with keyboard)
-var _touch_move_vec: Vector2 = Vector2.ZERO
-var _touch_fart_held: bool = false
-var _touch_boost_held: bool = false
 var _touch_jump_queued: bool = false
 
 
@@ -44,6 +41,16 @@ func _ready() -> void:
 
 	if not camera_rig_path.is_empty():
 		_camera_rig = get_node_or_null(camera_rig_path) as Node3D
+
+	if not input_provider_path.is_empty():
+		_input_provider = get_node_or_null(input_provider_path) as PlayerInput
+	if not _input_provider:
+		_input_provider = get_node_or_null(^"PlayerInput") as PlayerInput
+	if not _input_provider:
+		var default_input := LocalPlayerInput.new()
+		default_input.name = "PlayerInput"
+		add_child(default_input)
+		_input_provider = default_input
 
 	_ocean = get_tree().get_first_node_in_group("ocean_system") as OceanWaveSystem
 	_fart_propulsion = get_node_or_null(^"FartPropulsion") as FartPropulsion
@@ -69,8 +76,8 @@ func _physics_process(delta: float) -> void:
 			_respawn_on_raft()
 		return
 
-	var kb_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var input_vec: Vector2 = _touch_move_vec if _touch_move_vec.length_squared() > 0.01 else kb_vec
+	var sampled: PlayerInputData = _input_provider.sample_input(delta) if _input_provider else null
+	var input_vec: Vector2 = sampled.aim if sampled else Vector2.ZERO
 	var move_dir: Vector3 = _get_camera_relative_direction(input_vec)
 
 	# Gravity & jump
@@ -100,15 +107,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_clamp_to_raft_boundary()
 
-	# WASD / Joystick moves character toward that corner AND propels the raft;
-	# Space/Shift or Boost button triggers Boost.
-	var is_moving_input: bool = input_vec.length_squared() > 0.05
-	var wants_propel: bool = is_moving_input or Input.is_action_pressed("fart_propel") or _touch_fart_held
-	var wants_boost: bool = (
-		Input.is_action_pressed("fart_boost")
-		or _touch_boost_held
-		or (is_moving_input and (Input.is_action_pressed("fart_propel") or _touch_fart_held))
-	)
+	var wants_propel: bool = sampled.fart if sampled else false
+	var wants_boost: bool = sampled.boost if sampled else false
 	var thrust_dir: Vector3 = move_dir if move_dir.length_squared() > 0.05 else -global_transform.basis.z
 	var is_propelling: bool = false
 	if _fart_propulsion:
@@ -125,16 +125,36 @@ func _physics_process(delta: float) -> void:
 	_check_water_fall()
 
 
+func set_input_provider(provider: PlayerInput) -> void:
+	if _input_provider and _input_provider.get_parent() == self and _input_provider != provider:
+		_input_provider.queue_free()
+	_input_provider = provider
+	if _input_provider and _input_provider.get_parent() == null:
+		add_child(_input_provider)
+
+
+func get_input_provider() -> PlayerInput:
+	return _input_provider
+
+
 func set_touch_move(vec: Vector2) -> void:
-	_touch_move_vec = vec
+	if _input_provider is LocalPlayerInput:
+		(_input_provider as LocalPlayerInput).set_touch_aim(vec)
 
 
 func set_touch_fart(held: bool) -> void:
-	_touch_fart_held = held
+	if _input_provider is LocalPlayerInput:
+		(_input_provider as LocalPlayerInput).set_touch_fart(held)
 
 
 func set_touch_boost(held: bool) -> void:
-	_touch_boost_held = held
+	if _input_provider is LocalPlayerInput:
+		(_input_provider as LocalPlayerInput).set_touch_boost(held)
+
+
+func trigger_touch_slap() -> void:
+	if _input_provider is LocalPlayerInput:
+		(_input_provider as LocalPlayerInput).trigger_touch_slap()
 
 
 func trigger_touch_jump() -> void:
