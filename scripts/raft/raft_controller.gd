@@ -30,8 +30,12 @@ const RAFT_MODEL_CONFIGS: Dictionary = {
 @export var collision_knockback_boost: float = 1.35
 @export var min_collision_speed_feedback: float = 0.8
 
+const MAX_SEATS: int = 4
+
 var _ocean: OceanWaveSystem
 var _buoyancy_probes: Array[Marker3D] = []
+var _seat_markers: Array[Marker3D] = []
+var _seat_players: Array[Node3D] = [null, null, null, null]
 var _submerged_ratio: float = 0.0
 var _current_speed: float = 0.0
 var _wake_particles: GPUParticles3D
@@ -50,6 +54,12 @@ func _ready() -> void:
 		for child: Node in probes_root.get_children():
 			if child is Marker3D:
 				_buoyancy_probes.append(child)
+
+	var seats_root: Node = get_node_or_null(^"SeatMarkers")
+	if seats_root:
+		for child: Node in seats_root.get_children():
+			if child is Marker3D:
+				_seat_markers.append(child)
 
 	_wake_particles = get_node_or_null(^"WakeSplashParticles") as GPUParticles3D
 	_impact_particles = get_node_or_null(^"ImpactSplashParticles") as GPUParticles3D
@@ -90,6 +100,33 @@ func set_raft_model(raft_id: String) -> void:
 	var model_inst: Node = packed.instantiate()
 	fitter.add_child(model_inst)
 	holder.add_child(fitter)
+
+
+func get_seat_count() -> int:
+	return _seat_markers.size() if not _seat_markers.is_empty() else MAX_SEATS
+
+
+func get_seat_local_position(seat_idx: int) -> Vector3:
+	if seat_idx >= 0 and seat_idx < _seat_markers.size():
+		return _seat_markers[seat_idx].position
+	match clampi(seat_idx, 0, MAX_SEATS - 1):
+		0: return Vector3(-0.95, 0.3, -1.05)
+		1: return Vector3(0.95, 0.3, -1.05)
+		2: return Vector3(-0.95, 0.3, 1.05)
+		_: return Vector3(0.95, 0.3, 1.05)
+
+
+func get_seat_world_position(seat_idx: int) -> Vector3:
+	return to_global(get_seat_local_position(seat_idx))
+
+
+func register_seat_player(seat_idx: int, player: Node3D) -> void:
+	if seat_idx >= 0 and seat_idx < _seat_players.size():
+		_seat_players[seat_idx] = player
+
+
+func get_seat_players() -> Array[Node3D]:
+	return _seat_players
 
 
 func apply_fart_thrust(world_force: Vector3, world_origin: Vector3) -> void:

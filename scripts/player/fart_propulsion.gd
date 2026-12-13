@@ -7,8 +7,10 @@ signal propulsion_state_changed(is_propelling: bool, is_boosting: bool)
 signal gas_accident_triggered()
 
 @export_group("Thrust")
-@export var base_thrust_force: float = 620.0
+@export var base_thrust_force: float = 340.0
 @export var boost_multiplier: float = 1.85
+@export var gas_accident_force: float = 240.0
+@export var gas_accident_torque: float = 180.0
 
 @export_group("Stamina")
 @export var max_stamina: float = 100.0
@@ -62,9 +64,11 @@ func step_propulsion(
 			active_boost = false
 			gas_accident_triggered.emit()
 			if raft:
+				var rand_angle: float = randf() * TAU
+				var rand_dir := Vector3(cos(rand_angle), 0.0, sin(rand_angle))
+				raft.apply_fart_thrust(rand_dir * gas_accident_force, origin_world_pos)
 				var spin_dir: float = 1.0 if randf() > 0.5 else -1.0
-				raft.apply_torque(Vector3.UP * 240.0 * spin_dir)
-				raft.apply_central_impulse(Vector3(randf_range(-1.0, 1.0), 0.2, randf_range(-1.0, 1.0)).normalized() * 85.0)
+				raft.apply_torque(Vector3.UP * gas_accident_torque * spin_dir)
 		elif raft:
 			var force_mag: float = base_thrust_force * (boost_multiplier if active_boost else 1.0)
 			var flat_dir: Vector3 = Vector3(thrust_direction.x, 0.0, thrust_direction.z)

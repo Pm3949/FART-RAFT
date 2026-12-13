@@ -10,6 +10,8 @@ signal coin_collected(amount: int)
 @export var rotation_speed: float = 11.0
 @export var gravity: float = 16.0
 @export var raft_boundary_half_extents: Vector2 = Vector2(1.25, 1.35)
+@export var seat_index: int = -1
+@export var seat_shift_radius: float = 0.24
 
 @export_group("References")
 @export var raft_path: NodePath
@@ -80,7 +82,54 @@ func _physics_process(delta: float) -> void:
 	var input_vec: Vector2 = sampled.aim if sampled else Vector2.ZERO
 	var move_dir: Vector3 = _get_camera_relative_direction(input_vec)
 
-	# Gravity & jump
+	if seat_index >= 0 and _raft:
+		_step_seated_movement(delta, move_dir)
+	else:
+		_step_free_movement(delta, move_dir)
+
+	var wants_propel: bool = sampled.fart if sampled else false
+	var wants_boost: bool = sampled.boost if sampled else false
+	var thrust_dir: Vector3 = move_dir if move_dir.length_squared() > 0.05 else -global_transform.basis.z
+	var thrust_origin: Vector3 = _raft.get_seat_world_position(seat_index) if (seat_index >= 0 and _raft) else global_position
+	var is_propelling: bool = false
+	if _fart_propulsion:
+		is_propelling = _fart_propulsion.step_propulsion(
+			delta,
+			wants_propel,
+			wants_boost,
+			thrust_dir,
+			_raft,
+			thrust_origin
+		)
+
+	_update_procedural_animation(delta, move_dir.length(), is_propelling, not is_on_floor())
+	_check_water_fall()
+
+
+func set_seat(raft: RaftController, new_seat_index: int) -> void:
+	_raft = raft
+	seat_index = new_seat_index
+	if _raft and seat_index >= 0:
+		_raft.register_seat_player(seat_index, self)
+		global_position = _raft.get_seat_world_position(seat_index)
+
+
+func _step_seated_movement(delta: float, move_dir: Vector3) -> void:
+	var seat_local: Vector3 = _raft.get_seat_local_position(seat_index)
+	var shift_local := Vector3.ZERO
+	if move_dir.length_squared() > 0.01:
+		var local_dir: Vector3 = _raft.global_transform.basis.inverse() * move_dir
+		local_dir.y = 0.0
+		shift_local = local_dir.limit_length(1.0) * seat_shift_radius
+		var target_yaw: float = atan2(-move_dir.x, -move_dir.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, rotation_speed * delta)
+	var target_world: Vector3 = _raft.to_global(seat_local + shift_local)
+	global_position = global_position.lerp(target_world, clampf(16.0 * delta, 0.0, 1.0))
+	velocity = _raft.linear_velocity
+	_raft.apply_character_weight(global_position, 14.0)
+
+
+func _step_free_movement(delta: float, move_dir: Vector3) -> void:
 	var wants_jump: bool = Input.is_action_just_pressed("jump") or _touch_jump_queued
 	_touch_jump_queued = false
 	if not is_on_floor():
@@ -88,7 +137,6 @@ func _physics_process(delta: float) -> void:
 	elif wants_jump:
 		velocity.y = jump_velocity
 
-	# Horizontal movement relative to raft platform
 	var platform_vel: Vector3 = Vector3.ZERO
 	if _raft and is_on_floor():
 		var offset: Vector3 = global_position - _raft.global_position
@@ -99,30 +147,12 @@ func _physics_process(delta: float) -> void:
 	velocity.x = platform_vel.x + target_horiz_vel.x
 	velocity.z = platform_vel.z + target_horiz_vel.z
 
-	# Face movement direction smoothly
 	if move_dir.length_squared() > 0.01:
 		var target_yaw: float = atan2(-move_dir.x, -move_dir.z)
 		rotation.y = lerp_angle(rotation.y, target_yaw, rotation_speed * delta)
 
 	move_and_slide()
 	_clamp_to_raft_boundary()
-
-	var wants_propel: bool = sampled.fart if sampled else false
-	var wants_boost: bool = sampled.boost if sampled else false
-	var thrust_dir: Vector3 = move_dir if move_dir.length_squared() > 0.05 else -global_transform.basis.z
-	var is_propelling: bool = false
-	if _fart_propulsion:
-		is_propelling = _fart_propulsion.step_propulsion(
-			delta,
-			wants_propel,
-			wants_boost,
-			thrust_dir,
-			_raft,
-			global_position
-		)
-
-	_update_procedural_animation(delta, move_dir.length(), is_propelling, not is_on_floor())
-	_check_water_fall()
 
 
 func set_input_provider(provider: PlayerInput) -> void:
@@ -283,6 +313,8 @@ func _update_outcome_animation(delta: float) -> void:
 
 
 func _check_water_fall() -> void:
+	if seat_index >= 0:
+		return
 	var water_y: float = _ocean.get_wave_height(global_position) if _ocean else 0.0
 	if global_position.y < water_y - 1.1:
 		_respawn_timer = 0.65
