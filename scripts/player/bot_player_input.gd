@@ -10,15 +10,23 @@ extends PlayerInput
 var _raft: RaftController
 var _fart: FartPropulsion
 var _coordinator: TrackMatchCoordinator
+var _leader_player: PlayerController
 var _resting: bool = false
 var _phase_timer: float = 0.0
 var _phase_offset: float = 0.0
 
 
-func configure(raft: RaftController, fart: FartPropulsion, coordinator: TrackMatchCoordinator, seat_idx: int) -> void:
+func configure(
+	raft: RaftController,
+	fart: FartPropulsion,
+	coordinator: TrackMatchCoordinator,
+	seat_idx: int,
+	leader_player: PlayerController = null
+) -> void:
 	_raft = raft
 	_fart = fart
 	_coordinator = coordinator
+	_leader_player = leader_player
 	_phase_offset = float(seat_idx) * 0.27
 	_phase_timer = _phase_offset
 
@@ -46,6 +54,18 @@ func sample_input(delta: float) -> PlayerInputData:
 		dir_2d = dir_2d.normalized()
 	else:
 		dir_2d = Vector2(0.0, -1.0)
+
+	# If paired with a human leader on the same raft, only assist while the human is active.
+	var leader_active: bool = true
+	if _leader_player and is_instance_valid(_leader_player):
+		var leader_in: PlayerInput = _leader_player.get_input_provider()
+		if leader_in:
+			var l_snap: PlayerInputData = leader_in.get_latest_input()
+			leader_active = l_snap.fart or l_snap.aim.length_squared() > 0.01
+
+	if not leader_active:
+		_snapshot.reset()
+		return _snapshot
 
 	var wants_fart: bool = (not _resting) and in_burst
 	var wants_boost: bool = wants_fart and _fart != null and _fart.stamina > 80.0 and to_target.length() > 14.0

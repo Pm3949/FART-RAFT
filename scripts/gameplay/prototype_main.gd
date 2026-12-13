@@ -238,7 +238,7 @@ func _spawn_bot_crew() -> void:
 		if fart:
 			var col_key: String = BOT_COLORS[seat_idx % BOT_COLORS.size()]
 			fart.set_custom_fart_color(SessionState.FART_COLOR_PRESETS.get(col_key, Color.GREEN))
-		bot_input.configure(_raft, fart, _coordinator, seat_idx)
+		bot_input.configure(_raft, fart, _coordinator, seat_idx, _player)
 		_bot_players.append(bot)
 
 

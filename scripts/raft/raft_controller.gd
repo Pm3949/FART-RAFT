@@ -5,10 +5,10 @@ extends RigidBody3D
 signal raft_collided(impact_speed: float, contact_pos: Vector3)
 
 const RAFT_MODEL_CONFIGS: Dictionary = {
-	"wooden": {"path": "res://assets/models/raft.glb", "isolate": "", "width": 5.4, "bottom_y": -0.45},
-	"flamingo": {"path": "res://assets/models/pool_floatie_flamingo.glb", "isolate": "", "width": 4.2, "bottom_y": -0.24},
-	"shark": {"path": "res://assets/models/shark_floatie.glb", "isolate": "", "width": 4.2, "bottom_y": -0.24},
-	"tube": {"path": "res://assets/models/swimming_pool_floaty_-_tubes.glb", "isolate": "ColorPoolFloat_4", "width": 4.2, "bottom_y": -0.24},
+	"wooden": {"path": "res://assets/models/raft.glb", "isolate": "", "width": 5.4, "bottom_y": -1.10, "seat_y": 0.38},
+	"flamingo": {"path": "res://assets/models/pool_floatie_flamingo.glb", "isolate": "", "width": 4.2, "bottom_y": -0.24, "seat_y": 0.34},
+	"shark": {"path": "res://assets/models/shark_floatie.glb", "isolate": "", "width": 4.2, "bottom_y": -0.24, "seat_y": 0.38},
+	"tube": {"path": "res://assets/models/swimming_pool_floaty_-_tubes.glb", "isolate": "ColorPoolFloat_4", "width": 4.2, "bottom_y": -0.24, "seat_y": 0.32},
 }
 
 @export_group("Buoyancy")
@@ -140,6 +140,10 @@ func set_raft_model(raft_id: String) -> void:
 	var model_inst: Node = packed.instantiate()
 	fitter.add_child(model_inst)
 	holder.add_child(fitter)
+
+	var sy: float = float(cfg.get("seat_y", 0.36))
+	for marker: Marker3D in _seat_markers:
+		marker.position.y = sy
 
 
 func get_seat_count() -> int:
