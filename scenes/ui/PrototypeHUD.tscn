@@ -1,0 +1,289 @@
+[gd_scene load_steps=3 format=3 uid="uid://prototype_hud_scene"]
+
+[ext_resource type="Script" path="res://scripts/ui/prototype_hud.gd" id="1_hud_script"]
+[ext_resource type="PackedScene" uid="uid://mobile_controls_ui" path="res://scenes/ui/MobileControls.tscn" id="2_mobile_controls"]
+
+[node name="PrototypeHUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud_script")
+
+[node name="MobileControls" parent="." instance=ExtResource("2_mobile_controls")]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="TopLeft" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "FART RAFT"
+
+[node name="StaminaRow" type="HBoxContainer" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/TopLeft/StaminaRow"]
+layout_mode = 2
+text = "Fart Stamina:"
+
+[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/TopLeft/StaminaRow"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/TopLeft/StaminaRow"]
+layout_mode = 2
+text = "READY"
+
+[node name="SpeedLabel" type="Label" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+text = "Raft Speed: 0.0 m/s"
+
+[node name="ZoneLabel" type="Label" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+text = "Raft Corner Zone: Center"
+
+[node name="CheckpointLabel" type="Label" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+text = "Checkpoints: 0 / 3"
+
+[node name="CoinsLabel" type="Label" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+text = "Coins: 0"
+
+[node name="TopRight" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="TrackNameLabel" type="Label" parent="MarginContainer/TopRight"]
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 20
+text = "Track 1: Sunny Lagoon Run"
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/TopRight"]
+layout_mode = 2
+horizontal_alignment = 2
+text = "Time: 0.0s"
+
+[node name="TrackButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="Track1Btn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Track 1"
+
+[node name="Track2Btn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Track 2"
+
+[node name="RestartBtn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Restart"
+
+[node name="PauseBtn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Pause"
+
+[node name="CharacterButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="PenguinBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Shiba"
+
+[node name="PigBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Monkey"
+
+[node name="FrogBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Panda"
+
+[node name="CatBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "RedPanda"
+
+[node name="RaftButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="WoodenBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Raft"
+
+[node name="FlamingoBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Flamingo"
+
+[node name="SharkBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Shark"
+
+[node name="TubeBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Tube"
+
+[node name="ControlsHint" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 14
+text = "WASD / Joystick: Move & Steer  |  SPACE / FART / BOOST: Boost  |  E / JUMP: Jump  |  Right-Drag: Orbit"
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -100.0
+offset_right = 220.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="ResultPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ResultTitle" type="Label" parent="ResultPanel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "POPPED!"
+
+[node name="ResultSub" type="Label" parent="ResultPanel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Touched a Needle Wall!"
+
+[node name="Buttons" type="HBoxContainer" parent="ResultPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="RespawnBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Respawn at Checkpoint"
+
+[node name="RetryBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Restart Track"
+
+[node name="NextTrackBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Next Track"
+
+[node name="HomeBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Home"
+
+[node name="PausePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -120.0
+offset_right = 180.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="PausePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PausePanel/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PausePanel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "PAUSED"
+
+[node name="ResumeBtn" type="Button" parent="PausePanel/Margin/VBox"]
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartPauseBtn" type="Button" parent="PausePanel/Margin/VBox"]
+layout_mode = 2
+text = "Restart Track"
+
+[node name="HomePauseBtn" type="Button" parent="PausePanel/Margin/VBox"]
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/Track1Btn" to="." method="_on_track_1_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/Track2Btn" to="." method="_on_track_2_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/RestartBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/PauseBtn" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/HomeBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/ResumeBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/RestartPauseBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/RestartPauseBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/HomePauseBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/PenguinBtn" to="." method="_on_char_penguin_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/PigBtn" to="." method="_on_char_pig_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/FrogBtn" to="." method="_on_char_frog_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/CatBtn" to="." method="_on_char_cat_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/WoodenBtn" to="." method="_on_raft_wooden_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/FlamingoBtn" to="." method="_on_raft_flamingo_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/SharkBtn" to="." method="_on_raft_shark_pressed"]
+[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/TubeBtn" to="." method="_on_raft_tube_pressed"]
+[connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/RespawnBtn" to="." method="_on_respawn_pressed"]
+[connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/RetryBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/NextTrackBtn" to="." method="_on_next_track_pressed"]

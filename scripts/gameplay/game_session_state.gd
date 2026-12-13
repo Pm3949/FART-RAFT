@@ -1,0 +1,114 @@
+class_name SessionState
+extends RefCounted
+## Static session state: player selections, settings and progression.
+## Progress is saved to user:// (the app's private storage on Android) and is
+## loaded automatically the first time this script is touched.
+
+const SAVE_PATH: String = "user://fart_raft_save.cfg"
+const DEFAULT_FART_COLOR_ID: String = "toxic_green"
+
+const FART_COLOR_PRESETS: Dictionary = {
+	"toxic_green": Color(0.55, 0.96, 0.25, 1.0),
+	"bubblegum_pink": Color(1.0, 0.45, 0.78, 1.0),
+	"sunny_gold": Color(1.0, 0.84, 0.22, 1.0),
+	"ocean_cyan": Color(0.25, 0.92, 0.98, 1.0),
+}
+
+static var selected_character_id: String = "shiba"
+static var selected_raft_id: String = "wooden"
+static var selected_fart_color_id: String = DEFAULT_FART_COLOR_ID
+static var selected_track_index: int = 0
+static var selected_mode_id: String = "solo"
+
+static var total_coins: int = 0
+static var total_xp: int = 0
+## track_id (String) -> best finish time in seconds (float)
+static var best_times: Dictionary = {}
+
+static var sfx_enabled: bool = true
+static var show_mobile_controls: bool = true
+static var auto_follow_camera: bool = true
+
+
+## Runs once, when the script is first loaded.
+static func _static_init() -> void:
+	load_data()
+
+
+static func get_selected_fart_color() -> Color:
+	return FART_COLOR_PRESETS.get(selected_fart_color_id, FART_COLOR_PRESETS[DEFAULT_FART_COLOR_ID])
+
+
+## Adds coins + XP for a finished match, saves, and returns the XP earned.
+static func award_match_rewards(coins: int, won: bool) -> int:
+	total_coins += maxi(coins, 0)
+	var earned_xp: int = 50 + coins * 10 + (100 if won else 0)
+	total_xp += earned_xp
+	save_data()
+	return earned_xp
+
+
+## Stores [param seconds] if it beats the saved best. Returns true on a new record.
+static func record_finish_time(track_id: String, seconds: float) -> bool:
+	if track_id.is_empty():
+		return false
+	var previous: float = best_times.get(track_id, INF)
+	if seconds >= previous:
+		return false
+	best_times[track_id] = seconds
+	save_data()
+	return true
+
+
+static func get_best_time(track_id: String) -> float:
+	return best_times.get(track_id, -1.0)
+
+
+static func select_character(id: String) -> void:
+	selected_character_id = id
+	save_data()
+
+
+static func select_raft(id: String) -> void:
+	selected_raft_id = id
+	save_data()
+
+
+static func save_data() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("profile", "total_coins", total_coins)
+	cfg.set_value("profile", "total_xp", total_xp)
+	cfg.set_value("profile", "best_times", best_times)
+	cfg.set_value("selection", "character", selected_character_id)
+	cfg.set_value("selection", "raft", selected_raft_id)
+	cfg.set_value("selection", "fart_color", selected_fart_color_id)
+	cfg.set_value("selection", "track_index", selected_track_index)
+	cfg.set_value("selection", "mode", selected_mode_id)
+	cfg.set_value("settings", "sfx_enabled", sfx_enabled)
+	cfg.set_value("settings", "show_mobile_controls", show_mobile_controls)
+	cfg.set_value("settings", "auto_follow_camera", auto_follow_camera)
+	var err: Error = cfg.save(SAVE_PATH)
+	if err != OK:
+		push_warning("SessionState: could not save progress (error %d)." % err)
+
+
+static func load_data() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return # first launch: keep defaults
+
+	total_coins = maxi(int(cfg.get_value("profile", "total_coins", 0)), 0)
+	total_xp = maxi(int(cfg.get_value("profile", "total_xp", 0)), 0)
+	var saved_times: Variant = cfg.get_value("profile", "best_times", {})
+	best_times = saved_times if saved_times is Dictionary else {}
+
+	selected_character_id = str(cfg.get_value("selection", "character", selected_character_id))
+	selected_raft_id = str(cfg.get_value("selection", "raft", selected_raft_id))
+	var color_id: String = str(cfg.get_value("selection", "fart_color", DEFAULT_FART_COLOR_ID))
+	selected_fart_color_id = color_id if FART_COLOR_PRESETS.has(color_id) else DEFAULT_FART_COLOR_ID
+	selected_track_index = maxi(int(cfg.get_value("selection", "track_index", 0)), 0)
+	selected_mode_id = str(cfg.get_value("selection", "mode", selected_mode_id))
+
+	sfx_enabled = bool(cfg.get_value("settings", "sfx_enabled", true))
+	show_mobile_controls = bool(cfg.get_value("settings", "show_mobile_controls", true))
+	auto_follow_camera = bool(cfg.get_value("settings", "auto_follow_camera", true))

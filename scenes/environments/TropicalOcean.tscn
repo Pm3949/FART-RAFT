@@ -1,0 +1,168 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/physics/ocean_wave_system.gd" id="1_ocean_script"]
+[ext_resource type="Shader" path="res://assets/shaders/stylized_ocean.gdshader" id="2_ocean_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ocean"]
+render_priority = 0
+shader = ExtResource("2_ocean_shader")
+shader_parameter/u_time = 0.0
+shader_parameter/u_amp_1 = 0.28
+shader_parameter/u_freq_1 = 0.18
+shader_parameter/u_speed_1 = 1.35
+shader_parameter/u_dir_1 = Vector2(0.9438, 0.3303)
+shader_parameter/u_amp_2 = 0.16
+shader_parameter/u_freq_2 = 0.31
+shader_parameter/u_speed_2 = 1.9
+shader_parameter/u_dir_2 = Vector2(-0.4511, 0.8924)
+shader_parameter/u_shallow_color = Color(0.08, 0.72, 0.82, 1)
+shader_parameter/u_deep_color = Color(0.02, 0.32, 0.62, 1)
+shader_parameter/u_foam_color = Color(0.92, 0.98, 1, 1)
+shader_parameter/u_foam_threshold = 0.24
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ocean"]
+material = SubResource("ShaderMaterial_ocean")
+size = Vector2(240, 240)
+subdivide_width = 96
+subdivide_depth = 96
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tropical"]
+sky_top_color = Color(0.18, 0.62, 0.96, 1)
+sky_horizon_color = Color(0.65, 0.89, 0.98, 1)
+ground_bottom_color = Color(0.03, 0.3, 0.58, 1)
+ground_horizon_color = Color(0.55, 0.84, 0.95, 1)
+sun_angle_max = 35.0
+
+[sub_resource type="Sky" id="Sky_tropical"]
+sky_material = SubResource("ProceduralSkyMaterial_tropical")
+
+[sub_resource type="Environment" id="Environment_tropical"]
+background_mode = 2
+sky = SubResource("Sky_tropical")
+ambient_light_source = 3
+ambient_light_color = Color(0.78, 0.9, 1, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.65, 0.88, 0.97, 1)
+fog_density = 0.0025
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sand"]
+albedo_color = Color(0.95, 0.85, 0.55, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_island_sand"]
+material = SubResource("StandardMaterial3D_sand")
+top_radius = 9.0
+bottom_radius = 14.0
+height = 3.2
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.24, 0.74, 0.34, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_island_hill"]
+material = SubResource("StandardMaterial3D_grass")
+radius = 6.5
+height = 5.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock"]
+albedo_color = Color(0.45, 0.48, 0.52, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_rock"]
+material = SubResource("StandardMaterial3D_rock")
+radius = 2.6
+height = 4.0
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rock"]
+radius = 2.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trunk"]
+albedo_color = Color(0.52, 0.35, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+material = SubResource("StandardMaterial3D_trunk")
+top_radius = 0.28
+bottom_radius = 0.45
+height = 5.5
+radial_segments = 8
+
+[node name="TropicalOcean" type="Node3D"]
+script = ExtResource("1_ocean_script")
+
+[node name="OceanMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_ocean")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tropical")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 25, 0)
+light_color = Color(1, 0.97, 0.88, 1)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="Scenery" type="Node3D" parent="."]
+
+[node name="IslandNorthWest" type="Node3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -0.4, -45)
+
+[node name="Sand" type="MeshInstance3D" parent="Scenery/IslandNorthWest"]
+mesh = SubResource("CylinderMesh_island_sand")
+
+[node name="Hill" type="MeshInstance3D" parent="Scenery/IslandNorthWest"]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("SphereMesh_island_hill")
+
+[node name="PalmTrunk" type="MeshInstance3D" parent="Scenery/IslandNorthWest"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 1.5, 4.6, 0.5)
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="PalmCrown" type="MeshInstance3D" parent="Scenery/IslandNorthWest"]
+transform = Transform3D(0.65, 0, 0, 0, 0.35, 0, 0, 0, 0.65, 2.3, 7.2, 0.5)
+mesh = SubResource("SphereMesh_island_hill")
+
+[node name="IslandEast" type="Node3D" parent="Scenery"]
+transform = Transform3D(1.3, 0, 0, 0, 1.2, 0, 0, 0, 1.3, 48, -0.5, -28)
+
+[node name="Sand" type="MeshInstance3D" parent="Scenery/IslandEast"]
+mesh = SubResource("CylinderMesh_island_sand")
+
+[node name="Hill" type="MeshInstance3D" parent="Scenery/IslandEast"]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1, -1.2, 1.7, 0.8)
+mesh = SubResource("SphereMesh_island_hill")
+
+[node name="SeaRock1" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 18, 0.2, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/SeaRock1"]
+mesh = SubResource("SphereMesh_rock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/SeaRock1"]
+shape = SubResource("SphereShape3D_rock")
+
+[node name="SeaRock2" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -20, 0.1, -16)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/SeaRock2"]
+mesh = SubResource("SphereMesh_rock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/SeaRock2"]
+shape = SubResource("SphereShape3D_rock")
+
+[node name="SeaRock3" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -38, 0.3, -84)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/SeaRock3"]
+mesh = SubResource("SphereMesh_rock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/SeaRock3"]
+shape = SubResource("SphereShape3D_rock")

@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3 uid="uid://main_prototype_scene"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/prototype_main.gd" id="1_main_script"]
+[ext_resource type="PackedScene" uid="uid://tropical_ocean_env" path="res://scenes/environments/TropicalOcean.tscn" id="2_ocean"]
+[ext_resource type="PackedScene" uid="uid://wooden_raft_scene" path="res://scenes/raft/Raft.tscn" id="3_raft"]
+[ext_resource type="PackedScene" uid="uid://penguin_character_scene" path="res://scenes/characters/PenguinCharacter.tscn" id="4_penguin"]
+[ext_resource type="Script" path="res://scripts/camera/third_person_camera.gd" id="5_cam_script"]
+[ext_resource type="PackedScene" uid="uid://prototype_hud_scene" path="res://scenes/ui/PrototypeHUD.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/gameplay/track_match_coordinator.gd" id="7_coord_script"]
+[ext_resource type="Script" path="res://scripts/gameplay/game_audio_controller.gd" id="8_audio_script"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main_script")
+
+[node name="TropicalOcean" parent="." instance=ExtResource("2_ocean")]
+
+[node name="TrackContainer" type="Node3D" parent="."]
+
+[node name="Raft" parent="." instance=ExtResource("3_raft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="PenguinCharacter" parent="." instance=ExtResource("4_penguin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+script = ExtResource("5_cam_script")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
+current = true
+fov = 62.0
+far = 350.0
+
+[node name="TrackMatchCoordinator" type="Node" parent="."]
+script = ExtResource("7_coord_script")
+track_container_path = NodePath("../TrackContainer")
+raft_path = NodePath("../Raft")
+player_path = NodePath("../PenguinCharacter")
+
+[node name="GameAudioController" type="Node" parent="."]
+script = ExtResource("8_audio_script")
+
+[node name="PrototypeHUD" parent="." instance=ExtResource("6_hud")]

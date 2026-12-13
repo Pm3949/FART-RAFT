@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/track_definition.gd" id="1_def"]
+[ext_resource type="PackedScene" uid="uid://track_02_spiky_rapids" path="res://scenes/tracks/Track02_SpikyRapids.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_def")
+track_id = "track_02"
+track_name = "Track 2: Spiky Rapids Gauntlet"
+subtitle = "Tight bends, center needle divider, 4 checkpoints!"
+track_scene = ExtResource("2_scene")
+spawn_position = Vector3(0, 0.55, 0)
+spawn_rotation_y = 0.0

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://track_checkpoint"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/track_checkpoint.gd" id="1_cp_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cp"]
+size = Vector3(14.0, 5.0, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
+albedo_color = Color(0.95, 0.86, 0.3, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+material = SubResource("StandardMaterial3D_pillar")
+top_radius = 0.35
+bottom_radius = 0.45
+height = 5.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(0.2, 0.85, 1, 0.85)
+emission_enabled = true
+emission = Color(0.1, 0.7, 0.95, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_arch"]
+material = SubResource("StandardMaterial3D_ring")
+size = Vector3(13.6, 0.55, 0.55)
+
+[node name="TrackCheckpoint" type="Area3D" groups=["checkpoint"]]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_cp_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_cp")
+
+[node name="PillarLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 2.0, 0)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="PillarRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 2.0, 0)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="ArchRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
+mesh = SubResource("BoxMesh_arch")

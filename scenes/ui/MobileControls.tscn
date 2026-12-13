@@ -1,0 +1,171 @@
+[gd_scene load_steps=9 format=3 uid="uid://mobile_controls_ui"]
+
+[ext_resource type="Script" path="res://scripts/ui/mobile_controls.gd" id="1_mobile_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_base"]
+bg_color = Color(0.08, 0.2, 0.32, 0.42)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7, 0.94, 1, 0.65)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_right = 80
+corner_radius_bottom_left = 80
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_knob"]
+bg_color = Color(0.32, 0.92, 0.98, 0.85)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fart_btn"]
+bg_color = Color(0.32, 0.82, 0.24, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88, 1, 0.68, 0.95)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fart_pressed"]
+bg_color = Color(0.22, 0.64, 0.16, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 0.75, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boost_btn"]
+bg_color = Color(0.98, 0.68, 0.14, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.65, 0.95)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jump_btn"]
+bg_color = Color(0.18, 0.66, 0.96, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.75, 0.94, 1, 0.95)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[node name="MobileControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mobile_script")
+
+[node name="JoystickArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -210.0
+offset_right = 210.0
+offset_bottom = -28.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JoystickBase" type="Panel" parent="JoystickArea"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -74.0
+offset_right = 74.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_base")
+
+[node name="JoystickKnob" type="Panel" parent="JoystickArea/JoystickBase"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 46.0
+offset_right = 102.0
+offset_bottom = 102.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_knob")
+
+[node name="ActionButtons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -225.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="FartButton" type="Button" parent="ActionButtons"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 74.0
+offset_right = 244.0
+offset_bottom = 186.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_fart_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fart_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fart_btn")
+text = "FART"
+
+[node name="BoostButton" type="Button" parent="ActionButtons"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 104.0
+offset_right = 116.0
+offset_bottom = 186.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_boost_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_boost_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_boost_btn")
+text = "BOOST"
+
+[node name="JumpButton" type="Button" parent="ActionButtons"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = -12.0
+offset_right = 224.0
+offset_bottom = 64.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_jump_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jump_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jump_btn")
+text = "JUMP"

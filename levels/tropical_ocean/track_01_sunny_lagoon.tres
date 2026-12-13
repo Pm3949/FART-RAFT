@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/track_definition.gd" id="1_def"]
+[ext_resource type="PackedScene" uid="uid://track_01_sunny_lagoon" path="res://scenes/tracks/Track01_SunnyLagoon.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_def")
+track_id = "track_01"
+track_name = "Track 1: Sunny Lagoon Run"
+subtitle = "Wide curves, 3 checkpoints, dodge the needle walls!"
+track_scene = ExtResource("2_scene")
+spawn_position = Vector3(0, 0.55, 0)
+spawn_rotation_y = 0.0

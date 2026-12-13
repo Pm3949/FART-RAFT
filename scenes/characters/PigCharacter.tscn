@@ -1,0 +1,183 @@
+[gd_scene load_steps=16 format=3 uid="uid://pig_character_scene"]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_script"]
+[ext_resource type="Script" path="res://scripts/player/fart_propulsion.gd" id="2_fart_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pig"]
+radius = 0.37
+height = 1.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pig_pink"]
+albedo_color = Color(0.98, 0.64, 0.72, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pig_snout"]
+albedo_color = Color(0.94, 0.45, 0.56, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pig_dark"]
+albedo_color = Color(0.16, 0.1, 0.12, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_white"]
+albedo_color = Color(0.98, 0.98, 0.99, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_body"]
+material = SubResource("StandardMaterial3D_pig_pink")
+radius = 0.38
+height = 0.78
+radial_segments = 16
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_snout"]
+material = SubResource("StandardMaterial3D_pig_snout")
+top_radius = 0.13
+bottom_radius = 0.15
+height = 0.14
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = SubResource("StandardMaterial3D_eye_white")
+radius = 0.07
+height = 0.14
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_pupil"]
+material = SubResource("StandardMaterial3D_pig_dark")
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_ear"]
+material = SubResource("StandardMaterial3D_pig_snout")
+size = Vector3(0.18, 0.22, 0.08)
+
+[sub_resource type="SphereMesh" id="SphereMesh_arm"]
+material = SubResource("StandardMaterial3D_pig_pink")
+radius = 0.13
+height = 0.36
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_foot"]
+material = SubResource("StandardMaterial3D_pig_snout")
+radius = 0.12
+height = 0.18
+radial_segments = 10
+rings = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_tail"]
+material = SubResource("StandardMaterial3D_pig_snout")
+inner_radius = 0.05
+outer_radius = 0.1
+rings = 10
+ring_segments = 6
+
+[sub_resource type="Gradient" id="Gradient_fart_colors"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(1, 0.94, 0.28, 0.95, 0.45, 0.95, 0.25, 0.9, 0.25, 0.85, 0.65, 0.65, 0.75, 1, 0.85, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fart_colors"]
+gradient = SubResource("Gradient_fart_colors")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fart"]
+direction = Vector3(0, 0.25, 1)
+spread = 32.0
+initial_velocity_min = 2.5
+initial_velocity_max = 4.8
+gravity = Vector3(0, 1.6, 0)
+scale_min = 0.35
+scale_max = 0.75
+color_ramp = SubResource("GradientTexture1D_fart_colors")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fart_cloud"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_fart_puff"]
+material = SubResource("StandardMaterial3D_fart_cloud")
+radius = 0.32
+height = 0.64
+radial_segments = 8
+rings = 6
+
+[node name="PigCharacter" type="CharacterBody3D" groups=["player"]]
+collision_layer = 4
+collision_mask = 3
+floor_snap_length = 0.35
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("CapsuleShape3D_pig")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.05, 0, 0.54, 0)
+mesh = SubResource("SphereMesh_body")
+
+[node name="Snout" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.05, -0.38)
+mesh = SubResource("CylinderMesh_snout")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.14, 0.22, -0.28)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="VisualRoot/Body/EyeLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+mesh = SubResource("SphereMesh_pupil")
+
+[node name="EyeRight" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.14, 0.22, -0.28)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="VisualRoot/Body/EyeRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+mesh = SubResource("SphereMesh_pupil")
+
+[node name="EarLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, -0.24, 0.34, -0.08)
+mesh = SubResource("PrismMesh_ear")
+
+[node name="EarRight" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.24, 0.34, -0.08)
+mesh = SubResource("PrismMesh_ear")
+
+[node name="LeftArm" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 0.85, -0.38, -0.02, 0)
+mesh = SubResource("SphereMesh_arm")
+
+[node name="RightArm" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 0.85, 0.38, -0.02, 0)
+mesh = SubResource("SphereMesh_arm")
+
+[node name="Tail" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.04, 0.42)
+mesh = SubResource("TorusMesh_tail")
+
+[node name="LeftFoot" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1.25, -0.15, 0.08, -0.04)
+mesh = SubResource("SphereMesh_foot")
+
+[node name="RightFoot" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1.25, 0.15, 0.08, -0.04)
+mesh = SubResource("SphereMesh_foot")
+
+[node name="FartPropulsion" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.38)
+script = ExtResource("2_fart_script")
+
+[node name="FartCloudParticles" type="GPUParticles3D" parent="FartPropulsion"]
+emitting = false
+amount = 24
+lifetime = 0.65
+local_coords = false
+process_material = SubResource("ParticleProcessMaterial_fart")
+draw_pass_1 = SubResource("SphereMesh_fart_puff")
