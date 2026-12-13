@@ -70,12 +70,23 @@ func _show_panel(target: Control) -> void:
 
 func _refresh_labels() -> void:
 	_profile_label.text = "Coins: %d   |   XP: %d" % [SessionState.total_coins, SessionState.total_xp]
-	var track_name: String = "Sunny Lagoon" if SessionState.selected_track_index == 0 else "Spiky Rapids"
+	var track_names: PackedStringArray = ["Sunny Lagoon", "Spiky Rapids", "Vortex Gauntlet"]
+	var track_name: String = track_names[clampi(SessionState.selected_track_index, 0, track_names.size() - 1)]
 	var mode_name: String = SessionState.selected_mode_id.capitalize().replace("_", " ")
-	_selected_summary.text = "%s  •  %s Raft  •  %s" % [
+	var best_t1: float = SessionState.get_best_time("track_01")
+	var best_t2: float = SessionState.get_best_time("track_02")
+	var best_t3: float = SessionState.get_best_time("track_03")
+	var lb_str: String = "Best: T1 %s | T2 %s | T3 %s" % [
+		("%.1fs" % best_t1) if best_t1 > 0.0 else "--",
+		("%.1fs" % best_t2) if best_t2 > 0.0 else "--",
+		("%.1fs" % best_t3) if best_t3 > 0.0 else "--",
+	]
+	_selected_summary.text = "%s • %s • %s (%s)\n%s" % [
 		SessionState.selected_character_id.capitalize().replace("_", " "),
 		SessionState.selected_raft_id.capitalize(),
 		track_name,
+		SessionState.difficulty_id.capitalize(),
+		lb_str,
 	]
 	_char_bio_label.text = CHARACTER_BIOS.get(SessionState.selected_character_id, "")
 	_fart_color_label.text = "Fart Cloud Style: %s" % SessionState.selected_fart_color_id.capitalize().replace("_", " ")
@@ -154,3 +165,19 @@ func _on_mobile_toggled(toggled: bool) -> void:
 
 func _on_auto_cam_toggled(toggled: bool) -> void:
 	SessionState.auto_follow_camera = toggled
+
+
+func _on_select_difficulty(diff_id: String) -> void:
+	SessionState.difficulty_id = diff_id
+	SessionState.save_data()
+	_refresh_labels()
+
+
+func _on_select_graphics(quality: String) -> void:
+	SessionState.graphics_quality = quality
+	SessionState.save_data()
+
+
+func _on_select_cosmetic(item_id: String, cost: int, is_hat: bool) -> void:
+	SessionState.unlock_or_equip_cosmetic(item_id, cost, is_hat)
+	_refresh_labels()

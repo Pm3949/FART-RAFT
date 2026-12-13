@@ -55,7 +55,8 @@ func step_propulsion(
 	var active_boost: bool = can_propel and wants_boost
 
 	if can_propel:
-		var drain_rate: float = boost_drain_per_sec if active_boost else stamina_drain_per_sec
+		var drain_mult: float = SessionState.get_difficulty_drain_multiplier()
+		var drain_rate: float = (boost_drain_per_sec if active_boost else stamina_drain_per_sec) * drain_mult
 		stamina = maxf(0.0, stamina - drain_rate * delta)
 		_regen_timer = regen_delay
 		if stamina <= 0.01:
@@ -70,7 +71,8 @@ func step_propulsion(
 				var spin_dir: float = 1.0 if randf() > 0.5 else -1.0
 				raft.apply_torque(Vector3.UP * gas_accident_torque * spin_dir)
 		elif raft:
-			var force_mag: float = base_thrust_force * (boost_multiplier if active_boost else 1.0)
+			var thrust_mult: float = SessionState.get_difficulty_thrust_multiplier()
+			var force_mag: float = base_thrust_force * thrust_mult * (boost_multiplier if active_boost else 1.0)
 			var flat_dir: Vector3 = Vector3(thrust_direction.x, 0.0, thrust_direction.z)
 			if flat_dir.length_squared() > 0.001:
 				flat_dir = flat_dir.normalized()

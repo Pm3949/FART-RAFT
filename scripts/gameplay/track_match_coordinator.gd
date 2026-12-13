@@ -13,6 +13,7 @@ enum MatchState { PLAYING, FAILED, WON }
 const DEFAULT_TRACK_PATHS: PackedStringArray = [
 	"res://levels/tropical_ocean/track_01_sunny_lagoon.tres",
 	"res://levels/tropical_ocean/track_02_spiky_rapids.tres",
+	"res://levels/tropical_ocean/track_03_vortex_gauntlet.tres",
 ]
 const RESPAWN_HEIGHT: float = 0.55
 const PLAYER_SPAWN_HEIGHT: float = 0.65

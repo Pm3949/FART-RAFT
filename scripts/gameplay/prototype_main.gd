@@ -25,6 +25,7 @@ const OCEAN_GROUP: StringName = &"ocean_system"
 @onready var _hud: CanvasLayer = $PrototypeHUD
 
 var _bot_players: Array[PlayerController] = []
+var _rival_rafts: Array[RaftController] = []
 var _net_peer_inputs: Dictionary = {} # peer_id -> NetworkPlayerInput
 var _client_local_input: LocalPlayerInput
 
@@ -112,6 +113,8 @@ func _setup_multiplayer_or_solo() -> void:
 	var net := get_node_or_null("/root/NetworkManager")
 	if not net or not net.is_multiplayer_active:
 		_spawn_bot_crew()
+		if SessionState.selected_mode_id == "raft_rumble":
+			_spawn_rival_team_rafts(1)
 		return
 
 	if net.is_host:
@@ -239,10 +242,49 @@ func _spawn_bot_crew() -> void:
 		_bot_players.append(bot)
 
 
+func _spawn_rival_team_rafts(rival_count: int) -> void:
+	for r: RaftController in _rival_rafts:
+		if is_instance_valid(r):
+			r.queue_free()
+	_rival_rafts.clear()
+	var raft_scene: PackedScene = load("res://scenes/raft/Raft.tscn")
+	if not raft_scene or not _raft:
+		return
+	var rival_models: PackedStringArray = ["flamingo", "shark", "tube"]
+	for idx: int in range(rival_count):
+		var rival := raft_scene.instantiate() as RaftController
+		rival.remove_from_group("raft")
+		rival.add_to_group("rival_raft")
+		add_child(rival)
+		rival.set_ocean_system(_ocean)
+		rival.set_raft_model(rival_models[idx % rival_models.size()])
+		rival.global_position = _raft.global_position + Vector3(4.8 * float(idx + 1), 0.0, 0.0)
+		_rival_rafts.append(rival)
+		for seat_idx: int in range(rival.get_seat_count()):
+			var cid: String = BOT_ROSTER[(seat_idx + idx + 1) % BOT_ROSTER.size()]
+			var p := (load(CHARACTER_SCENES[cid]) as PackedScene).instantiate() as PlayerController
+			var bot_in := BotPlayerInput.new()
+			p.set_input_provider(bot_in)
+			add_child(p)
+			p.set_raft(rival)
+			p.set_seat(rival, seat_idx)
+			bot_in.configure(rival, p.get_fart_propulsion(), _coordinator, seat_idx)
+			_bot_players.append(p)
+
+
 func _setup_ocean_and_raft() -> void:
 	if _ocean:
 		_ocean.add_to_group(OCEAN_GROUP)
 		_ocean.follow_target = _raft
+		var sun := _ocean.get_node_or_null(^"SunLight") as DirectionalLight3D
+		if sun:
+			sun.shadow_enabled = SessionState.graphics_quality != "low"
+	var vp := get_viewport()
+	if vp:
+		match SessionState.graphics_quality:
+			"low": vp.scaling_3d_scale = 0.75
+			"high": vp.scaling_3d_scale = 1.0
+			_: vp.scaling_3d_scale = 0.9
 	if _raft and _ocean:
 		_raft.set_ocean_system(_ocean)
 		_raft.set_raft_model(SessionState.selected_raft_id)
@@ -272,6 +314,14 @@ func _bind_active_player(player: PlayerController) -> void:
 		return
 	player.set_raft(_raft)
 	player.set_camera_rig(_camera_rig)
+	var visual_root: Node3D = player.get_node_or_null(^"VisualRoot") as Node3D
+	if visual_root:
+		var cos := visual_root.get_node_or_null(^"CharacterCosmetics") as CharacterCosmetics
+		if not cos:
+			cos = CharacterCosmetics.new()
+			cos.name = "CharacterCosmetics"
+			visual_root.add_child(cos)
+		cos.apply_cosmetics(SessionState.selected_hat_id, SessionState.selected_glasses_id)
 	var fart: FartPropulsion = player.get_fart_propulsion()
 	if not fart:
 		return

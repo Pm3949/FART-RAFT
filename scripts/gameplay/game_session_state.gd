@@ -19,6 +19,11 @@ static var selected_raft_id: String = "wooden"
 static var selected_fart_color_id: String = DEFAULT_FART_COLOR_ID
 static var selected_track_index: int = 0
 static var selected_mode_id: String = "solo"
+static var difficulty_id: String = "normal" # "easy", "normal", "hard"
+static var graphics_quality: String = "medium" # "low", "medium", "high"
+static var selected_hat_id: String = "none"
+static var selected_glasses_id: String = "none"
+static var unlocked_cosmetics: Array[String] = ["none"]
 
 static var total_coins: int = 0
 static var total_xp: int = 0
@@ -37,6 +42,41 @@ static func _static_init() -> void:
 
 static func get_selected_fart_color() -> Color:
 	return FART_COLOR_PRESETS.get(selected_fart_color_id, FART_COLOR_PRESETS[DEFAULT_FART_COLOR_ID])
+
+
+static func get_difficulty_thrust_multiplier() -> float:
+	match difficulty_id:
+		"easy": return 1.2
+		"hard": return 0.9
+		_: return 1.0
+
+
+static func get_difficulty_drain_multiplier() -> float:
+	match difficulty_id:
+		"easy": return 0.75
+		"hard": return 1.25
+		_: return 1.0
+
+
+static func get_difficulty_hazard_multiplier() -> float:
+	match difficulty_id:
+		"easy": return 0.75
+		"hard": return 1.4
+		_: return 1.0
+
+
+static func unlock_or_equip_cosmetic(item_id: String, cost: int, is_hat: bool) -> bool:
+	if not unlocked_cosmetics.has(item_id):
+		if total_coins < cost:
+			return false
+		total_coins -= cost
+		unlocked_cosmetics.append(item_id)
+	if is_hat:
+		selected_hat_id = item_id
+	else:
+		selected_glasses_id = item_id
+	save_data()
+	return true
 
 
 ## Adds coins + XP for a finished match, saves, and returns the XP earned.

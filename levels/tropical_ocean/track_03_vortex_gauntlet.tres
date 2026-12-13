@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/track_definition.gd" id="1_def"]
+[ext_resource type="PackedScene" uid="uid://track_03_vortex_gauntlet" path="res://scenes/tracks/Track03_VortexGauntlet.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_def")
+track_id = "track_03"
+track_name = "Track 3: Vortex Needle Gauntlet"
+subtitle = "Moving needle walls, whirlpools, 4 checkpoints!"
+track_scene = ExtResource("2_scene")
+spawn_position = Vector3(0.5, 0.55, 0)
+spawn_rotation_y = 0.0

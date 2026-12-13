@@ -283,12 +283,37 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
 text = "Solo Practice — Track 1: Sunny Lagoon"
 
 [node name="Track2SoloBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(380, 52)
+custom_minimum_size = Vector2(380, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
 text = "Solo Practice — Track 2: Spiky Rapids"
+
+[node name="Track3SoloBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
+custom_minimum_size = Vector2(380, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
+text = "Solo Practice — Track 3: Vortex Gauntlet"
+
+[node name="DiffRow" type="HBoxContainer" parent="SafeMargin/CenterArea/ModePanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="EasyBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox/DiffRow"]
+layout_mode = 2
+text = "Easy"
+
+[node name="NormalBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox/DiffRow"]
+layout_mode = 2
+text = "Normal"
+
+[node name="HardBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox/DiffRow"]
+layout_mode = 2
+text = "Hard"
 
 [node name="TeamSurvivalBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
 custom_minimum_size = Vector2(380, 48)
@@ -476,6 +501,23 @@ layout_mode = 2
 button_pressed = true
 text = "Auto-Follow Camera"
 
+[node name="GraphicsRow" type="HBoxContainer" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="LowBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow"]
+layout_mode = 2
+text = "Low GFX"
+
+[node name="MedBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow"]
+layout_mode = 2
+text = "Medium GFX"
+
+[node name="HighBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow"]
+layout_mode = 2
+text = "High GFX"
+
 [node name="BackBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
@@ -490,6 +532,13 @@ text = "Back"
 [connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/SettingsBtn" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/Track1SoloBtn" to="." method="_on_select_track" binds= [0, "solo"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/Track2SoloBtn" to="." method="_on_select_track" binds= [1, "solo"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/Track3SoloBtn" to="." method="_on_select_track" binds= [2, "solo"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/DiffRow/EasyBtn" to="." method="_on_select_difficulty" binds= ["easy"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/DiffRow/NormalBtn" to="." method="_on_select_difficulty" binds= ["normal"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/DiffRow/HardBtn" to="." method="_on_select_difficulty" binds= ["hard"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow/LowBtn" to="." method="_on_select_graphics" binds= ["low"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow/MedBtn" to="." method="_on_select_graphics" binds= ["medium"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow/HighBtn" to="." method="_on_select_graphics" binds= ["high"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/TeamSurvivalBtn" to="." method="_on_select_track" binds= [0, "team_survival"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/RaftRumbleBtn" to="." method="_on_select_track" binds= [1, "raft_rumble"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/BackBtn" to="." method="_on_back_home_pressed"]
