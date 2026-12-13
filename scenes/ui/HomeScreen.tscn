@@ -346,13 +346,13 @@ text = "Monkey"
 custom_minimum_size = Vector2(92, 46)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Panda"
+text = "Penguin"
 
 [node name="CatBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow"]
 custom_minimum_size = Vector2(96, 46)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Red Panda"
+text = "Frog"
 
 [node name="CharBioLabel" type="Label" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
 layout_mode = 2
@@ -484,8 +484,8 @@ text = "Back"
 [connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/BackBtn" to="." method="_on_back_home_pressed"]
 [connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/PenguinBtn" to="." method="_on_select_character" binds= ["shiba"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/PigBtn" to="." method="_on_select_character" binds= ["monkey"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/FrogBtn" to="." method="_on_select_character" binds= ["panda"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/CatBtn" to="." method="_on_select_character" binds= ["red_panda"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/FrogBtn" to="." method="_on_select_character" binds= ["penguin"]]
+[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/CatBtn" to="." method="_on_select_character" binds= ["frog"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/WoodenBtn" to="." method="_on_select_raft" binds= ["wooden"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/FlamingoBtn" to="." method="_on_select_raft" binds= ["flamingo"]]
 [connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/SharkBtn" to="." method="_on_select_raft" binds= ["shark"]]

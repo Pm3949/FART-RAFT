@@ -4,17 +4,19 @@ extends Control
 const CHARACTER_SCENES: Dictionary = {
 	"shiba": "res://scenes/characters/ShibaCharacter.tscn",
 	"monkey": "res://scenes/characters/MonkeyCharacter.tscn",
-	"panda": "res://scenes/characters/PandaCharacter.tscn",
-	"red_panda": "res://scenes/characters/RedPandaCharacter.tscn",
 	"penguin": "res://scenes/characters/PenguinCharacter.tscn",
+	"pig": "res://scenes/characters/PigCharacter.tscn",
+	"frog": "res://scenes/characters/FrogCharacter.tscn",
+	"cat": "res://scenes/characters/CatCharacter.tscn",
 }
 
 const CHARACTER_BIOS: Dictionary = {
 	"shiba": "Shiba — Loyal & goofy raft captain!",
 	"monkey": "Monkey — Hyperactive acrobat!",
-	"panda": "Panda — Heavyweight turbo-farter!",
-	"red_panda": "Red Panda — Fiery & energetic!",
 	"penguin": "Penguin — Clumsy & adorable navigator!",
+	"pig": "Pig — Funny & energetic chaos-maker!",
+	"frog": "Frog — Bouncy & playful swamp-hopper!",
+	"cat": "Cat — Confident & expressive speedster!",
 }
 
 @onready var _showcase_viewport: SubViewport = $BackgroundViewportContainer/SubViewport

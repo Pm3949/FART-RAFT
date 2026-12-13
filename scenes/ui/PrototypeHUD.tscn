@@ -66,6 +66,39 @@ text = "Checkpoints: 0 / 3"
 layout_mode = 2
 text = "Coins: 0"
 
+[node name="CrewGasRow" type="HBoxContainer" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="MarginContainer/TopLeft/CrewGasRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Crew Gas:"
+
+[node name="Seat0Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(48, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="Seat1Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(48, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="Seat2Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(48, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="Seat3Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(48, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
 [node name="TopRight" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
@@ -126,12 +159,12 @@ text = "Monkey"
 [node name="FrogBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
 layout_mode = 2
 focus_mode = 0
-text = "Panda"
+text = "Penguin"
 
 [node name="CatBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
 layout_mode = 2
 focus_mode = 0
-text = "RedPanda"
+text = "Frog"
 
 [node name="RaftButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
 layout_mode = 2

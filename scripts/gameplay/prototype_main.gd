@@ -4,13 +4,13 @@ extends Node3D
 const CHARACTER_SCENES: Dictionary = {
 	"shiba": "res://scenes/characters/ShibaCharacter.tscn",
 	"monkey": "res://scenes/characters/MonkeyCharacter.tscn",
-	"panda": "res://scenes/characters/PandaCharacter.tscn",
-	"red_panda": "res://scenes/characters/RedPandaCharacter.tscn",
 	"penguin": "res://scenes/characters/PenguinCharacter.tscn",
 	"pig": "res://scenes/characters/PigCharacter.tscn",
 	"frog": "res://scenes/characters/FrogCharacter.tscn",
 	"cat": "res://scenes/characters/CatCharacter.tscn",
 }
+const BOT_ROSTER: PackedStringArray = ["penguin", "pig", "frog", "cat", "shiba", "monkey"]
+const BOT_COLORS: PackedStringArray = ["toxic_green", "bubblegum_pink", "sunny_gold", "ocean_cyan"]
 ## The character already placed in the scene file ($PenguinCharacter).
 const SCENE_DEFAULT_CHARACTER: String = "penguin"
 const PLAYER_SPAWN_OFFSET: Vector3 = Vector3(0.0, 0.85, 0.0)
@@ -24,6 +24,8 @@ const OCEAN_GROUP: StringName = &"ocean_system"
 @onready var _audio: GameAudioController = $GameAudioController
 @onready var _hud: CanvasLayer = $PrototypeHUD
 
+var _bot_players: Array[PlayerController] = []
+
 
 func _ready() -> void:
 	_setup_ocean_and_raft()
@@ -36,8 +38,11 @@ func _ready() -> void:
 
 	if SessionState.selected_character_id != SCENE_DEFAULT_CHARACTER:
 		switch_character(SessionState.selected_character_id)
+	elif _raft:
+		_player.set_seat(_raft, 0)
 	if _coordinator and SessionState.selected_track_index != _coordinator.current_track_index:
 		_coordinator.load_track(SessionState.selected_track_index)
+	_spawn_bot_crew()
 
 
 ## Android: the back button returns to the home screen, and progress is saved
@@ -80,12 +85,49 @@ func switch_character(character_id: String) -> void:
 	_player = new_player
 
 	_bind_active_player(_player)
+	if _raft:
+		_player.set_seat(_raft, 0)
 	if _coordinator:
 		_coordinator.set_player(_player)
 	if _hud:
 		_hud.rebind_player(_player)
 	SessionState.selected_character_id = character_id
 	SessionState.save_data()
+
+
+func _spawn_bot_crew() -> void:
+	for b: PlayerController in _bot_players:
+		if is_instance_valid(b):
+			b.queue_free()
+	_bot_players.clear()
+	if not _raft:
+		return
+
+	var bot_choices: Array[String] = []
+	for cid: String in BOT_ROSTER:
+		if cid != SessionState.selected_character_id:
+			bot_choices.append(cid)
+
+	for seat_idx: int in range(1, _raft.get_seat_count()):
+		var char_id: String = bot_choices[(seat_idx - 1) % bot_choices.size()]
+		var scene_path: String = CHARACTER_SCENES.get(char_id, "")
+		if scene_path.is_empty():
+			continue
+		var bot := (load(scene_path) as PackedScene).instantiate() as PlayerController
+		if not bot:
+			continue
+		var bot_input := BotPlayerInput.new()
+		bot.set_input_provider(bot_input)
+		add_child(bot)
+		bot.set_raft(_raft)
+		bot.set_camera_rig(_camera_rig)
+		bot.set_seat(_raft, seat_idx)
+		var fart: FartPropulsion = bot.get_fart_propulsion()
+		if fart:
+			var col_key: String = BOT_COLORS[seat_idx % BOT_COLORS.size()]
+			fart.set_custom_fart_color(SessionState.FART_COLOR_PRESETS.get(col_key, Color.GREEN))
+		bot_input.configure(_raft, fart, _coordinator, seat_idx)
+		_bot_players.append(bot)
 
 
 func _setup_ocean_and_raft() -> void:

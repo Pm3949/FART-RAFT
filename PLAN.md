@@ -49,8 +49,8 @@
 1. **Audit & `PLAN.md`** *(current step — initialize git after approval)*.
 2. **`PlayerInput` Abstraction**: Define `PlayerInput` interface + `PlayerInputData` (`aim`, `fart`, `boost`, `slap`), implement Touch, Keyboard, and Gamepad providers, and add headless input unit tests.
 3. **Multi-Seat Shared Raft & Gas System**: Add 4 corner seats to `Raft.tscn`, support 4 seated players per raft with combined force/torque at seat positions, per-player gas meters, and gas accidents; add headless force + gas tests.
-4. **Slap Mechanic**: Add `slap` action, slap cooldown, teammate nudge + fart stun, slap animation/SFX; test headless.
-5. **Touch HUD**: Add SLAP button to `MobileControls.tscn` and 4-player gas bars + timer/coins/checkpoints to `PrototypeHUD.tscn`.
+4. **Slap Mechanic**: *Skipped per user request.*
+5. **Touch HUD**: Keep `MobileControls.tscn` (Joystick, FART, BOOST, JUMP) and add 4-player gas bars + timer/coins/checkpoints to `PrototypeHUD.tscn`.
 6. **AI Bots**: Implement `BotPlayerInput` that steers toward checkpoints/finish while avoiding hazards, filling empty seats in Solo Practice.
 7. **Multiplayer Lobby & ENet Networking**: Build `NetworkTransport` interface + `ENetMultiplayerManager` (host-authoritative physics, client input RPCs, snapshot interpolation, disconnect -> bot takeover) and `LobbyScreen.tscn` (Host, Join by room code, Ready, Character/Fart color).
 8. **Team Race Mode**: Support 2–4 rival rafts on the same course (up to 16 players) with raft-to-raft bumping and race placement.

@@ -10,6 +10,12 @@ signal raft_selected(raft_id: String)
 @onready var _zone_label: Label = $MarginContainer/TopLeft/ZoneLabel
 @onready var _checkpoint_label: Label = $MarginContainer/TopLeft/CheckpointLabel
 @onready var _coins_label: Label = $MarginContainer/TopLeft/CoinsLabel
+@onready var _crew_bars: Array[ProgressBar] = [
+	$MarginContainer/TopLeft/CrewGasRow/Seat0Bar,
+	$MarginContainer/TopLeft/CrewGasRow/Seat1Bar,
+	$MarginContainer/TopLeft/CrewGasRow/Seat2Bar,
+	$MarginContainer/TopLeft/CrewGasRow/Seat3Bar,
+]
 @onready var _track_name_label: Label = $MarginContainer/TopRight/TrackNameLabel
 @onready var _timer_label: Label = $MarginContainer/TopRight/TimerLabel
 @onready var _mobile_controls: MobileControls = $MobileControls
@@ -82,8 +88,28 @@ func _process(delta: float) -> void:
 		_speed_label.text = "Raft Speed: %.1f m/s%s" % [_raft.get_horizontal_speed(), extra]
 	if _raft and _player and _zone_label:
 		_zone_label.text = "Raft Corner Zone: %s" % _raft.get_corner_zone_name(_player.global_position)
+	if _raft:
+		_update_crew_gas_bars()
 	if _coordinator and _timer_label:
 		_timer_label.text = "Time: %.1fs" % _coordinator.elapsed_time
+
+
+func _update_crew_gas_bars() -> void:
+	var seats: Array[Node3D] = _raft.get_seat_players()
+	for i: int in range(mini(_crew_bars.size(), seats.size())):
+		var bar: ProgressBar = _crew_bars[i]
+		var seat_node: Node3D = seats[i]
+		if not is_instance_valid(seat_node) or not (seat_node is PlayerController):
+			bar.visible = false
+			continue
+		var fart: FartPropulsion = (seat_node as PlayerController).get_fart_propulsion()
+		if not fart:
+			bar.visible = false
+			continue
+		bar.visible = true
+		bar.max_value = fart.max_stamina
+		bar.value = fart.stamina
+		bar.modulate = Color(1.0, 0.35, 0.35) if fart.is_overheated else Color(0.55, 0.96, 0.35)
 
 
 func _on_mobile_joystick(vec: Vector2) -> void:
@@ -207,11 +233,11 @@ func _on_char_pig_pressed() -> void:
 
 
 func _on_char_frog_pressed() -> void:
-	character_selected.emit("panda")
+	character_selected.emit("penguin")
 
 
 func _on_char_cat_pressed() -> void:
-	character_selected.emit("red_panda")
+	character_selected.emit("frog")
 
 
 func _on_raft_wooden_pressed() -> void:
