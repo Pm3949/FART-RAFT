@@ -16,6 +16,10 @@ run/main_scene="res://scenes/ui/HomeScreen.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/quit_on_go_back=false
 
+[autoload]
+
+NetworkManager="*res://scripts/networking/network_manager.gd"
+
 [display]
 
 window/size/viewport_width=1280

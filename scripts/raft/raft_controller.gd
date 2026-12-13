@@ -41,6 +41,10 @@ var _current_speed: float = 0.0
 var _wake_particles: GPUParticles3D
 var _impact_particles: GPUParticles3D
 var _collision_cooldown: float = 0.0
+var network_controlled_client: bool = false
+var _net_target_pos: Vector3 = Vector3.ZERO
+var _net_target_quat: Quaternion = Quaternion.IDENTITY
+var _has_net_snapshot: bool = false
 
 
 func _ready() -> void:
@@ -69,6 +73,13 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if network_controlled_client:
+		if _has_net_snapshot:
+			global_position = global_position.lerp(_net_target_pos, clampf(14.0 * delta, 0.0, 1.0))
+			quaternion = quaternion.slerp(_net_target_quat, clampf(14.0 * delta, 0.0, 1.0))
+		_update_wake_particles()
+		return
+
 	_current_speed = Vector2(linear_velocity.x, linear_velocity.z).length()
 	if _collision_cooldown > 0.0:
 		_collision_cooldown = maxf(0.0, _collision_cooldown - delta)
@@ -77,6 +88,35 @@ func _physics_process(delta: float) -> void:
 	_apply_upright_stabilization()
 	_apply_wave_drift()
 	_update_wake_particles()
+
+
+func get_network_snapshot() -> Dictionary:
+	var staminas: Array[float] = []
+	for p: Node3D in _seat_players:
+		if is_instance_valid(p) and p is PlayerController and (p as PlayerController).get_fart_propulsion():
+			staminas.append((p as PlayerController).get_fart_propulsion().stamina)
+		else:
+			staminas.append(100.0)
+	return {
+		"pos": global_position,
+		"rot": rotation,
+		"vel": linear_velocity,
+		"staminas": staminas,
+	}
+
+
+func apply_network_snapshot(snapshot: Dictionary) -> void:
+	_net_target_pos = snapshot.get("pos", global_position)
+	var r: Vector3 = snapshot.get("rot", rotation)
+	_net_target_quat = Quaternion.from_euler(r)
+	var v: Vector3 = snapshot.get("vel", Vector3.ZERO)
+	_current_speed = Vector2(v.x, v.z).length()
+	_has_net_snapshot = true
+	var staminas: Array = snapshot.get("staminas", [])
+	for i: int in range(mini(staminas.size(), _seat_players.size())):
+		var p: Node3D = _seat_players[i]
+		if is_instance_valid(p) and p is PlayerController and (p as PlayerController).get_fart_propulsion():
+			(p as PlayerController).get_fart_propulsion().stamina = float(staminas[i])
 
 
 func set_ocean_system(ocean: OceanWaveSystem) -> void:

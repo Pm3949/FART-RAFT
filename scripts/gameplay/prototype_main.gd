@@ -25,6 +25,8 @@ const OCEAN_GROUP: StringName = &"ocean_system"
 @onready var _hud: CanvasLayer = $PrototypeHUD
 
 var _bot_players: Array[PlayerController] = []
+var _net_peer_inputs: Dictionary = {} # peer_id -> NetworkPlayerInput
+var _client_local_input: LocalPlayerInput
 
 
 func _ready() -> void:
@@ -42,7 +44,18 @@ func _ready() -> void:
 		_player.set_seat(_raft, 0)
 	if _coordinator and SessionState.selected_track_index != _coordinator.current_track_index:
 		_coordinator.load_track(SessionState.selected_track_index)
-	_spawn_bot_crew()
+	_setup_multiplayer_or_solo()
+
+
+func _physics_process(delta: float) -> void:
+	var net := get_node_or_null("/root/NetworkManager")
+	if not net or not net.is_multiplayer_active:
+		return
+	if net.is_host and _raft:
+		net.broadcast_raft_snapshot(_raft.get_network_snapshot())
+	elif not net.is_host and _client_local_input:
+		var snap: PlayerInputData = _client_local_input.sample_input(delta)
+		net.send_client_input(snap.aim, snap.fart, snap.boost)
 
 
 ## Android: the back button returns to the home screen, and progress is saved
@@ -93,6 +106,102 @@ func switch_character(character_id: String) -> void:
 		_hud.rebind_player(_player)
 	SessionState.selected_character_id = character_id
 	SessionState.save_data()
+
+
+func _setup_multiplayer_or_solo() -> void:
+	var net := get_node_or_null("/root/NetworkManager")
+	if not net or not net.is_multiplayer_active:
+		_spawn_bot_crew()
+		return
+
+	if net.is_host:
+		net.client_input_received.connect(_on_net_client_input)
+		net.peer_left_match.connect(_on_net_peer_left)
+		_spawn_network_crew(net, true)
+	else:
+		if _raft:
+			_raft.network_controlled_client = true
+			_raft.freeze = true
+		_client_local_input = LocalPlayerInput.new()
+		add_child(_client_local_input)
+		net.raft_snapshot_received.connect(_on_net_raft_snapshot)
+		_spawn_network_crew(net, false)
+
+
+func _spawn_network_crew(net: Node, as_host: bool) -> void:
+	for b: PlayerController in _bot_players:
+		if is_instance_valid(b):
+			b.queue_free()
+	_bot_players.clear()
+	_net_peer_inputs.clear()
+	if not _raft:
+		return
+
+	var seat_to_peer: Dictionary = {}
+	for pid: Variant in net.peers:
+		var info: Dictionary = net.peers[pid]
+		seat_to_peer[int(info.get("seat_index", 0))] = info
+
+	for seat_idx: int in range(_raft.get_seat_count()):
+		if seat_idx == 0 and as_host:
+			_player.set_seat(_raft, 0)
+			continue
+		if seat_to_peer.has(seat_idx):
+			var info: Dictionary = seat_to_peer[seat_idx]
+			var pid: int = int(info.get("peer_id", 0))
+			var cid: String = str(info.get("character_id", "penguin"))
+			var p := _spawn_seat_character(cid, seat_idx, str(info.get("fart_color_id", "toxic_green")))
+			if p:
+				var net_in := NetworkPlayerInput.new()
+				p.set_input_provider(net_in)
+				_net_peer_inputs[pid] = net_in
+		elif as_host:
+			var bot_cid: String = BOT_ROSTER[seat_idx % BOT_ROSTER.size()]
+			var bot := _spawn_seat_character(bot_cid, seat_idx, BOT_COLORS[seat_idx % BOT_COLORS.size()])
+			if bot:
+				var bot_in := BotPlayerInput.new()
+				bot.set_input_provider(bot_in)
+				bot_in.configure(_raft, bot.get_fart_propulsion(), _coordinator, seat_idx)
+
+
+func _spawn_seat_character(char_id: String, seat_idx: int, color_id: String) -> PlayerController:
+	var scene_path: String = CHARACTER_SCENES.get(char_id, CHARACTER_SCENES["penguin"])
+	var p := (load(scene_path) as PackedScene).instantiate() as PlayerController
+	if not p:
+		return null
+	add_child(p)
+	p.set_raft(_raft)
+	p.set_camera_rig(_camera_rig)
+	p.set_seat(_raft, seat_idx)
+	var fart: FartPropulsion = p.get_fart_propulsion()
+	if fart:
+		fart.set_custom_fart_color(SessionState.FART_COLOR_PRESETS.get(color_id, Color.GREEN))
+	_bot_players.append(p)
+	return p
+
+
+func _on_net_client_input(peer_id: int, aim: Vector2, fart: bool, boost: bool) -> void:
+	var net_in: NetworkPlayerInput = _net_peer_inputs.get(peer_id)
+	if net_in:
+		net_in.apply_network_input(aim, fart, boost, false)
+
+
+func _on_net_peer_left(peer_id: int, seat_index: int) -> void:
+	_net_peer_inputs.erase(peer_id)
+	if not _raft or seat_index < 0 or seat_index >= _raft.get_seat_count():
+		return
+	var seats: Array[Node3D] = _raft.get_seat_players()
+	var seat_node: Node3D = seats[seat_index]
+	if is_instance_valid(seat_node) and seat_node is PlayerController:
+		var p := seat_node as PlayerController
+		var bot_in := BotPlayerInput.new()
+		p.set_input_provider(bot_in)
+		bot_in.configure(_raft, p.get_fart_propulsion(), _coordinator, seat_index)
+
+
+func _on_net_raft_snapshot(snapshot: Dictionary) -> void:
+	if _raft:
+		_raft.apply_network_snapshot(snapshot)
 
 
 func _spawn_bot_crew() -> void:

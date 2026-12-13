@@ -99,6 +99,10 @@ func _on_play_now_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main/Main.tscn")
 
 
+func _on_lobby_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/LobbyScreen.tscn")
+
+
 func _on_modes_pressed() -> void:
 	_show_panel(_mode_panel)
 

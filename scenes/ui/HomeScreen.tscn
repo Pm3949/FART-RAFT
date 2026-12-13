@@ -212,6 +212,16 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_play_btn")
 text = "PLAY NOW"
 
+[node name="LobbyBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_btn")
+text = "Multiplayer Lobby (LAN)"
+
 [node name="ModesBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
 custom_minimum_size = Vector2(320, 48)
 layout_mode = 2
@@ -474,6 +484,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_play_btn")
 text = "Back"
 
 [connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/PlayNowBtn" to="." method="_on_play_now_pressed"]
+[connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/LobbyBtn" to="." method="_on_lobby_pressed"]
 [connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/ModesBtn" to="." method="_on_modes_pressed"]
 [connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/CharactersBtn" to="." method="_on_characters_pressed"]
 [connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/SettingsBtn" to="." method="_on_settings_pressed"]

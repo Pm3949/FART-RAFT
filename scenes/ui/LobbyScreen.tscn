@@ -1,0 +1,184 @@
+[gd_scene load_steps=6 format=3 uid="uid://lobby_screen_scene"]
+
+[ext_resource type="Script" path="res://scripts/ui/lobby_screen.gd" id="1_lobby_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.05, 0.24, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.07, 0.19, 0.31, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.88, 0.98, 0.9)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
+bg_color = Color(0.24, 0.8, 0.28, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_blue"]
+bg_color = Color(0.15, 0.5, 0.76, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="LobbyScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby_script")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="CenterCard" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -250.0
+offset_right = 360.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="CenterCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="CenterCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterCard/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+text = "MULTIPLAYER LOBBY (LAN / ENet)"
+
+[node name="StatusLabel" type="Label" parent="CenterCard/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Host a room or enter a Room Code / LAN IP to join."
+
+[node name="RoomCodeLabel" type="Label" parent="CenterCard/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Room Code: ---"
+
+[node name="ConnectRow" type="HBoxContainer" parent="CenterCard/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="HostBtn" type="Button" parent="CenterCard/Margin/VBox/ConnectRow"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+text = "Host Game"
+
+[node name="JoinInput" type="LineEdit" parent="CenterCard/Margin/VBox/ConnectRow"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+placeholder_text = "Room Code or LAN IP"
+
+[node name="JoinBtn" type="Button" parent="CenterCard/Margin/VBox/ConnectRow"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
+text = "Join Room"
+
+[node name="PickRow" type="HBoxContainer" parent="CenterCard/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="PenguinBtn" type="Button" parent="CenterCard/Margin/VBox/PickRow"]
+layout_mode = 2
+text = "Penguin"
+
+[node name="PigBtn" type="Button" parent="CenterCard/Margin/VBox/PickRow"]
+layout_mode = 2
+text = "Pig"
+
+[node name="FrogBtn" type="Button" parent="CenterCard/Margin/VBox/PickRow"]
+layout_mode = 2
+text = "Frog"
+
+[node name="CatBtn" type="Button" parent="CenterCard/Margin/VBox/PickRow"]
+layout_mode = 2
+text = "Cat"
+
+[node name="GreenBtn" type="Button" parent="CenterCard/Margin/VBox/PickRow"]
+layout_mode = 2
+text = "Green"
+
+[node name="PinkBtn" type="Button" parent="CenterCard/Margin/VBox/PickRow"]
+layout_mode = 2
+text = "Pink"
+
+[node name="PeersList" type="VBoxContainer" parent="CenterCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ActionRow" type="HBoxContainer" parent="CenterCard/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="ReadyBtn" type="Button" parent="CenterCard/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(140, 46)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
+text = "Ready Up"
+
+[node name="StartBtn" type="Button" parent="CenterCard/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(160, 46)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+text = "Start Match"
+
+[node name="BackBtn" type="Button" parent="CenterCard/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(120, 46)
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="CenterCard/Margin/VBox/ConnectRow/HostBtn" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="CenterCard/Margin/VBox/ConnectRow/JoinBtn" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="CenterCard/Margin/VBox/PickRow/PenguinBtn" to="." method="_on_select_char" binds= ["penguin"]]
+[connection signal="pressed" from="CenterCard/Margin/VBox/PickRow/PigBtn" to="." method="_on_select_char" binds= ["pig"]]
+[connection signal="pressed" from="CenterCard/Margin/VBox/PickRow/FrogBtn" to="." method="_on_select_char" binds= ["frog"]]
+[connection signal="pressed" from="CenterCard/Margin/VBox/PickRow/CatBtn" to="." method="_on_select_char" binds= ["cat"]]
+[connection signal="pressed" from="CenterCard/Margin/VBox/PickRow/GreenBtn" to="." method="_on_select_color" binds= ["toxic_green"]]
+[connection signal="pressed" from="CenterCard/Margin/VBox/PickRow/PinkBtn" to="." method="_on_select_color" binds= ["bubblegum_pink"]]
+[connection signal="pressed" from="CenterCard/Margin/VBox/ActionRow/ReadyBtn" to="." method="_on_ready_pressed"]
+[connection signal="pressed" from="CenterCard/Margin/VBox/ActionRow/StartBtn" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CenterCard/Margin/VBox/ActionRow/BackBtn" to="." method="_on_back_pressed"]
