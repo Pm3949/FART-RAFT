@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock"]
+albedo_color = Color(0.84, 0.39, 0.22, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_rock"]
+material = SubResource("StandardMaterial3D_rock")
+size = Vector3(14.0, 24.0, 26.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.28, 0.74, 0.3, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_grass"]
+material = SubResource("StandardMaterial3D_grass")
+size = Vector3(14.8, 1.4, 26.8)
+
+[node name="CanyonCliff" type="Node3D"]
+
+[node name="RockMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_rock")
+
+[node name="GrassCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.6, 0)
+mesh = SubResource("BoxMesh_grass")

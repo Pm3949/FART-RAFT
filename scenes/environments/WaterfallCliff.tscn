@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cliff"]
+albedo_color = Color(0.42, 0.44, 0.48, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_cliff"]
+material = SubResource("StandardMaterial3D_cliff")
+size = Vector3(14.0, 16.0, 14.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cliff"]
+size = Vector3(14.0, 16.0, 14.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+transparency = 1
+albedo_color = Color(0.42, 0.92, 1, 0.85)
+emission_enabled = true
+emission = Color(0.25, 0.78, 0.95, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_stream"]
+material = SubResource("StandardMaterial3D_water")
+size = Vector3(4.2, 15.0, 0.6)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mist"]
+direction = Vector3(0, 1, 0.5)
+spread = 45.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.5
+gravity = Vector3(0, -4.0, 0)
+scale_min = 0.4
+scale_max = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mist"]
+transparency = 1
+albedo_color = Color(0.92, 0.98, 1, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mist"]
+material = SubResource("StandardMaterial3D_mist")
+radius = 0.4
+height = 0.8
+
+[node name="WaterfallCliff" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0, 0)
+shape = SubResource("BoxShape3D_cliff")
+
+[node name="CliffMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0, 0)
+mesh = SubResource("BoxMesh_cliff")
+
+[node name="WaterStream" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 7.1)
+mesh = SubResource("BoxMesh_stream")
+
+[node name="MistParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 7.4)
+amount = 18
+lifetime = 0.7
+process_material = SubResource("ParticleProcessMaterial_mist")
+draw_pass_1 = SubResource("SphereMesh_mist")

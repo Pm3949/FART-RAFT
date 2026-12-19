@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dib5d57go6m0e"]
+
+[ext_resource type="Script" uid="uid://dyxvg86jeuqd" path="res://scripts/gameplay/sea_monster.gd" id="1_monster"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.42, 0.18, 0.68, 1)
+roughness = 0.55
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_skin")
+radius = 2.4
+height = 4.2
+radial_segments = 32
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(1, 0.92, 0.25, 1)
+emission_enabled = true
+emission = Color(0.9, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = SubResource("StandardMaterial3D_eye")
+radius = 0.42
+height = 0.84
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bounce"]
+bounce = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tentacle"]
+material = SubResource("StandardMaterial3D_skin")
+top_radius = 0.1
+bottom_radius = 0.72
+height = 5.2
+radial_segments = 10
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tentacle"]
+radius = 0.72
+height = 5.0
+
+[node name="SeaMonster" type="Node3D" unique_id=804661346]
+script = ExtResource("1_monster")
+
+[node name="Head" type="Node3D" parent="." unique_id=1757843310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Head" unique_id=1146304991]
+mesh = SubResource("SphereMesh_head")
+
+[node name="EyeL" type="MeshInstance3D" parent="Head" unique_id=1545613052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.8, 1.9)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Head" unique_id=2118335839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.8, 1.9)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="Tentacles" type="Node3D" parent="." unique_id=942297667]
+
+[node name="Tentacle1" type="StaticBody3D" parent="Tentacles" unique_id=2083604517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.5, 4.2)
+physics_material_override = SubResource("PhysicsMaterial_bounce")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tentacles/Tentacle1" unique_id=1351859252]
+mesh = SubResource("CylinderMesh_tentacle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tentacles/Tentacle1" unique_id=1954808641]
+shape = SubResource("CapsuleShape3D_tentacle")
+
+[node name="Tentacle2" type="StaticBody3D" parent="Tentacles" unique_id=611229588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.5, 3.8)
+physics_material_override = SubResource("PhysicsMaterial_bounce")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tentacles/Tentacle2" unique_id=1235911981]
+mesh = SubResource("CylinderMesh_tentacle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tentacles/Tentacle2" unique_id=2073784516]
+shape = SubResource("CapsuleShape3D_tentacle")
+
+[node name="Tentacle3" type="StaticBody3D" parent="Tentacles" unique_id=1607409992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, -4.5)
+physics_material_override = SubResource("PhysicsMaterial_bounce")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tentacles/Tentacle3" unique_id=624244312]
+mesh = SubResource("CylinderMesh_tentacle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tentacles/Tentacle3" unique_id=219207432]
+shape = SubResource("CapsuleShape3D_tentacle")
+
+[node name="Tentacle4" type="StaticBody3D" parent="Tentacles" unique_id=1890504145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.5, -4.8)
+physics_material_override = SubResource("PhysicsMaterial_bounce")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tentacles/Tentacle4" unique_id=273218060]
+mesh = SubResource("CylinderMesh_tentacle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tentacles/Tentacle4" unique_id=1661843285]
+shape = SubResource("CapsuleShape3D_tentacle")

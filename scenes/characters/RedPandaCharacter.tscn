@@ -1,9 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://red_panda_character_scene"]
+[gd_scene format=3 uid="uid://baoopboo32hqw"]
 
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
-[ext_resource type="Script" path="res://scripts/player/fart_propulsion.gd" id="2_fart"]
-[ext_resource type="Script" path="res://scripts/gameplay/glb_auto_fit.gd" id="3_autofit"]
-[ext_resource type="PackedScene" path="res://assets/models/meilin_lee_-_red_panda_turning_red.glb" id="4_glb"]
+[ext_resource type="Script" uid="uid://jfbri4t5dpr6" path="res://scripts/player/player_controller.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://csmnmd036fytk" path="res://scripts/player/fart_propulsion.gd" id="2_fart"]
+[ext_resource type="Script" uid="uid://dp88o657i3mxr" path="res://scripts/gameplay/glb_auto_fit.gd" id="3_autofit"]
+[ext_resource type="PackedScene" uid="uid://c71xs805pliu4" path="res://assets/models/meilin_lee_-_red_panda_turning_red.glb" id="4_glb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_char"]
 radius = 0.36
@@ -29,7 +29,6 @@ color_ramp = SubResource("GradientTexture1D_fart_colors")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fart_cloud"]
 transparency = 1
 vertex_color_use_as_albedo = true
-albedo_color = Color(1, 1, 1, 1)
 roughness = 0.85
 
 [sub_resource type="SphereMesh" id="SphereMesh_fart_puff"]
@@ -39,33 +38,32 @@ height = 0.64
 radial_segments = 8
 rings = 6
 
-[node name="RedPandaCharacter" type="CharacterBody3D" groups=["player"]]
+[node name="RedPandaCharacter" type="CharacterBody3D" unique_id=84537971 groups=["player"]]
 collision_layer = 4
 collision_mask = 3
 floor_snap_length = 0.35
 script = ExtResource("1_player")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=252248764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)
 shape = SubResource("CapsuleShape3D_char")
 
-[node name="VisualRoot" type="Node3D" parent="."]
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1391394551]
 
-[node name="AutoFit" type="Node3D" parent="VisualRoot"]
+[node name="AutoFit" type="Node3D" parent="VisualRoot" unique_id=1993369134]
 script = ExtResource("3_autofit")
 target_width = 0.0
 target_height = 1.15
 
-[node name="Model" parent="VisualRoot/AutoFit" instance=ExtResource("4_glb")]
+[node name="Model" parent="VisualRoot/AutoFit" unique_id=683251333 instance=ExtResource("4_glb")]
 
-[node name="FartPropulsion" type="Node3D" parent="."]
+[node name="FartPropulsion" type="Node3D" parent="." unique_id=444239158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.38)
 script = ExtResource("2_fart")
 
-[node name="FartCloudParticles" type="GPUParticles3D" parent="FartPropulsion"]
+[node name="FartCloudParticles" type="GPUParticles3D" parent="FartPropulsion" unique_id=201632703]
 emitting = false
 amount = 24
 lifetime = 0.65
-local_coords = false
 process_material = SubResource("ParticleProcessMaterial_fart")
 draw_pass_1 = SubResource("SphereMesh_fart_puff")

@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/wave_zone.gd" id="1_wave"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wave"]
+size = Vector3(16.0, 4.0, 26.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crest"]
+transparency = 1
+albedo_color = Color(0.58, 0.94, 1, 0.56)
+roughness = 0.18
+emission_enabled = true
+emission = Color(0.35, 0.86, 1, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_crest"]
+material = SubResource("StandardMaterial3D_crest")
+size = Vector3(15.0, 0.12, 24.0)
+
+[node name="WaveZone" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_wave")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("BoxShape3D_wave")
+
+[node name="WaveVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_crest")

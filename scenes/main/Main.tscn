@@ -1,11 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://main_prototype_scene"]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/prototype_main.gd" id="1_main_script"]
-[ext_resource type="PackedScene" uid="uid://tropical_ocean_env" path="res://scenes/environments/TropicalOcean.tscn" id="2_ocean"]
-[ext_resource type="PackedScene" uid="uid://wooden_raft_scene" path="res://scenes/raft/Raft.tscn" id="3_raft"]
-[ext_resource type="PackedScene" uid="uid://penguin_character_scene" path="res://scenes/characters/PenguinCharacter.tscn" id="4_penguin"]
+[ext_resource type="PackedScene" path="res://scenes/environments/TropicalOcean.tscn" id="2_ocean"]
+[ext_resource type="PackedScene" path="res://scenes/raft/Raft.tscn" id="3_raft"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PenguinCharacter.tscn" id="4_penguin"]
 [ext_resource type="Script" path="res://scripts/camera/third_person_camera.gd" id="5_cam_script"]
-[ext_resource type="PackedScene" uid="uid://prototype_hud_scene" path="res://scenes/ui/PrototypeHUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PrototypeHUD.tscn" id="6_hud"]
 [ext_resource type="Script" path="res://scripts/gameplay/track_match_coordinator.gd" id="7_coord_script"]
 [ext_resource type="Script" path="res://scripts/gameplay/game_audio_controller.gd" id="8_audio_script"]
 

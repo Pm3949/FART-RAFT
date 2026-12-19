@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://dls3tkerrencd"]
+
+[ext_resource type="Script" uid="uid://bgkki0hhej8ym" path="res://scripts/gameplay/trailer_hazard_animator.gd" id="1_anim"]
+[ext_resource type="Script" uid="uid://04m78d7bhtx7" path="res://scripts/gameplay/needle_wall_hazard.gd" id="2_hazard"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gantry"]
+albedo_color = Color(0.18, 0.24, 0.34, 1)
+metallic = 0.55
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim"]
+albedo_color = Color(0.98, 0.68, 0.14, 1)
+metallic = 0.25
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.28, 0.34, 0.44, 1)
+metallic = 0.35
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+material = SubResource("StandardMaterial3D_gantry")
+top_radius = 0.46
+bottom_radius = 0.52
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_base")
+top_radius = 0.72
+bottom_radius = 0.92
+height = 1.2
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="BoxMesh_cap"]
+material = SubResource("StandardMaterial3D_base")
+size = Vector3(1.45, 1.25, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam"]
+material = SubResource("StandardMaterial3D_gantry")
+size = Vector3(1.0, 0.92, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam_trim"]
+material = SubResource("StandardMaterial3D_trim")
+size = Vector3(1.0, 0.2, 1.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_axle"]
+material = SubResource("StandardMaterial3D_base")
+top_radius = 0.68
+bottom_radius = 0.68
+height = 1.5
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="BoxMesh_axle_strut"]
+material = SubResource("StandardMaterial3D_trim")
+size = Vector3(1.15, 0.85, 1.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(1.1, 11.4, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_beam"]
+size = Vector3(21.9, 1.0, 1.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rod"]
+albedo_color = Color(1, 0.64, 0.12, 1)
+metallic = 0.3
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rod"]
+material = SubResource("StandardMaterial3D_rod")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.94, 0.2, 0.24, 1)
+metallic = 0.2
+roughness = 0.32
+emission_enabled = true
+emission = Color(0.75, 0.1, 0.14, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+material = SubResource("StandardMaterial3D_head")
+size = Vector3(3.4, 2.4, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spike"]
+albedo_color = Color(0.96, 0.98, 1, 1)
+metallic = 0.82
+roughness = 0.22
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spike"]
+material = SubResource("StandardMaterial3D_spike")
+top_radius = 0.001
+bottom_radius = 0.3
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_head"]
+size = Vector3(3.0, 2.1, 2.3)
+
+[node name="SwingingHammer" type="Node3D" unique_id=1993348416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
+script = ExtResource("1_anim")
+mode = 0
+speed = 1.15
+amplitude = 1.05
+target_node_path = NodePath("HammerPivot")
+
+[node name="SupportFrame" type="StaticBody3D" parent="." unique_id=1640112201]
+
+[node name="LeftPillar" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112202]
+transform = Transform3D(1, 0, 0, 0, 11.4, 0, 0, 0, 1, -10.2, -4.9, 0)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="RightPillar" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112203]
+transform = Transform3D(1, 0, 0, 0, 11.4, 0, 0, 0, 1, 10.2, -4.9, 0)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="LeftBase" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, -8.35, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="RightBase" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, -8.35, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="LeftCap" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.35, 0)
+mesh = SubResource("BoxMesh_cap")
+
+[node name="RightCap" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.35, 0)
+mesh = SubResource("BoxMesh_cap")
+
+[node name="TopBeam" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112208]
+transform = Transform3D(21.9, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("BoxMesh_beam")
+
+[node name="TopBeamTrim" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112209]
+transform = Transform3D(22.1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+mesh = SubResource("BoxMesh_beam_trim")
+
+[node name="AxleStrut" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("BoxMesh_axle_strut")
+
+[node name="AxleHub" type="MeshInstance3D" parent="SupportFrame" unique_id=1640112211]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_axle")
+
+[node name="LeftPillarCol" type="CollisionShape3D" parent="SupportFrame" unique_id=1640112212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, -4.9, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="RightPillarCol" type="CollisionShape3D" parent="SupportFrame" unique_id=1640112213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, -4.9, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="TopBeamCol" type="CollisionShape3D" parent="SupportFrame" unique_id=1640112214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_beam")
+
+[node name="HammerPivot" type="Node3D" parent="." unique_id=1640112220]
+
+[node name="ArmMesh" type="MeshInstance3D" parent="HammerPivot" unique_id=1006737541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+mesh = SubResource("CylinderMesh_rod")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="HammerPivot" unique_id=1148954854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.8, 0)
+mesh = SubResource("BoxMesh_head")
+
+[node name="SpikeL" type="MeshInstance3D" parent="HammerPivot" unique_id=1181642296]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2, -7.8, 0)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeR" type="MeshInstance3D" parent="HammerPivot" unique_id=554378376]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 2, -7.8, 0)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeF" type="MeshInstance3D" parent="HammerPivot" unique_id=306953387]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -7.8, 1.6)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeB" type="MeshInstance3D" parent="HammerPivot" unique_id=1061290628]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -7.8, -1.6)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="HazardArea" type="Area3D" parent="HammerPivot" unique_id=868490601 groups=["needle_hazard"]]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("2_hazard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HammerPivot/HazardArea" unique_id=774642436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.8, 0)
+shape = SubResource("BoxShape3D_head")

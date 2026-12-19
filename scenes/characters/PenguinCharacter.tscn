@@ -1,106 +1,142 @@
-[gd_scene load_steps=15 format=3 uid="uid://penguin_character_scene"]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_script"]
-[ext_resource type="Script" path="res://scripts/player/fart_propulsion.gd" id="2_fart_script"]
+[ext_resource type="Script" uid="uid://jfbri4t5dpr6" path="res://scripts/player/player_controller.gd" id="1_player_script"]
+[ext_resource type="Script" uid="uid://csmnmd036fytk" path="res://scripts/player/fart_propulsion.gd" id="2_fart_script"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_penguin"]
 radius = 0.36
 height = 1.05
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_penguin_dark"]
-albedo_color = Color(0.14, 0.18, 0.28, 1)
-roughness = 0.65
+albedo_color = Color(0.12, 0.18, 0.32, 1)
+roughness = 0.42
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_penguin_white"]
-albedo_color = Color(0.96, 0.97, 0.99, 1)
-roughness = 0.55
+albedo_color = Color(0.98, 0.99, 1, 1)
+roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_penguin_orange"]
-albedo_color = Color(1, 0.56, 0.12, 1)
-roughness = 0.5
+albedo_color = Color(1, 0.58, 0.1, 1)
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_penguin_scarf"]
+albedo_color = Color(0.96, 0.18, 0.24, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_penguin_blush"]
+albedo_color = Color(1, 0.54, 0.64, 1)
+roughness = 0.48
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_penguin_pupil"]
 albedo_color = Color(0.05, 0.06, 0.09, 1)
-roughness = 0.25
+roughness = 0.12
 
 [sub_resource type="SphereMesh" id="SphereMesh_body"]
 material = SubResource("StandardMaterial3D_penguin_dark")
 radius = 0.36
 height = 0.84
-radial_segments = 16
-rings = 10
+radial_segments = 20
+rings = 12
 
 [sub_resource type="SphereMesh" id="SphereMesh_belly"]
 material = SubResource("StandardMaterial3D_penguin_white")
 radius = 0.3
 height = 0.68
-radial_segments = 14
-rings = 8
+radial_segments = 18
+rings = 10
 
 [sub_resource type="SphereMesh" id="SphereMesh_eye"]
 material = SubResource("StandardMaterial3D_penguin_white")
-radius = 0.075
-height = 0.15
-radial_segments = 10
-rings = 6
+radius = 0.08
+height = 0.16
+radial_segments = 14
+rings = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_pupil"]
 material = SubResource("StandardMaterial3D_penguin_pupil")
-radius = 0.042
-height = 0.084
+radius = 0.046
+height = 0.092
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_shine"]
+material = SubResource("StandardMaterial3D_penguin_white")
+radius = 0.018
+height = 0.036
 radial_segments = 8
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_cheek"]
+material = SubResource("StandardMaterial3D_penguin_blush")
+radius = 0.052
+height = 0.072
+radial_segments = 10
 rings = 6
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_beak"]
 material = SubResource("StandardMaterial3D_penguin_orange")
 top_radius = 0.015
-bottom_radius = 0.095
+bottom_radius = 0.098
 height = 0.22
-radial_segments = 8
+radial_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_scarf"]
+material = SubResource("StandardMaterial3D_penguin_scarf")
+inner_radius = 0.27
+outer_radius = 0.36
+rings = 16
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_scarf_tail"]
+material = SubResource("StandardMaterial3D_penguin_scarf")
+size = Vector3(0.11, 0.26, 0.04)
 
 [sub_resource type="SphereMesh" id="SphereMesh_flipper"]
 material = SubResource("StandardMaterial3D_penguin_dark")
 radius = 0.14
 height = 0.42
-radial_segments = 10
-rings = 6
+radial_segments = 12
+rings = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_foot"]
 material = SubResource("StandardMaterial3D_penguin_orange")
 radius = 0.12
 height = 0.18
-radial_segments = 10
-rings = 6
+radial_segments = 12
+rings = 8
 
 [sub_resource type="Gradient" id="Gradient_fart_colors"]
-offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
-colors = PackedColorArray(1, 0.94, 0.28, 0.95, 0.45, 0.95, 0.25, 0.9, 0.25, 0.85, 0.65, 0.65, 0.75, 1, 0.85, 0)
+offsets = PackedFloat32Array(0, 0.3, 0.68, 1)
+colors = PackedColorArray(1, 0.96, 0.24, 0.96, 0.42, 0.98, 0.22, 0.92, 0.22, 0.9, 0.62, 0.62, 0.78, 1, 0.86, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fart_colors"]
 gradient = SubResource("Gradient_fart_colors")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fart"]
-direction = Vector3(0, 0.25, 1)
-spread = 32.0
-initial_velocity_min = 2.5
-initial_velocity_max = 4.8
-gravity = Vector3(0, 1.6, 0)
-scale_min = 0.35
-scale_max = 0.75
+direction = Vector3(0, 0.28, 1)
+spread = 34.0
+initial_velocity_min = 2.6
+initial_velocity_max = 5.2
+gravity = Vector3(0, 1.8, 0)
+scale_min = 0.38
+scale_max = 0.85
 color_ramp = SubResource("GradientTexture1D_fart_colors")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fart_cloud"]
 transparency = 1
 vertex_color_use_as_albedo = true
 albedo_color = Color(1, 1, 1, 1)
-roughness = 0.85
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.45, 0.92, 0.25, 1)
+emission_energy_multiplier = 0.35
 
 [sub_resource type="SphereMesh" id="SphereMesh_fart_puff"]
 material = SubResource("StandardMaterial3D_fart_cloud")
 radius = 0.32
 height = 0.64
-radial_segments = 8
-rings = 6
+radial_segments = 10
+rings = 8
 
 [node name="PenguinCharacter" type="CharacterBody3D" groups=["player"]]
 collision_layer = 4
@@ -122,32 +158,56 @@ mesh = SubResource("SphereMesh_body")
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.72, 0, -0.04, -0.14)
 mesh = SubResource("SphereMesh_belly")
 
+[node name="Scarf" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1, 0, 0.06, -0.01)
+mesh = SubResource("TorusMesh_scarf")
+
+[node name="ScarfTail" type="MeshInstance3D" parent="VisualRoot/Body/Scarf"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.14, -0.14, -0.3)
+mesh = SubResource("BoxMesh_scarf_tail")
+
 [node name="EyeLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.12, 0.24, -0.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.125, 0.24, -0.28)
 mesh = SubResource("SphereMesh_eye")
 
 [node name="Pupil" type="MeshInstance3D" parent="VisualRoot/Body/EyeLeft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.052)
 mesh = SubResource("SphereMesh_pupil")
 
+[node name="Shine" type="MeshInstance3D" parent="VisualRoot/Body/EyeLeft/Pupil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018, 0.02, -0.036)
+mesh = SubResource("SphereMesh_shine")
+
 [node name="EyeRight" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.12, 0.24, -0.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.125, 0.24, -0.28)
 mesh = SubResource("SphereMesh_eye")
 
 [node name="Pupil" type="MeshInstance3D" parent="VisualRoot/Body/EyeRight"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.052)
 mesh = SubResource("SphereMesh_pupil")
 
+[node name="Shine" type="MeshInstance3D" parent="VisualRoot/Body/EyeRight/Pupil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018, 0.02, -0.036)
+mesh = SubResource("SphereMesh_shine")
+
+[node name="CheekLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1.1, 0, 0, 0, 0.65, 0, 0, 0, 0.5, -0.2, 0.15, -0.26)
+mesh = SubResource("SphereMesh_cheek")
+
+[node name="CheekRight" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1.1, 0, 0, 0, 0.65, 0, 0, 0, 0.5, 0.2, 0.15, -0.26)
+mesh = SubResource("SphereMesh_cheek")
+
 [node name="Beak" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.13, -0.39)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.14, -0.39)
 mesh = SubResource("CylinderMesh_beak")
 
 [node name="LeftFlipper" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(0.35, 0, 0, 0, 1, 0, 0, 0, 0.85, -0.37, 0.02, 0)
+transform = Transform3D(0.35, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.85, -0.37, 0.01, 0)
 mesh = SubResource("SphereMesh_flipper")
 
 [node name="RightFlipper" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(0.35, 0, 0, 0, 1, 0, 0, 0, 0.85, 0.37, 0.02, 0)
+transform = Transform3D(0.35, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.85, 0.37, 0.01, 0)
 mesh = SubResource("SphereMesh_flipper")
 
 [node name="LeftFoot" type="MeshInstance3D" parent="VisualRoot"]
@@ -164,8 +224,8 @@ script = ExtResource("2_fart_script")
 
 [node name="FartCloudParticles" type="GPUParticles3D" parent="FartPropulsion"]
 emitting = false
-amount = 24
-lifetime = 0.65
+amount = 32
+lifetime = 0.72
 local_coords = false
 process_material = SubResource("ParticleProcessMaterial_fart")
 draw_pass_1 = SubResource("SphereMesh_fart_puff")

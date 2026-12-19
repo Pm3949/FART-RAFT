@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/party_toggle_row.gd" id="1_row"]
+[ext_resource type="Script" path="res://scripts/ui/party_icon.gd" id="2_icon"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[node name="PartyToggleRow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 58)
+script = ExtResource("1_row")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IconBadge" type="PanelContainer" parent="HBox"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Center" type="CenterContainer" parent="HBox/IconBadge"]
+layout_mode = 2
+
+[node name="Icon" type="Control" parent="HBox/IconBadge/Center"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+script = ExtResource("2_icon")
+
+[node name="TextCol" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="TitleLabel" type="Label" parent="HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 15
+text = "Setting"
+
+[node name="SubLabel" type="Label" parent="HBox/TextCol"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "Description"
+
+[node name="SwitchBtn" type="Button" parent="HBox"]
+custom_minimum_size = Vector2(64, 34)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+flat = true
+
+[node name="Track" type="Panel" parent="HBox/SwitchBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StateLabel" type="Label" parent="HBox/SwitchBtn/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_right = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "ON"
+vertical_alignment = 1
+
+[node name="Knob" type="Panel" parent="HBox/SwitchBtn/Track"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 4.0
+offset_right = 60.0
+offset_bottom = 30.0
+mouse_filter = 2

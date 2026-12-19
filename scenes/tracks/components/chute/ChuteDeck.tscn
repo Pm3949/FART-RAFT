@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/chute_water.gdshader" id="1_water_shader"]
+
+[sub_resource type="ShaderMaterial" id="WaterMaterial"]
+shader = ExtResource("1_water_shader")
+shader_parameter/water_color = Color(0.03, 0.38, 0.72, 1)
+shader_parameter/shallow_color = Color(0.14, 0.84, 0.96, 1)
+shader_parameter/foam_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/flow_speed = 1.45
+shader_parameter/wave_strength = 0.8
+shader_parameter/foam_amount = 0.52
+shader_parameter/flow_direction = Vector2(0, -1)
+shader_parameter/water_scale = 9.0
+shader_parameter/turbulence = 0.8
+shader_parameter/foam_scale = 12.0
+
+[sub_resource type="BoxMesh" id="WaterMesh"]
+material = SubResource("WaterMaterial")
+size = Vector3(17, 0.8, 11.2)
+
+[sub_resource type="BoxShape3D" id="WaterCollision"]
+size = Vector3(17, 0.8, 11.2)
+
+[node name="ChuteDeck" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="WaterSurface" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.45, 0)
+mesh = SubResource("WaterMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.45, 0)
+shape = SubResource("WaterCollision")

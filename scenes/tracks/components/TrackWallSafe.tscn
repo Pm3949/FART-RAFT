@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://track_wall_safe"]
+[gd_scene load_steps=4 format=3]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
 size = Vector3(1.2, 2.8, 10.0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_safe_wall"]
-albedo_color = Color(0.56, 0.42, 0.25, 1)
-roughness = 0.8
+albedo_color = Color(0.22, 0.68, 0.96, 1)
+roughness = 0.42
 
 [sub_resource type="BoxMesh" id="BoxMesh_wall"]
 material = SubResource("StandardMaterial3D_safe_wall")

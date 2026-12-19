@@ -1,13 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://track_checkpoint"]
+[gd_scene format=3 uid="uid://djtjas8cc51ty"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/track_checkpoint.gd" id="1_cp_script"]
+[ext_resource type="Script" uid="uid://duxvvp3bao2kl" path="res://scripts/gameplay/track_checkpoint.gd" id="1_cp_script"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cp"]
-size = Vector3(14.0, 5.0, 2.2)
+size = Vector3(14, 5, 2.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
-albedo_color = Color(0.95, 0.86, 0.3, 1)
-roughness = 0.45
+albedo_color = Color(0.95, 0.97, 1, 1)
+metallic = 0.2
+roughness = 0.3
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
 material = SubResource("StandardMaterial3D_pillar")
@@ -18,32 +19,40 @@ height = 5.5
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
 resource_local_to_scene = true
 transparency = 1
-albedo_color = Color(0.2, 0.85, 1, 0.85)
+albedo_color = Color(0.1, 0.88, 1, 0.88)
+roughness = 0.2
 emission_enabled = true
-emission = Color(0.1, 0.7, 0.95, 1)
-emission_energy_multiplier = 1.4
+emission = Color(0.08, 0.78, 1, 1)
+emission_energy_multiplier = 1.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_arch"]
 material = SubResource("StandardMaterial3D_ring")
-size = Vector3(13.6, 0.55, 0.55)
+size = Vector3(14.0, 1.25, 0.55)
 
-[node name="TrackCheckpoint" type="Area3D" groups=["checkpoint"]]
+[node name="TrackCheckpoint" type="Area3D" unique_id=802483557 groups=["checkpoint"]]
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_cp_script")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=883155709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_cp")
 
-[node name="PillarLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 2.0, 0)
+[node name="PillarLeft" type="MeshInstance3D" parent="." unique_id=581722330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 2, 0)
 mesh = SubResource("CylinderMesh_pillar")
 
-[node name="PillarRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 2.0, 0)
+[node name="PillarRight" type="MeshInstance3D" parent="." unique_id=2045281718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 2, 0)
 mesh = SubResource("CylinderMesh_pillar")
 
-[node name="ArchRing" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
+[node name="ArchRing" type="MeshInstance3D" parent="." unique_id=1376981154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0, 0)
 mesh = SubResource("BoxMesh_arch")
+
+[node name="Label3D" type="Label3D" parent="ArchRing" unique_id=2058799103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.31)
+pixel_size = 0.008
+text = "CHECKPOINT"
+font_size = 120
+outline_size = 16

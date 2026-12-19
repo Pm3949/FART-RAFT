@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://5icsisitsvqy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_island"]
+height = 4.0
+radius = 14.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wet_sand"]
+albedo_color = Color(0.88, 0.75, 0.46, 1)
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wet_beach"]
+material = SubResource("StandardMaterial3D_wet_sand")
+top_radius = 14.2
+bottom_radius = 16.5
+height = 1.6
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sand"]
+albedo_color = Color(0.98, 0.89, 0.60, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beach"]
+material = SubResource("StandardMaterial3D_sand")
+top_radius = 10.6
+bottom_radius = 14.2
+height = 2.6
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.24, 0.74, 0.32, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass_bright"]
+albedo_color = Color(0.36, 0.84, 0.34, 1)
+roughness = 0.74
+
+[sub_resource type="SphereMesh" id="SphereMesh_hill"]
+material = SubResource("StandardMaterial3D_grass")
+radius = 7.4
+height = 5.2
+radial_segments = 24
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_knoll"]
+material = SubResource("StandardMaterial3D_grass_bright")
+radius = 4.6
+height = 3.8
+radial_segments = 18
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_bush"]
+material = SubResource("StandardMaterial3D_grass_bright")
+radius = 1.6
+height = 2.2
+radial_segments = 12
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trunk"]
+albedo_color = Color(0.56, 0.36, 0.20, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk_low"]
+material = SubResource("StandardMaterial3D_trunk")
+top_radius = 0.34
+bottom_radius = 0.52
+height = 3.8
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk_top"]
+material = SubResource("StandardMaterial3D_trunk")
+top_radius = 0.22
+bottom_radius = 0.34
+height = 3.6
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frond"]
+albedo_color = Color(0.22, 0.76, 0.28, 1)
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="BoxMesh_frond"]
+material = SubResource("StandardMaterial3D_frond")
+size = Vector3(1.15, 0.14, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coconut"]
+albedo_color = Color(0.36, 0.22, 0.10, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_coconut"]
+material = SubResource("StandardMaterial3D_coconut")
+radius = 0.32
+height = 0.64
+radial_segments = 10
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock"]
+albedo_color = Color(0.48, 0.52, 0.58, 1)
+roughness = 0.88
+
+[sub_resource type="SphereMesh" id="SphereMesh_rock"]
+material = SubResource("StandardMaterial3D_rock")
+radius = 2.0
+height = 2.6
+radial_segments = 8
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umbrella_canopy"]
+albedo_color = Color(1, 0.32, 0.26, 1)
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_umbrella_top"]
+material = SubResource("StandardMaterial3D_umbrella_canopy")
+top_radius = 0.15
+bottom_radius = 2.4
+height = 1.1
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pole"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
+material = SubResource("StandardMaterial3D_pole")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 3.2
+radial_segments = 8
+
+[node name="TropicalIslandProp" type="StaticBody3D" unique_id=1044423380]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=422459962]
+shape = SubResource("CylinderShape3D_island")
+
+[node name="WetBeach" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_wet_beach")
+
+[node name="Beach" type="MeshInstance3D" parent="." unique_id=387423214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_beach")
+
+[node name="Hill" type="MeshInstance3D" parent="." unique_id=394313260]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1, 0.4, 1.85, -0.2)
+mesh = SubResource("SphereMesh_hill")
+
+[node name="Knoll" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -3.6, 1.5, 1.6)
+mesh = SubResource("SphereMesh_knoll")
+
+[node name="Bush1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.7, 3.2)
+mesh = SubResource("SphereMesh_bush")
+
+[node name="Bush2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -6.2, 1.4, -1.8)
+mesh = SubResource("SphereMesh_bush")
+
+[node name="Rock1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 0.85, 0, 0, 0, 0.95, 8.8, 0.6, 4.2)
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Rock2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.7, 0, 0, 0, 0.8, -9.5, 0.5, 3.5)
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Umbrella" type="Node3D" parent="."]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, -5.5, 1.6, 6.2)
+
+[node name="Pole" type="MeshInstance3D" parent="Umbrella"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CylinderMesh_pole")
+
+[node name="Top" type="MeshInstance3D" parent="Umbrella"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+mesh = SubResource("CylinderMesh_umbrella_top")
+
+[node name="Palm1" type="Node3D" parent="."]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 2.2, 3.2, 1.2)
+
+[node name="TrunkLow" type="MeshInstance3D" parent="Palm1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("CylinderMesh_trunk_low")
+
+[node name="TrunkTop" type="MeshInstance3D" parent="Palm1"]
+transform = Transform3D(0.978148, -0.207912, 0, 0.207912, 0.978148, 0, 0, 0, 1, 0.35, 4.9, 0)
+mesh = SubResource("CylinderMesh_trunk_top")
+
+[node name="Crown" type="Node3D" parent="Palm1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 6.55, 0)
+
+[node name="Coc1" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, -0.25, 0.25)
+mesh = SubResource("SphereMesh_coconut")
+
+[node name="Coc2" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.28, -0.22)
+mesh = SubResource("SphereMesh_coconut")
+
+[node name="Frond1" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, 0, 0.1, 1.9)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond2" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(0.5, 0.324419, -0.802965, 0, 0.927184, 0.374607, 0.866025, -0.187303, 0.463592, 1.65, 0.1, 0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond3" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(-0.5, 0.324419, -0.802965, 0, 0.927184, 0.374607, 0.866025, 0.187303, -0.463592, 1.65, 0.1, -0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond4" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(-1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 0.1, -1.9)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond5" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(-0.5, -0.324419, 0.802965, 0, 0.927184, 0.374607, -0.866025, 0.187303, -0.463592, -1.65, 0.1, -0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond6" type="MeshInstance3D" parent="Palm1/Crown"]
+transform = Transform3D(0.5, -0.324419, 0.802965, 0, 0.927184, 0.374607, -0.866025, -0.187303, 0.463592, -1.65, 0.1, 0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Palm2" type="Node3D" parent="."]
+transform = Transform3D(0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0, 0, 0.951057, -2.8, 3.0, -1.4)
+
+[node name="TrunkLow" type="MeshInstance3D" parent="Palm2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CylinderMesh_trunk_low")
+
+[node name="TrunkTop" type="MeshInstance3D" parent="Palm2"]
+transform = Transform3D(0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0, 0, 1, -0.32, 4.7, 0)
+mesh = SubResource("CylinderMesh_trunk_top")
+
+[node name="Crown" type="Node3D" parent="Palm2"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.68, 6.25, 0)
+
+[node name="Frond1" type="MeshInstance3D" parent="Palm2/Crown"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, 0, 0.1, 1.9)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond2" type="MeshInstance3D" parent="Palm2/Crown"]
+transform = Transform3D(0.5, 0.324419, -0.802965, 0, 0.927184, 0.374607, 0.866025, -0.187303, 0.463592, 1.65, 0.1, 0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond3" type="MeshInstance3D" parent="Palm2/Crown"]
+transform = Transform3D(-0.5, 0.324419, -0.802965, 0, 0.927184, 0.374607, 0.866025, 0.187303, -0.463592, 1.65, 0.1, -0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond4" type="MeshInstance3D" parent="Palm2/Crown"]
+transform = Transform3D(-1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 0.1, -1.9)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond5" type="MeshInstance3D" parent="Palm2/Crown"]
+transform = Transform3D(-0.5, -0.324419, 0.802965, 0, 0.927184, 0.374607, -0.866025, 0.187303, -0.463592, -1.65, 0.1, -0.95)
+mesh = SubResource("BoxMesh_frond")
+
+[node name="Frond6" type="MeshInstance3D" parent="Palm2/Crown"]
+transform = Transform3D(0.5, -0.324419, 0.802965, 0, 0.927184, 0.374607, -0.866025, -0.187303, 0.463592, -1.65, 0.1, 0.95)
+mesh = SubResource("BoxMesh_frond")

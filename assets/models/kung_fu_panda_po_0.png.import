@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjp0g2ikvjucw"
-path="res://.godot/imported/kung_fu_panda_po_0.png-d933651d2d9ec5be8fb6bb2aedb3f5e3.ctex"
+path.s3tc="res://.godot/imported/kung_fu_panda_po_0.png-d933651d2d9ec5be8fb6bb2aedb3f5e3.s3tc.ctex"
+path.etc2="res://.godot/imported/kung_fu_panda_po_0.png-d933651d2d9ec5be8fb6bb2aedb3f5e3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1d466411cdc3b594fd3ed2a584fda1a5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/kung_fu_panda_po_0.png"
-dest_files=["res://.godot/imported/kung_fu_panda_po_0.png-d933651d2d9ec5be8fb6bb2aedb3f5e3.ctex"]
+dest_files=["res://.godot/imported/kung_fu_panda_po_0.png-d933651d2d9ec5be8fb6bb2aedb3f5e3.s3tc.ctex", "res://.godot/imported/kung_fu_panda_po_0.png-d933651d2d9ec5be8fb6bb2aedb3f5e3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

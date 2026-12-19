@@ -13,10 +13,11 @@ uniform float u_freq_2 = 0.31;
 uniform float u_speed_2 = 1.9;
 uniform vec2 u_dir_2 = vec2(-0.4511, 0.8924);
 
-uniform vec3 u_shallow_color : source_color = vec3(0.08, 0.72, 0.82);
-uniform vec3 u_deep_color : source_color = vec3(0.02, 0.32, 0.62);
-uniform vec3 u_foam_color : source_color = vec3(0.92, 0.98, 1.0);
-uniform float u_foam_threshold = 0.24;
+uniform vec3 u_shallow_color : source_color = vec3(0.06, 0.67, 0.78);
+uniform vec3 u_deep_color : source_color = vec3(0.02, 0.30, 0.58);
+uniform vec3 u_horizon_color : source_color = vec3(0.11, 0.52, 0.84);
+uniform vec3 u_foam_color : source_color = vec3(0.94, 0.99, 1.0);
+uniform float u_foam_threshold = 0.34;
 
 varying float v_wave_height;
 varying vec3 v_world_pos;
@@ -27,6 +28,14 @@ float eval_wave(vec2 xz, float t) {
 	return sin(p1) * u_amp_1 + sin(p2) * u_amp_2;
 }
 
+float caustic_pattern(vec2 uv, float t) {
+	vec2 p = uv * 0.42;
+	float a = sin(p.x * 2.1 + t * 0.95 + sin(p.y * 1.7 - t * 0.7));
+	float b = cos(p.y * 2.3 - t * 0.85 + cos(p.x * 1.9 + t * 0.65));
+	float net = 1.0 - abs(a + b) * 0.5;
+	return pow(clamp(net, 0.0, 1.0), 4.0);
+}
+
 void vertex() {
 	vec4 world_v = MODEL_MATRIX * vec4(VERTEX, 1.0);
 	float h = eval_wave(world_v.xz, u_time);
@@ -34,8 +43,7 @@ void vertex() {
 	v_wave_height = h;
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 
-	// Analytical normal approximation for crisp mobile lighting
-	float eps = 0.35;
+	float eps = 0.40;
 	float hx = eval_wave(world_v.xz + vec2(eps, 0.0), u_time);
 	float hz = eval_wave(world_v.xz + vec2(0.0, eps), u_time);
 	vec3 n = normalize(vec3(h - hx, eps, h - hz));
@@ -46,16 +54,33 @@ void fragment() {
 	float max_amp = max(u_amp_1 + u_amp_2, 0.01);
 	float height_t = clamp((v_wave_height / max_amp) * 0.5 + 0.5, 0.0, 1.0);
 
-	// Fresnel for sky reflection feel
-	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	vec3 base_col = mix(u_deep_color, u_shallow_color, height_t);
-	base_col = mix(base_col, u_shallow_color * 1.25, fresnel * 0.45);
+	// Distance-based depth gradient: bright turquoise nearby -> deep ocean sapphire toward horizon
+	float cam_dist = length(CAMERA_POSITION_WORLD - v_world_pos);
+	float dist_t = smoothstep(8.0, 68.0, cam_dist);
 
-	// Stylized crest foam + subtle animated ripple lines
-	float ripple = sin(v_world_pos.x * 0.7 + u_time * 1.4) * cos(v_world_pos.z * 0.7 - u_time * 1.1);
-	float foam_mask = smoothstep(u_foam_threshold, u_foam_threshold + 0.14, v_wave_height + ripple * 0.05);
+	vec3 near_col = mix(u_deep_color, u_shallow_color, smoothstep(0.15, 0.85, height_t));
+	vec3 water_col = mix(near_col, u_horizon_color, dist_t * 0.72);
 
-	ALBEDO = mix(base_col, u_foam_color, foam_mask * 0.75);
-	ROUGHNESS = mix(0.18, 0.55, foam_mask);
-	METALLIC = 0.05;
+	// Subtle animated tropical caustics visible in clear water near foreground/midground
+	float c1 = caustic_pattern(v_world_pos.xz, u_time);
+	float c2 = caustic_pattern(v_world_pos.xz * 1.45 + vec2(3.7, -2.1), -u_time * 0.8);
+	float caustics = clamp((c1 + c2) * 0.55, 0.0, 1.0) * (1.0 - dist_t * 0.85);
+	water_col += vec3(0.10, 0.24, 0.26) * caustics;
+
+	// Soft sky Fresnel reflection at grazing angles (never blinding white)
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.6);
+	vec3 sky_tint = vec3(0.42, 0.80, 0.98);
+	water_col = mix(water_col, sky_tint, fresnel * 0.42);
+
+	// Crisp stylized ripple lace & wave-crest foam (no blobby white patches)
+	float ripple_wave = sin(v_world_pos.x * 1.35 + v_world_pos.z * 0.85 + u_time * 1.6)
+		* cos(v_world_pos.z * 1.25 - v_world_pos.x * 0.65 - u_time * 1.2);
+	float crest_foam = smoothstep(u_foam_threshold, u_foam_threshold + 0.12, v_wave_height + ripple_wave * 0.06);
+	float sparkle = pow(clamp(sin(v_world_pos.x * 3.1 + u_time * 2.4) * cos(v_world_pos.z * 3.3 - u_time * 2.1), 0.0, 1.0), 10.0);
+	float foam_alpha = clamp(crest_foam * 0.42 + sparkle * 0.28 * (1.0 - dist_t), 0.0, 0.75);
+
+	ALBEDO = mix(water_col, u_foam_color, foam_alpha);
+	ROUGHNESS = mix(0.16, 0.45, foam_alpha);
+	SPECULAR = 0.42;
+	METALLIC = 0.04;
 }

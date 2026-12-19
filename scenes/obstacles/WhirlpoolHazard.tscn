@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://whirlpool_hazard"]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/whirlpool_hazard.gd" id="1_whirl_script"]
 

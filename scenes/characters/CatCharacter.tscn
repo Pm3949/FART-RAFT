@@ -1,117 +1,180 @@
-[gd_scene load_steps=17 format=3 uid="uid://cat_character_scene"]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_script"]
-[ext_resource type="Script" path="res://scripts/player/fart_propulsion.gd" id="2_fart_script"]
+[ext_resource type="Script" uid="uid://jfbri4t5dpr6" path="res://scripts/player/player_controller.gd" id="1_player_script"]
+[ext_resource type="Script" uid="uid://csmnmd036fytk" path="res://scripts/player/fart_propulsion.gd" id="2_fart_script"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cat"]
 radius = 0.34
 height = 1.04
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cat_orange"]
-albedo_color = Color(0.96, 0.54, 0.18, 1)
-roughness = 0.6
+albedo_color = Color(0.98, 0.54, 0.16, 1)
+roughness = 0.42
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cat_cream"]
-albedo_color = Color(0.99, 0.92, 0.78, 1)
-roughness = 0.65
+albedo_color = Color(1, 0.94, 0.82, 1)
+roughness = 0.48
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cat_pink"]
-albedo_color = Color(0.96, 0.48, 0.56, 1)
+albedo_color = Color(0.98, 0.48, 0.58, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blush"]
+albedo_color = Color(1, 0.46, 0.56, 1)
 roughness = 0.5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_white"]
+albedo_color = Color(0.99, 0.99, 1, 1)
+roughness = 0.2
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pupil"]
-albedo_color = Color(0.06, 0.12, 0.08, 1)
-roughness = 0.25
+albedo_color = Color(0.06, 0.08, 0.1, 1)
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_collar"]
+albedo_color = Color(0.92, 0.16, 0.22, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bell"]
+albedo_color = Color(1, 0.82, 0.14, 1)
+metallic = 0.72
+roughness = 0.22
 
 [sub_resource type="SphereMesh" id="SphereMesh_body"]
 material = SubResource("StandardMaterial3D_cat_orange")
 radius = 0.34
 height = 0.8
-radial_segments = 16
-rings = 10
+radial_segments = 20
+rings = 12
 
 [sub_resource type="SphereMesh" id="SphereMesh_belly"]
 material = SubResource("StandardMaterial3D_cat_cream")
 radius = 0.27
 height = 0.62
-radial_segments = 14
-rings = 8
+radial_segments = 18
+rings = 10
 
 [sub_resource type="PrismMesh" id="PrismMesh_ear"]
 material = SubResource("StandardMaterial3D_cat_orange")
-size = Vector3(0.18, 0.24, 0.08)
+size = Vector3(0.2, 0.26, 0.09)
+
+[sub_resource type="PrismMesh" id="PrismMesh_ear_inner"]
+material = SubResource("StandardMaterial3D_cat_pink")
+size = Vector3(0.12, 0.16, 0.05)
 
 [sub_resource type="SphereMesh" id="SphereMesh_eye"]
-material = SubResource("StandardMaterial3D_cat_cream")
-radius = 0.075
-height = 0.15
-radial_segments = 10
-rings = 6
+material = SubResource("StandardMaterial3D_eye_white")
+radius = 0.082
+height = 0.164
+radial_segments = 14
+rings = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_pupil"]
 material = SubResource("StandardMaterial3D_pupil")
-radius = 0.042
-height = 0.084
+radius = 0.048
+height = 0.096
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_shine"]
+material = SubResource("StandardMaterial3D_eye_white")
+radius = 0.018
+height = 0.036
 radial_segments = 8
 rings = 6
 
 [sub_resource type="SphereMesh" id="SphereMesh_nose"]
 material = SubResource("StandardMaterial3D_cat_pink")
 radius = 0.045
-height = 0.07
-radial_segments = 8
+height = 0.068
+radial_segments = 10
 rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_cheek"]
+material = SubResource("StandardMaterial3D_blush")
+radius = 0.055
+height = 0.075
+radial_segments = 10
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_whisker"]
+material = SubResource("StandardMaterial3D_pupil")
+size = Vector3(0.14, 0.012, 0.012)
+
+[sub_resource type="TorusMesh" id="TorusMesh_collar"]
+material = SubResource("StandardMaterial3D_collar")
+inner_radius = 0.26
+outer_radius = 0.33
+rings = 16
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_bell"]
+material = SubResource("StandardMaterial3D_bell")
+radius = 0.058
+height = 0.116
+radial_segments = 12
+rings = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_arm"]
 material = SubResource("StandardMaterial3D_cat_orange")
 radius = 0.11
 height = 0.36
-radial_segments = 10
-rings = 6
+radial_segments = 12
+rings = 8
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tail"]
 material = SubResource("StandardMaterial3D_cat_orange")
-top_radius = 0.05
-bottom_radius = 0.07
-height = 0.55
-radial_segments = 8
+top_radius = 0.048
+bottom_radius = 0.068
+height = 0.52
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_tip"]
+material = SubResource("StandardMaterial3D_cat_cream")
+radius = 0.055
+height = 0.11
+radial_segments = 10
+rings = 6
 
 [sub_resource type="SphereMesh" id="SphereMesh_foot"]
 material = SubResource("StandardMaterial3D_cat_cream")
 radius = 0.11
 height = 0.16
-radial_segments = 10
-rings = 6
+radial_segments = 12
+rings = 8
 
 [sub_resource type="Gradient" id="Gradient_fart_colors"]
-offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
-colors = PackedColorArray(1, 0.94, 0.28, 0.95, 0.45, 0.95, 0.25, 0.9, 0.25, 0.85, 0.65, 0.65, 0.75, 1, 0.85, 0)
+offsets = PackedFloat32Array(0, 0.3, 0.68, 1)
+colors = PackedColorArray(1, 0.96, 0.24, 0.96, 0.42, 0.98, 0.22, 0.92, 0.22, 0.9, 0.62, 0.62, 0.78, 1, 0.86, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fart_colors"]
 gradient = SubResource("Gradient_fart_colors")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fart"]
-direction = Vector3(0, 0.25, 1)
-spread = 32.0
-initial_velocity_min = 2.5
-initial_velocity_max = 4.8
-gravity = Vector3(0, 1.6, 0)
-scale_min = 0.35
-scale_max = 0.75
+direction = Vector3(0, 0.28, 1)
+spread = 34.0
+initial_velocity_min = 2.6
+initial_velocity_max = 5.2
+gravity = Vector3(0, 1.8, 0)
+scale_min = 0.38
+scale_max = 0.85
 color_ramp = SubResource("GradientTexture1D_fart_colors")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fart_cloud"]
 transparency = 1
 vertex_color_use_as_albedo = true
 albedo_color = Color(1, 1, 1, 1)
-roughness = 0.85
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.45, 0.92, 0.25, 1)
+emission_energy_multiplier = 0.35
 
 [sub_resource type="SphereMesh" id="SphereMesh_fart_puff"]
 material = SubResource("StandardMaterial3D_fart_cloud")
 radius = 0.32
 height = 0.64
-radial_segments = 8
-rings = 6
+radial_segments = 10
+rings = 8
 
 [node name="CatCharacter" type="CharacterBody3D" groups=["player"]]
 collision_layer = 4
@@ -133,33 +196,81 @@ mesh = SubResource("SphereMesh_body")
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.72, 0, -0.05, -0.14)
 mesh = SubResource("SphereMesh_belly")
 
+[node name="Collar" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1, 0, 0.02, -0.02)
+mesh = SubResource("TorusMesh_collar")
+
+[node name="Bell" type="MeshInstance3D" parent="VisualRoot/Body/Collar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.32)
+mesh = SubResource("SphereMesh_bell")
+
 [node name="EarLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
 transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.2, 0.4, -0.04)
 mesh = SubResource("PrismMesh_ear")
+
+[node name="EarInnerLeft" type="MeshInstance3D" parent="VisualRoot/Body/EarLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.03)
+mesh = SubResource("PrismMesh_ear_inner")
 
 [node name="EarRight" type="MeshInstance3D" parent="VisualRoot/Body"]
 transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.2, 0.4, -0.04)
 mesh = SubResource("PrismMesh_ear")
 
+[node name="EarInnerRight" type="MeshInstance3D" parent="VisualRoot/Body/EarRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.03)
+mesh = SubResource("PrismMesh_ear_inner")
+
 [node name="EyeLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.12, 0.22, -0.27)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.125, 0.22, -0.27)
 mesh = SubResource("SphereMesh_eye")
 
 [node name="Pupil" type="MeshInstance3D" parent="VisualRoot/Body/EyeLeft"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
 mesh = SubResource("SphereMesh_pupil")
 
+[node name="Shine" type="MeshInstance3D" parent="VisualRoot/Body/EyeLeft/Pupil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018, 0.02, -0.038)
+mesh = SubResource("SphereMesh_shine")
+
 [node name="EyeRight" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.12, 0.22, -0.27)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.125, 0.22, -0.27)
 mesh = SubResource("SphereMesh_eye")
 
 [node name="Pupil" type="MeshInstance3D" parent="VisualRoot/Body/EyeRight"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
 mesh = SubResource("SphereMesh_pupil")
 
+[node name="Shine" type="MeshInstance3D" parent="VisualRoot/Body/EyeRight/Pupil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018, 0.02, -0.038)
+mesh = SubResource("SphereMesh_shine")
+
+[node name="CheekLeft" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1.1, 0, 0, 0, 0.65, 0, 0, 0, 0.5, -0.2, 0.13, -0.26)
+mesh = SubResource("SphereMesh_cheek")
+
+[node name="CheekRight" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(1.1, 0, 0, 0, 0.65, 0, 0, 0, 0.5, 0.2, 0.13, -0.26)
+mesh = SubResource("SphereMesh_cheek")
+
 [node name="Nose" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.33)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.335)
 mesh = SubResource("SphereMesh_nose")
+
+[node name="WhiskerL1" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 0, 0, 1, -0.22, 0.14, -0.31)
+mesh = SubResource("BoxMesh_whisker")
+
+[node name="WhiskerL2" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.22, 0.1, -0.31)
+mesh = SubResource("BoxMesh_whisker")
+
+[node name="WhiskerR1" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, 0.22, 0.14, -0.31)
+mesh = SubResource("BoxMesh_whisker")
+
+[node name="WhiskerR2" type="MeshInstance3D" parent="VisualRoot/Body"]
+transform = Transform3D(0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 0, 0, 1, 0.22, 0.1, -0.31)
+mesh = SubResource("BoxMesh_whisker")
 
 [node name="LeftArm" type="MeshInstance3D" parent="VisualRoot/Body"]
 transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 0.85, -0.35, -0.02, 0)
@@ -170,8 +281,12 @@ transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 0.85, 0.35, -0.02, 0)
 mesh = SubResource("SphereMesh_arm")
 
 [node name="Tail" type="MeshInstance3D" parent="VisualRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.08, 0.42)
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.08, 0.4)
 mesh = SubResource("CylinderMesh_tail")
+
+[node name="TailTip" type="MeshInstance3D" parent="VisualRoot/Body/Tail"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("SphereMesh_tail_tip")
 
 [node name="LeftFoot" type="MeshInstance3D" parent="VisualRoot"]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1.25, -0.14, 0.08, -0.04)
@@ -187,8 +302,8 @@ script = ExtResource("2_fart_script")
 
 [node name="FartCloudParticles" type="GPUParticles3D" parent="FartPropulsion"]
 emitting = false
-amount = 24
-lifetime = 0.65
+amount = 32
+lifetime = 0.72
 local_coords = false
 process_material = SubResource("ParticleProcessMaterial_fart")
 draw_pass_1 = SubResource("SphereMesh_fart_puff")

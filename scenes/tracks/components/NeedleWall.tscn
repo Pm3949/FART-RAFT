@@ -1,83 +1,136 @@
-[gd_scene load_steps=8 format=3 uid="uid://needle_wall_hazard"]
+[gd_scene format=3 uid="uid://dhh8npefjkh14"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/needle_wall_hazard.gd" id="1_needle_script"]
+[ext_resource type="Script" uid="uid://04m78d7bhtx7" path="res://scripts/gameplay/needle_wall_hazard.gd" id="1_needle_script"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
-size = Vector3(1.1, 2.8, 10.0)
+size = Vector3(1.1, 2.8, 10)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_danger_wall"]
-albedo_color = Color(0.75, 0.14, 0.16, 1)
-roughness = 0.55
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall_body"]
+albedo_color = Color(0.86, 0.14, 0.2, 1)
+metallic = 0.2
+roughness = 0.38
+emission_enabled = true
+emission = Color(0.65, 0.06, 0.1, 1)
+emission_energy_multiplier = 0.25
 
-[sub_resource type="BoxMesh" id="BoxMesh_wall"]
-material = SubResource("StandardMaterial3D_danger_wall")
-size = Vector3(1.1, 2.8, 10.0)
+[sub_resource type="CylinderMesh" id="CylinderMesh_figjo"]
+material = SubResource("StandardMaterial3D_wall_body")
+height = 11.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spike"]
-albedo_color = Color(0.92, 0.94, 0.98, 1)
-metallic = 0.65
-roughness = 0.25
+albedo_color = Color(0.95, 0.96, 0.99, 1)
+metallic = 0.85
+metallic_specular = 0.9
+roughness = 0.24
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_spike"]
 material = SubResource("StandardMaterial3D_spike")
-top_radius = 0.02
-bottom_radius = 0.24
-height = 0.9
-radial_segments = 8
+top_radius = 0.001
+bottom_radius = 0.26625
+height = 1.4
+radial_segments = 16
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hazard_trigger"]
-size = Vector3(2.2, 3.0, 10.2)
+size = Vector3(1.55, 2.6, 9.6)
 
-[node name="NeedleWall" type="StaticBody3D"]
+[node name="NeedleWall" type="StaticBody3D" unique_id=1172011178]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1769984922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("BoxShape3D_wall")
 
-[node name="WallMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-mesh = SubResource("BoxMesh_wall")
+[node name="WallMesh" type="MeshInstance3D" parent="." unique_id=954263406]
+transform = Transform3D(1.62, 0, 0, 0, -4.371139e-08, 1.65, 0, -0.84, -7.21238e-08, 0, 0.5, 0)
+mesh = SubResource("CylinderMesh_figjo")
 
-[node name="Spikes" type="Node3D" parent="."]
+[node name="Spikes" type="Node3D" parent="." unique_id=119097727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 
-[node name="SpikeL1" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.85, 0, -3.6)
+[node name="SpikeL1" type="MeshInstance3D" parent="Spikes" unique_id=188724187]
+transform = Transform3D(-0.70710677, -0.70710677, -8.742278e-08, -0.70710677, 0.70710677, 0, 6.181724e-08, 6.181724e-08, -1, -1, 1, -4)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeL2" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.85, 0, -1.2)
+[node name="SpikeL6" type="MeshInstance3D" parent="Spikes" unique_id=1188062095]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, -1.5, 0, -4)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeL3" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.85, 0, 1.2)
+[node name="SpikeL2" type="MeshInstance3D" parent="Spikes" unique_id=59966795]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, -1.5, 0, -2)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeL4" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.85, 0, 3.6)
+[node name="SpikeL7" type="MeshInstance3D" parent="Spikes" unique_id=1849172416]
+transform = Transform3D(-0.70710677, -0.70710677, -8.742278e-08, -0.70710677, 0.70710677, 0, 6.181724e-08, 6.181724e-08, -1, -1, 1, -2)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeR1" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.85, 0, -3.6)
+[node name="SpikeL8" type="MeshInstance3D" parent="Spikes" unique_id=436886790]
+transform = Transform3D(-0.70710677, -0.70710677, -8.742278e-08, -0.70710677, 0.70710677, 0, 6.181724e-08, 6.181724e-08, -1, -1, 1, 0)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeR2" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.85, 0, -1.2)
+[node name="SpikeL9" type="MeshInstance3D" parent="Spikes" unique_id=1970215919]
+transform = Transform3D(-0.70710677, -0.70710677, -8.742278e-08, -0.70710677, 0.70710677, 0, 6.181724e-08, 6.181724e-08, -1, -1, 1, 2)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeR3" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.85, 0, 1.2)
+[node name="SpikeL10" type="MeshInstance3D" parent="Spikes" unique_id=282252021]
+transform = Transform3D(-0.70710677, -0.70710677, -8.742278e-08, -0.70710677, 0.70710677, 0, 6.181724e-08, 6.181724e-08, -1, -1, 1, 4)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="SpikeR4" type="MeshInstance3D" parent="Spikes"]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.85, 0, 3.6)
+[node name="SpikeL11" type="MeshInstance3D" parent="Spikes" unique_id=2114803256]
+transform = Transform3D(-0.70710677, 0.70710677, 8.742278e-08, 0.70710677, 0.70710677, 0, -6.181724e-08, 6.181724e-08, -1, 1, 1, 4)
 mesh = SubResource("CylinderMesh_spike")
 
-[node name="HazardArea" type="Area3D" parent="." groups=["needle_hazard"]]
+[node name="SpikeL12" type="MeshInstance3D" parent="Spikes" unique_id=327098089]
+transform = Transform3D(-0.70710677, 0.70710677, 8.742278e-08, 0.70710677, 0.70710677, 0, -6.181724e-08, 6.181724e-08, -1, 1, 1, 2)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeL13" type="MeshInstance3D" parent="Spikes" unique_id=2143350100]
+transform = Transform3D(-0.70710677, 0.70710677, 8.742278e-08, 0.70710677, 0.70710677, 0, -6.181724e-08, 6.181724e-08, -1, 1, 1, 0)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeL14" type="MeshInstance3D" parent="Spikes" unique_id=1285233730]
+transform = Transform3D(-0.70710677, 0.70710677, 8.742278e-08, 0.70710677, 0.70710677, 0, -6.181724e-08, 6.181724e-08, -1, 1, 1, -2)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeL15" type="MeshInstance3D" parent="Spikes" unique_id=1604369032]
+transform = Transform3D(-0.70710677, 0.70710677, 8.742278e-08, 0.70710677, 0.70710677, 0, -6.181724e-08, 6.181724e-08, -1, 1, 1, -4)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeL3" type="MeshInstance3D" parent="Spikes" unique_id=1405011621]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, -1.5, 0, 2)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeL5" type="MeshInstance3D" parent="Spikes" unique_id=923139930]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, -1.5, 0, 0)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeL4" type="MeshInstance3D" parent="Spikes" unique_id=119351986]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, -1.5, 0, 4)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeR1" type="MeshInstance3D" parent="Spikes" unique_id=1469337025]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.5, 0, 0)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeR5" type="MeshInstance3D" parent="Spikes" unique_id=1328761176]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.5, 0, -4)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeR2" type="MeshInstance3D" parent="Spikes" unique_id=1645265229]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.5, 0, -2)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeR3" type="MeshInstance3D" parent="Spikes" unique_id=1443877120]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.5, 0, 2)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="SpikeR4" type="MeshInstance3D" parent="Spikes" unique_id=1981264114]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.5, 0, 4)
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="HazardArea" type="Area3D" parent="." unique_id=1542641866 groups=["needle_hazard"]]
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_needle_script")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HazardArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HazardArea" unique_id=1660664863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("BoxShape3D_hazard_trigger")

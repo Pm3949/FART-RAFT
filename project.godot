@@ -13,8 +13,8 @@ config_version=5
 config/name="FART RAFT"
 config/description="One Raft. Four Players. Total Chaos."
 run/main_scene="res://scenes/ui/HomeScreen.tscn"
-config/features=PackedStringArray("4.7", "Mobile")
 config/quit_on_go_back=false
+config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
 
@@ -79,9 +79,9 @@ slap={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
 renderer/rendering_method="mobile"
-renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true

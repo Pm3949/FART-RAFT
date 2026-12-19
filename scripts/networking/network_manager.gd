@@ -5,8 +5,9 @@ signal lobby_updated()
 signal connection_succeeded()
 signal connection_failed(reason: String)
 signal match_started(track_index: int, mode_id: String)
-signal client_input_received(peer_id: int, aim: Vector2, fart: bool, boost: bool)
+signal client_input_received(peer_id: int, seat: int, aim: Vector2, fart_pressed: bool, power: float, slap: bool)
 signal raft_snapshot_received(snapshot: Dictionary)
+signal match_event_received(event_type: String, data: Dictionary)
 signal peer_left_match(peer_id: int, seat_index: int)
 
 const DEFAULT_PORT: int = 7777
@@ -14,6 +15,7 @@ const MAX_CLIENTS: int = 15
 
 var is_multiplayer_active: bool = false
 var is_host: bool = false
+var is_dedicated_server: bool = false
 var current_port: int = DEFAULT_PORT
 var peers: Dictionary = {} # peer_id (int) -> Dictionary
 
@@ -24,6 +26,26 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	_check_dedicated_server_args()
+
+
+func _check_dedicated_server_args() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if not args.has("--server"):
+		return
+	var port: int = DEFAULT_PORT
+	for a: String in args:
+		if a.begins_with("--port="):
+			port = int(a.split("=", false, 1)[1])
+	is_dedicated_server = true
+	call_deferred("_start_dedicated_server", port)
+
+
+func _start_dedicated_server(port: int) -> void:
+	var err: Error = host_game(port, MAX_CLIENTS)
+	if err == OK:
+		peers.erase(1) # Dedicated server does not occupy a raft seat
+		print("[DedicatedServer] Listening on UDP port %d (Room Code: %s)" % [port, get_local_room_code()])
 
 
 func host_game(port: int = DEFAULT_PORT, max_peers: int = MAX_CLIENTS) -> Error:
@@ -123,20 +145,47 @@ func set_local_ready(ready: bool) -> void:
 	)
 
 
+func request_seat_change(seat_index: int) -> void:
+	if is_multiplayer_active:
+		_rpc_request_seat_change.rpc_id(1, clampi(seat_index, 0, 15))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_request_seat_change(seat_index: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = 1
+	if not peers.has(sender_id):
+		return
+	for pid: Variant in peers:
+		if int(pid) != sender_id and int(peers[pid]["seat_index"]) == seat_index:
+			return
+	peers[sender_id]["seat_index"] = seat_index
+	peers[sender_id]["team_index"] = seat_index / 4
+	_rpc_sync_lobby.rpc(peers)
+
+
 func request_start_match(track_index: int, mode_id: String) -> void:
 	if is_host and is_multiplayer_active:
 		_rpc_start_match.rpc(track_index, mode_id)
 
 
-func send_client_input(aim: Vector2, fart: bool, boost: bool) -> void:
+func send_client_input(seat: int, aim: Vector2, fart_pressed: bool, power: float, slap: bool) -> void:
 	if not is_multiplayer_active or is_host:
 		return
-	_rpc_receive_client_input.rpc_id(1, aim, fart, boost)
+	_rpc_receive_client_input.rpc_id(1, seat, aim, fart_pressed, power, slap)
 
 
 func broadcast_raft_snapshot(snapshot: Dictionary) -> void:
 	if is_host and is_multiplayer_active:
 		_rpc_receive_raft_snapshot.rpc(snapshot)
+
+
+func broadcast_match_event(event_type: String, data: Dictionary = {}) -> void:
+	if is_host and is_multiplayer_active:
+		_rpc_match_event.rpc(event_type, data)
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -148,6 +197,14 @@ func _rpc_update_peer_profile(char_id: String, fart_color_id: String, ready: boo
 		sender_id = 1
 	_register_peer(sender_id, char_id, fart_color_id, ready)
 	_rpc_sync_lobby.rpc(peers)
+	if is_dedicated_server and not peers.is_empty():
+		var all_ready: bool = true
+		for pid: Variant in peers:
+			if not bool(peers[pid].get("ready", false)):
+				all_ready = false
+				break
+		if all_ready:
+			request_start_match(SessionState.selected_track_index, SessionState.selected_mode_id)
 
 
 @rpc("authority", "call_local", "reliable")
@@ -161,14 +218,16 @@ func _rpc_start_match(track_index: int, mode_id: String) -> void:
 	SessionState.selected_track_index = track_index
 	SessionState.selected_mode_id = mode_id
 	match_started.emit(track_index, mode_id)
+	if is_dedicated_server:
+		get_tree().change_scene_to_file("res://scenes/main/Main.tscn")
 
 
 @rpc("any_peer", "unreliable_ordered")
-func _rpc_receive_client_input(aim: Vector2, fart: bool, boost: bool) -> void:
+func _rpc_receive_client_input(seat: int, aim: Vector2, fart_pressed: bool, power: float, slap: bool) -> void:
 	if not multiplayer.is_server():
 		return
 	var sender_id: int = multiplayer.get_remote_sender_id()
-	client_input_received.emit(sender_id, aim, fart, boost)
+	client_input_received.emit(sender_id, seat, aim, fart_pressed, power, slap)
 
 
 @rpc("authority", "unreliable_ordered")
@@ -176,6 +235,13 @@ func _rpc_receive_raft_snapshot(snapshot: Dictionary) -> void:
 	if multiplayer.is_server():
 		return
 	raft_snapshot_received.emit(snapshot)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_match_event(event_type: String, data: Dictionary) -> void:
+	if multiplayer.is_server():
+		return
+	match_event_received.emit(event_type, data)
 
 
 func _register_peer(peer_id: int, char_id: String, color_id: String, ready: bool) -> void:

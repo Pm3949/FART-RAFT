@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://tube_floatie_obstacle"]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/swimming_pool_floaty_-_tubes.glb" id="1_tube_glb"]
 [ext_resource type="Script" path="res://scripts/gameplay/single_tube_visual.gd" id="2_single_tube"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://monkey_character_scene"]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/fart_propulsion.gd" id="2_fart"]
@@ -29,7 +29,6 @@ color_ramp = SubResource("GradientTexture1D_fart_colors")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fart_cloud"]
 transparency = 1
 vertex_color_use_as_albedo = true
-albedo_color = Color(1, 1, 1, 1)
 roughness = 0.85
 
 [sub_resource type="SphereMesh" id="SphereMesh_fart_puff"]
@@ -54,7 +53,7 @@ shape = SubResource("CapsuleShape3D_char")
 [node name="AutoFit" type="Node3D" parent="VisualRoot"]
 script = ExtResource("3_autofit")
 target_width = 0.0
-target_height = 1.1
+target_height = 1.05
 
 [node name="Model" parent="VisualRoot/AutoFit" instance=ExtResource("4_glb")]
 
@@ -66,6 +65,5 @@ script = ExtResource("2_fart")
 emitting = false
 amount = 24
 lifetime = 0.65
-local_coords = false
 process_material = SubResource("ParticleProcessMaterial_fart")
 draw_pass_1 = SubResource("SphereMesh_fart_puff")

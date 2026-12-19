@@ -15,10 +15,10 @@ shader_parameter/u_amp_2 = 0.16
 shader_parameter/u_freq_2 = 0.31
 shader_parameter/u_speed_2 = 1.9
 shader_parameter/u_dir_2 = Vector2(-0.4511, 0.8924)
-shader_parameter/u_shallow_color = Color(0.08, 0.72, 0.82, 1)
-shader_parameter/u_deep_color = Color(0.02, 0.32, 0.62, 1)
-shader_parameter/u_foam_color = Color(0.92, 0.98, 1, 1)
-shader_parameter/u_foam_threshold = 0.24
+shader_parameter/u_shallow_color = Color(0.06, 0.67, 0.78, 1)
+shader_parameter/u_deep_color = Color(0.02, 0.30, 0.58, 1)
+shader_parameter/u_foam_color = Color(0.94, 0.99, 1, 1)
+shader_parameter/u_foam_threshold = 0.34
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ocean"]
 material = SubResource("ShaderMaterial_ocean")
@@ -27,11 +27,11 @@ subdivide_width = 96
 subdivide_depth = 96
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tropical"]
-sky_top_color = Color(0.18, 0.62, 0.96, 1)
-sky_horizon_color = Color(0.65, 0.89, 0.98, 1)
-ground_bottom_color = Color(0.03, 0.3, 0.58, 1)
-ground_horizon_color = Color(0.55, 0.84, 0.95, 1)
-sun_angle_max = 35.0
+sky_top_color = Color(0.13, 0.54, 0.96, 1)
+sky_horizon_color = Color(0.68, 0.90, 1, 1)
+ground_bottom_color = Color(0.02, 0.26, 0.54, 1)
+ground_horizon_color = Color(0.24, 0.66, 0.90, 1)
+sun_angle_max = 28.0
 
 [sub_resource type="Sky" id="Sky_tropical"]
 sky_material = SubResource("ProceduralSkyMaterial_tropical")

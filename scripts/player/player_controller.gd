@@ -3,10 +3,22 @@ extends CharacterBody3D
 ## Controls character movement on the raft, procedural animations, and fart propulsion.
 
 signal coin_collected(amount: int)
+signal slapped_teammate(target: PlayerController)
+signal jumped()
+
+const SLAP_COOLDOWN_SEC: float = 1.6
+const SLAP_WHIFF_COOLDOWN_SEC: float = 0.4
+const SLAP_STUN_SEC: float = 1.1
+const SLAP_RANGE: float = 3.6
+## Angular impulse that rocks the raft when someone gets slapped (an internal push cannot
+## move the whole raft, it can only make it rock).
+const SLAP_NUDGE_IMPULSE: float = 72.0
 
 @export_group("Movement")
 @export var move_speed: float = 4.6
 @export var jump_velocity: float = 5.4
+@export var raft_jump_impulse: float = 185.0
+@export var jump_cooldown_sec: float = 0.85
 @export var rotation_speed: float = 11.0
 @export var gravity: float = 16.0
 @export var raft_boundary_half_extents: Vector2 = Vector2(1.25, 1.35)
@@ -33,9 +45,17 @@ var _ocean: OceanWaveSystem
 var _respawn_timer: float = 0.0
 var _outcome_state: String = "playing"
 var _touch_jump_queued: bool = false
+var _seat_slide: float = 0.0
+var _seat_jump_y: float = 0.0
+var _seat_jump_vel: float = 0.0
+var _jump_cooldown_timer: float = 0.0
+var _slap_cooldown_timer: float = 0.0
+var _slap_stun_timer: float = 0.0
+var _slap_anim_timer: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"player")
 	if not raft_path.is_empty():
 		_raft = get_node_or_null(raft_path) as RaftController
 	if not _raft:
@@ -78,18 +98,39 @@ func _physics_process(delta: float) -> void:
 			_respawn_on_raft()
 		return
 
+	if _raft and _raft.network_controlled_client and seat_index >= 0:
+		var seat_local: Vector3 = _raft.get_seat_local_position(seat_index)
+		var inward: Vector3 = -_raft.get_seat_outward_world(seat_index)
+		rotation.y = lerp_angle(rotation.y, atan2(-inward.x, -inward.z), rotation_speed * delta)
+		global_position = _raft.to_global(seat_local)
+		var prop: bool = _fart_propulsion != null and _fart_propulsion.is_propelling
+		_update_procedural_animation(delta, 0.0, prop, false)
+		return
+
+	if _jump_cooldown_timer > 0.0:
+		_jump_cooldown_timer = maxf(0.0, _jump_cooldown_timer - delta)
+	if _slap_cooldown_timer > 0.0:
+		_slap_cooldown_timer = maxf(0.0, _slap_cooldown_timer - delta)
+	if _slap_stun_timer > 0.0:
+		_slap_stun_timer = maxf(0.0, _slap_stun_timer - delta)
+	if _slap_anim_timer > 0.0:
+		_slap_anim_timer = maxf(0.0, _slap_anim_timer - delta)
+
 	var sampled: PlayerInputData = _input_provider.sample_input(delta) if _input_provider else null
 	var input_vec: Vector2 = sampled.aim if sampled else Vector2.ZERO
 	var move_dir: Vector3 = _get_camera_relative_direction(input_vec)
+
+	if sampled and sampled.slap and _slap_cooldown_timer <= 0.0:
+		_perform_slap()
 
 	if seat_index >= 0 and _raft:
 		_step_seated_movement(delta, move_dir)
 	else:
 		_step_free_movement(delta, move_dir)
 
-	var wants_propel: bool = sampled.fart if sampled else false
-	var wants_boost: bool = sampled.boost if sampled else false
-	var thrust_dir: Vector3 = move_dir if move_dir.length_squared() > 0.05 else -global_transform.basis.z
+	var wants_propel: bool = (sampled.fart if sampled else false) and _slap_stun_timer <= 0.0
+	var wants_boost: bool = (sampled.boost if sampled else false) and _slap_stun_timer <= 0.0
+	var thrust_dir: Vector3 = -_raft.get_seat_outward_world(seat_index) if (seat_index >= 0 and _raft) else (move_dir if move_dir.length_squared() > 0.05 else -global_transform.basis.z)
 	var thrust_origin: Vector3 = _raft.get_seat_world_position(seat_index) if (seat_index >= 0 and _raft) else global_position
 	var is_propelling: bool = false
 	if _fart_propulsion:
@@ -99,10 +140,12 @@ func _physics_process(delta: float) -> void:
 			wants_boost,
 			thrust_dir,
 			_raft,
-			thrust_origin
+			thrust_origin,
+			seat_index
 		)
 
-	_update_procedural_animation(delta, move_dir.length(), is_propelling, not is_on_floor())
+	var airborne: bool = (_seat_jump_y > 0.05) if (seat_index >= 0 and _raft) else (not is_on_floor())
+	_update_procedural_animation(delta, move_dir.length(), is_propelling, airborne)
 	_check_water_fall()
 
 
@@ -114,24 +157,63 @@ func set_seat(raft: RaftController, new_seat_index: int) -> void:
 		global_position = _raft.get_seat_world_position(seat_index)
 
 
+## Put the player exactly on their seat (used on spawn / respawn).
+func snap_to_seat() -> void:
+	_seat_jump_y = 0.0
+	_seat_jump_vel = 0.0
+	if _raft and seat_index >= 0:
+		global_position = _raft.to_global(_raft.get_seat_local_position(seat_index))
+		velocity = _raft.linear_velocity
+		reset_physics_interpolation()
+
+
+func _consume_jump_requested() -> bool:
+	var kb_jump: bool = InputMap.has_action(&"jump") and Input.is_action_just_pressed("jump")
+	var wants: bool = kb_jump or _touch_jump_queued
+	_touch_jump_queued = false
+	return wants
+
+
 func _step_seated_movement(delta: float, move_dir: Vector3) -> void:
-	var seat_local: Vector3 = _raft.get_seat_local_position(seat_index)
-	var shift_local := Vector3.ZERO
+	var wants_jump: bool = _consume_jump_requested()
+	if wants_jump and _seat_jump_y <= 0.04:
+		_seat_jump_vel = jump_velocity
+		if _jump_cooldown_timer <= 0.0 and (_raft.get_submerged_ratio() > 0.05 or _raft.get_contact_count() > 0):
+			_raft.apply_central_impulse(Vector3.UP * raft_jump_impulse)
+			_jump_cooldown_timer = jump_cooldown_sec
+		jumped.emit()
+
+	if _seat_jump_y > 0.0 or _seat_jump_vel > 0.0:
+		_seat_jump_vel -= gravity * delta
+		_seat_jump_y += _seat_jump_vel * delta
+		if _seat_jump_y <= 0.0:
+			_seat_jump_y = 0.0
+			_seat_jump_vel = 0.0
+
+	var base_local: Vector3 = _raft.get_seat_local_position(seat_index)
 	if move_dir.length_squared() > 0.01:
 		var local_dir: Vector3 = _raft.global_transform.basis.inverse() * move_dir
 		local_dir.y = 0.0
-		shift_local = local_dir.limit_length(1.0) * seat_shift_radius
-		var target_yaw: float = atan2(-move_dir.x, -move_dir.z)
-		rotation.y = lerp_angle(rotation.y, target_yaw, rotation_speed * delta)
-	var target_world: Vector3 = _raft.to_global(seat_local + shift_local)
-	global_position = global_position.lerp(target_world, clampf(16.0 * delta, 0.0, 1.0))
+		var radial := Vector3(base_local.x, 0.0, base_local.z)
+		if radial.length_squared() > 0.001:
+			radial = radial.normalized()
+			var tangent := Vector3(radial.z, 0.0, -radial.x)
+			var slide_input: float = local_dir.dot(tangent)
+			_seat_slide = wrapf(_seat_slide + slide_input * 2.4 * delta, -PI, PI)
+			_raft.set_seat_slide(seat_index, _seat_slide)
+
+	var seat_local: Vector3 = _raft.get_seat_local_position(seat_index)
+	var inward: Vector3 = -_raft.get_seat_outward_world(seat_index)
+	var target_yaw: float = atan2(-inward.x, -inward.z)
+	rotation.y = lerp_angle(rotation.y, target_yaw, rotation_speed * delta)
+	# Rigidly attached to the seat (plus vertical hop offset when jumping).
+	global_position = _raft.to_global(seat_local + Vector3(0.0, _seat_jump_y, 0.0))
 	velocity = _raft.linear_velocity
 	_raft.apply_character_weight(global_position, 14.0)
 
 
 func _step_free_movement(delta: float, move_dir: Vector3) -> void:
-	var wants_jump: bool = Input.is_action_just_pressed("jump") or _touch_jump_queued
-	_touch_jump_queued = false
+	var wants_jump: bool = _consume_jump_requested()
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	elif wants_jump:
@@ -191,8 +273,49 @@ func trigger_touch_jump() -> void:
 	_touch_jump_queued = true
 
 
+func apply_slap_stun(duration: float = SLAP_STUN_SEC) -> void:
+	_slap_stun_timer = maxf(_slap_stun_timer, duration)
+
+
+func is_slap_stunned() -> bool:
+	return _slap_stun_timer > 0.0
+
+
+func _perform_slap() -> void:
+	_slap_anim_timer = 0.28
+	var best_target: PlayerController = null
+	var best_dist: float = SLAP_RANGE
+	for node: Node in get_tree().get_nodes_in_group("player"):
+		if node == self or not (node is PlayerController):
+			continue
+		var other := node as PlayerController
+		var d: float = global_position.distance_to(other.global_position)
+		if d <= best_dist:
+			best_dist = d
+			best_target = other
+	if best_target:
+		_slap_cooldown_timer = SLAP_COOLDOWN_SEC
+		best_target.apply_slap_stun(SLAP_STUN_SEC)
+		if _raft:
+			var push_dir: Vector3 = (best_target.global_position - global_position)
+			push_dir.y = 0.0
+			if push_dir.length_squared() > 0.001:
+				var pnorm: Vector3 = push_dir.normalized()
+				# Newton's 3rd law: a slap between two people ON the raft cancels out as a linear
+				# push, but the raft still rocks. tilt axis = UP x push direction.
+				_raft.apply_torque_impulse(Vector3.UP.cross(pnorm) * SLAP_NUDGE_IMPULSE)
+				_raft.apply_central_impulse(pnorm * 14.0)
+		slapped_teammate.emit(best_target)
+	else:
+		_slap_cooldown_timer = SLAP_WHIFF_COOLDOWN_SEC
+
+
 func set_match_outcome(outcome: String) -> void:
 	_outcome_state = outcome
+	if outcome == "playing" and _visual_root:
+		_visual_root.rotation = Vector3.ZERO
+		_visual_root.position = Vector3.ZERO
+		_visual_root.scale = Vector3.ONE
 	if outcome != "playing" and _fart_propulsion:
 		_fart_propulsion.step_propulsion(0.016, false, false, Vector3.ZERO, null, global_position)
 
@@ -255,7 +378,19 @@ func _update_procedural_animation(delta: float, move_amount: float, is_propellin
 
 	_anim_time += delta * (10.0 if move_amount > 0.1 else 3.0)
 
-	if is_propelling:
+	if _slap_anim_timer > 0.0:
+		var swing: float = sin((_slap_anim_timer / 0.28) * PI)
+		_visual_root.rotation.x = -0.35 * swing
+		_visual_root.rotation.z = 0.28 * swing
+		_visual_root.scale = Vector3(1.12, 0.94, 1.12)
+		if _left_limb and _right_limb:
+			_right_limb.rotation.z = -1.6 * swing
+			_left_limb.rotation.z = 0.45
+	elif _slap_stun_timer > 0.0:
+		_visual_root.rotation.z = sin(_anim_time * 5.0) * 0.35
+		_visual_root.rotation.x = 0.22
+		_visual_root.scale = Vector3(1.08, 0.9, 1.08)
+	elif is_propelling:
 		var wobble: float = sin(_anim_time * 3.5) * 0.08
 		_visual_root.rotation.x = lerpf(_visual_root.rotation.x, -0.32 + wobble, 12.0 * delta)
 		_visual_root.rotation.z = lerpf(_visual_root.rotation.z, wobble * 0.8, 12.0 * delta)

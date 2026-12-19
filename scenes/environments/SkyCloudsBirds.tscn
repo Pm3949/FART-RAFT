@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/sky_ambience.gd" id="1_sky"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloud"]
+albedo_color = Color(0.99, 0.995, 1, 1)
+roughness = 0.92
+emission_enabled = true
+emission = Color(0.86, 0.94, 1, 1)
+emission_energy_multiplier = 0.16
+
+[sub_resource type="SphereMesh" id="SphereMesh_puff_lg"]
+material = SubResource("StandardMaterial3D_cloud")
+radius = 4.6
+height = 7.4
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_puff_md"]
+material = SubResource("StandardMaterial3D_cloud")
+radius = 3.4
+height = 5.6
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_puff_sm"]
+material = SubResource("StandardMaterial3D_cloud")
+radius = 2.5
+height = 4.2
+radial_segments = 12
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bird"]
+albedo_color = Color(0.98, 0.99, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_bird"]
+material = SubResource("StandardMaterial3D_bird")
+size = Vector3(1.1, 0.22, 0.55)
+
+[node name="SkyCloudsBirds" type="Node3D"]
+script = ExtResource("1_sky")
+cloud_speed = 0.85
+
+[node name="Clouds" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, -58)
+
+[node name="Cloud1" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1.5, 6)
+
+[node name="P1" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(1.2, 0, 0, 0, 0.85, 0, 0, 0, 0.9, 0, 0.4, 0)
+mesh = SubResource("SphereMesh_puff_lg")
+
+[node name="P2" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(1.1, 0, 0, 0, 0.8, 0, 0, 0, 0.9, -4.4, -0.5, 0.4)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="P3" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(1.1, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 4.5, -0.4, 0.2)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="P4" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 2.0, 2.1, -0.3)
+mesh = SubResource("SphereMesh_puff_sm")
+
+[node name="Cloud2" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.5, -4)
+
+[node name="P1" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(1.25, 0, 0, 0, 0.88, 0, 0, 0, 0.9, 0, 0.5, 0)
+mesh = SubResource("SphereMesh_puff_lg")
+
+[node name="P2" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(1.05, 0, 0, 0, 0.82, 0, 0, 0, 0.9, -4.6, -0.5, 0.3)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="P3" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(1.1, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 4.8, -0.3, 0.1)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="P4" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, -1.8, 2.3, 0.2)
+mesh = SubResource("SphereMesh_puff_sm")
+
+[node name="Cloud3" type="Node3D" parent="Clouds"]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -8, 4.5, -18)
+
+[node name="P1" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(1.2, 0, 0, 0, 0.85, 0, 0, 0, 0.9, 0, 0.2, 0)
+mesh = SubResource("SphereMesh_puff_lg")
+
+[node name="P2" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, -4.2, -0.6, 0.2)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="P3" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 4.1, -0.5, 0.3)
+mesh = SubResource("SphereMesh_puff_sm")
+
+[node name="Cloud4" type="Node3D" parent="Clouds"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 74, 1.0, -12)
+
+[node name="P1" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(1.2, 0, 0, 0, 0.85, 0, 0, 0, 0.9, 0, 0.4, 0)
+mesh = SubResource("SphereMesh_puff_lg")
+
+[node name="P2" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, -4.4, -0.4, 0.2)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="P3" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 4.4, -0.4, -0.2)
+mesh = SubResource("SphereMesh_puff_sm")
+
+[node name="Cloud5" type="Node3D" parent="Clouds"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -78, 0.8, -10)
+
+[node name="P1" type="MeshInstance3D" parent="Clouds/Cloud5"]
+transform = Transform3D(1.2, 0, 0, 0, 0.85, 0, 0, 0, 0.9, 0, 0.4, 0)
+mesh = SubResource("SphereMesh_puff_lg")
+
+[node name="P2" type="MeshInstance3D" parent="Clouds/Cloud5"]
+transform = Transform3D(1.0, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 4.4, -0.4, 0.2)
+mesh = SubResource("SphereMesh_puff_md")
+
+[node name="Birds" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, -44)
+
+[node name="Bird1" type="MeshInstance3D" parent="Birds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+mesh = SubResource("PrismMesh_bird")
+
+[node name="Bird2" type="MeshInstance3D" parent="Birds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.2, 8)
+mesh = SubResource("PrismMesh_bird")

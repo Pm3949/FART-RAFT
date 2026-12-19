@@ -1,91 +1,166 @@
-[gd_scene load_steps=11 format=3 uid="uid://home_screen_scene"]
+[gd_scene format=3 uid="uid://dqlc56xukal4r"]
 
-[ext_resource type="Script" path="res://scripts/ui/home_screen.gd" id="1_home_script"]
-[ext_resource type="PackedScene" uid="uid://tropical_ocean_env" path="res://scenes/environments/TropicalOcean.tscn" id="2_ocean"]
-[ext_resource type="PackedScene" uid="uid://wooden_raft_scene" path="res://scenes/raft/Raft.tscn" id="3_raft"]
+[ext_resource type="Script" uid="uid://fj14d5qtwlpc" path="res://scripts/ui/home_screen.gd" id="1_home_script"]
+[ext_resource type="PackedScene" path="res://scenes/environments/TropicalOcean.tscn" id="2_ocean"]
+[ext_resource type="PackedScene" path="res://scenes/raft/Raft.tscn" id="3_raft"]
+[ext_resource type="Theme" uid="uid://bgwfp776fc1uh" path="res://assets/materials/tropical_ui_theme.tres" id="4_theme"]
+[ext_resource type="Script" path="res://scripts/ui/party_icon.gd" id="5_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PartyToggleRow.tscn" id="6_toggle"]
+[ext_resource type="PackedScene" path="res://scenes/environments/SkyCloudsBirds.tscn" id="7_sky"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-bg_color = Color(0.06, 0.19, 0.31, 0.86)
+[sub_resource type="Gradient" id="Gradient_left_mist"]
+offsets = PackedFloat32Array(0, 0.34, 0.62, 1)
+colors = PackedColorArray(0.96, 0.973, 1, 0.72, 0.96, 0.973, 1, 0.36, 0.96, 0.973, 1, 0.04, 0.96, 0.973, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_left_mist"]
+gradient = SubResource("Gradient_left_mist")
+width = 256
+height = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_logo_badge"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.82, 0.4, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.35, 0.88, 0.98, 0.85)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
+border_width_bottom = 6
+border_color = Color(1, 0.42, 0.21, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.09, 0.14, 0.24, 0.18)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
-bg_color = Color(0.08, 0.24, 0.38, 0.9)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tagline_pill"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.94)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 0.82, 0.25, 0.9)
+border_color = Color(0.86, 0.9, 0.97, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_profile_pill"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.82, 0.88, 0.97, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.09, 0.14, 0.24, 0.14)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_circle"]
+bg_color = Color(0.93, 0.96, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.098, 0.71, 0.996, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lv_badge"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.82, 0.4, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.88, 0.62, 0.12, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tracks_pill"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.91, 0.96, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.86, 0.98, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 1, 1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.82, 0.88, 0.97, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.09, 0.14, 0.24, 0.18)
+shadow_size = 26
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loadout_box"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.96, 0.973, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.9, 0.98, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_btn"]
-bg_color = Color(0.24, 0.82, 0.28, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 5
-border_color = Color(0.82, 1, 0.65, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_hover"]
-bg_color = Color(0.3, 0.9, 0.34, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 5
-border_color = Color(1, 1, 0.8, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_btn"]
-bg_color = Color(0.14, 0.48, 0.72, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 4
-border_color = Color(0.65, 0.92, 1, 0.9)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_hover"]
-bg_color = Color(0.2, 0.58, 0.84, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 4
-border_color = Color(0.85, 0.98, 1, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[node name="HomeScreen" type="Control"]
+[node name="HomeScreen" type="Control" unique_id=1580565006]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("1_home_script")
 
-[node name="BackgroundViewportContainer" type="SubViewportContainer" parent="."]
+[node name="BackgroundViewportContainer" type="SubViewportContainer" parent="." unique_id=1322200943]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -94,468 +169,1065 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="BackgroundViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="BackgroundViewportContainer" unique_id=429902198]
 handle_input_locally = false
 size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
-[node name="ShowcaseScene" type="Node3D" parent="BackgroundViewportContainer/SubViewport"]
+[node name="ShowcaseScene" type="Node3D" parent="BackgroundViewportContainer/SubViewport" unique_id=1264298859]
 
-[node name="TropicalOcean" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene" instance=ExtResource("2_ocean")]
+[node name="TropicalOcean" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene" unique_id=597004247 instance=ExtResource("2_ocean")]
 
-[node name="Raft" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene" instance=ExtResource("3_raft")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+[node name="SkyCloudsBirds" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene" instance=ExtResource("7_sky")]
 
-[node name="CharacterHolder" type="Node3D" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene/Raft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+[node name="Raft" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene" unique_id=60719596 instance=ExtResource("3_raft")]
+transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, 0, 0.28, 0)
 
-[node name="CameraPivot" type="Node3D" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene"]
-transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 1.3, 0)
+[node name="CharacterHolder" type="Node3D" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene/Raft" unique_id=802694278]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.14, 0.98, 0.48)
 
-[node name="Camera3D" type="Camera3D" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene/CameraPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.8, 7.2)
+[node name="CameraPivot" type="Node3D" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene" unique_id=393938937]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 1.05, 0)
+
+[node name="Camera3D" type="Camera3D" parent="BackgroundViewportContainer/SubViewport/ShowcaseScene/CameraPivot" unique_id=1375609818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 5.4)
+h_offset = 0.0
 current = true
-fov = 52.0
+fov = 44.0
 
-[node name="SafeMargin" type="MarginContainer" parent="."]
+[node name="LeftMist" type="TextureRect" parent="." unique_id=1942860001]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 24
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_left_mist")
 
-[node name="TopBar" type="HBoxContainer" parent="SafeMargin"]
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=1207489373]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="RootVBox" type="VBoxContainer" parent="SafeMargin" unique_id=1207489374]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin/RootVBox" unique_id=652468942]
 layout_mode = 2
 size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
 
-[node name="BrandBox" type="VBoxContainer" parent="SafeMargin/TopBar"]
+[node name="BrandBox" type="HBoxContainer" parent="SafeMargin/RootVBox/TopBar" unique_id=2099384933]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
 
-[node name="LogoLabel" type="Label" parent="SafeMargin/TopBar/BrandBox"]
+[node name="LogoBadge" type="PanelContainer" parent="SafeMargin/RootVBox/TopBar/BrandBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.28, 1)
-theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.28, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 46
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_logo_badge")
+
+[node name="LogoLabel" type="Label" parent="SafeMargin/RootVBox/TopBar/BrandBox/LogoBadge" unique_id=614707686]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 26
 text = "FART RAFT"
 
-[node name="TaglineLabel" type="Label" parent="SafeMargin/TopBar/BrandBox"]
+[node name="TaglinePill" type="PanelContainer" parent="SafeMargin/RootVBox/TopBar/BrandBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.98, 1, 1)
-theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.28, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 16
-text = "One Raft. Four Players. Total Chaos."
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tagline_pill")
 
-[node name="ProfilePill" type="PanelContainer" parent="SafeMargin/TopBar"]
+[node name="TaglineLabel" type="Label" parent="SafeMargin/RootVBox/TopBar/BrandBox/TaglinePill" unique_id=335080625]
 layout_mode = 2
-size_flags_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+theme_override_colors/font_color = Color(0.24, 0.34, 0.52, 1)
+theme_override_font_sizes/font_size = 11
+text = "ONE RAFT. FOUR PLAYERS. TOTAL CHAOS."
 
-[node name="Margin" type="MarginContainer" parent="SafeMargin/TopBar/ProfilePill"]
+[node name="RightNav" type="HBoxContainer" parent="SafeMargin/RootVBox/TopBar"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="ProfilePill" type="PanelContainer" parent="SafeMargin/RootVBox/TopBar/RightNav" unique_id=1727652595]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_profile_pill")
+
+[node name="Margin" type="HBoxContainer" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill" unique_id=1211506803]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="AvatarFrame" type="PanelContainer" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_circle")
+
+[node name="AvatarTex" type="TextureRect" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin/AvatarFrame"]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LvBadge" type="Label" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_lv_badge")
+text = "Lv.1"
+
+[node name="XpCol" type="VBoxContainer" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="ProfileLabel" type="Label" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin/XpCol" unique_id=1152651988]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "XP 0 / 200"
+
+[node name="XpBar" type="ProgressBar" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin/XpCol"]
+custom_minimum_size = Vector2(104, 8)
+layout_mode = 2
+max_value = 200.0
+value = 20.0
+show_percentage = false
+
+[node name="TracksBadge" type="Label" parent="SafeMargin/RootVBox/TopBar/RightNav/ProfilePill/Margin"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.05, 0.48, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tracks_pill")
+text = "1/4 Tracks"
+
+[node name="TopSettingsBtn" type="Button" parent="SafeMargin/RootVBox/TopBar/RightNav"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Settings"
+text = ""
+
+[node name="CenterArea" type="Control" parent="SafeMargin/RootVBox" unique_id=115744681]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="LeftDock" type="Control" parent="SafeMargin/RootVBox/CenterArea"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 500.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HomePanel" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock" unique_id=1564911492]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -255.0
+offset_bottom = 255.0
+grow_horizontal = 1
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="Scroll" type="ScrollContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll" unique_id=1383094415]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 11
+
+[node name="LoadoutCard" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
+
+[node name="LoadoutVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/LoadoutCard"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TopLoadoutRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/LoadoutCard/LoadoutVBox"]
+layout_mode = 2
+
+[node name="ReadyTag" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/LoadoutCard/LoadoutVBox/TopLoadoutRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.098, 0.71, 0.996, 1)
+theme_override_font_sizes/font_size = 11
+text = "SELECTED GAME SUMMARY"
+
+[node name="BestRecordPill" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/LoadoutCard/LoadoutVBox/TopLoadoutRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.45, 0.02, 1)
+theme_override_font_sizes/font_size = 11
+text = "No Record Yet"
+
+[node name="SelectedSummary" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/LoadoutCard/LoadoutVBox" unique_id=134860977]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 14
+text = "Shiba • Wooden • Solo Practice"
+autowrap_mode = 3
+
+[node name="LoadoutChips" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/LoadoutCard/LoadoutVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayNowBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox" unique_id=1140099820]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "PLAY NOW"
+
+[node name="GridRow1" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ModesBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow1" unique_id=325303552]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="LobbyBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow1" unique_id=326498938]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="GridRow2" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CharactersBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow2" unique_id=1320093689]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="ShopBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow2" unique_id=606785666]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="SettingsBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox" unique_id=560968794]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "SETTINGS"
+
+[node name="ShopPanel" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock" unique_id=1596734129]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel" unique_id=117064741]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header" unique_id=687945182]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+text = "Back"
+
+[node name="TitleCol" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header/TitleCol" unique_id=546318727]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 21
+text = "SHOP"
+
+[node name="Subtitle" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.098, 0.71, 0.996, 1)
+theme_override_font_sizes/font_size = 10
+text = "MAKE YOUR CHAOS YOUR STYLE."
+
+[node name="BalancePill" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv_badge")
+
+[node name="BalRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header/BalancePill"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CoinsLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header/BalancePill/BalRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "0 Coins"
+
+[node name="ShopCategoryTabs" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CatAllBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "ALL"
+
+[node name="CatHatsBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "HATS"
+
+[node name="CatGlassesBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "GLASSES"
+
+[node name="CatRaftsBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "RAFT SKINS"
+
+[node name="ShopScroll" type="ScrollContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ShopBody" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ShopGrid" type="GridContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopScroll/ShopBody"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="ShopStatusBox" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
+
+[node name="ToastRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopStatusBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="ShopStatusLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopStatusBox/ToastRow" unique_id=1510996485]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tap any item to equip & preview live!"
+horizontal_alignment = 1
+
+[node name="SettingsPanel" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock" unique_id=1345948775]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel" unique_id=1041178479]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/Header" unique_id=995413077]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+text = "Back"
+
+[node name="TitleCol" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/Header/TitleCol" unique_id=2090394827]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 21
+text = "SETTINGS"
+
+[node name="Subtitle" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/Header/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 11
+text = "Audio, controls & visual presets"
+
+[node name="SettingsScroll" type="ScrollContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SettingsBody" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="AudioSection" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
+
+[node name="AudioVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/AudioSection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioHeader" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/AudioSection/AudioVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.21, 1)
+theme_override_font_sizes/font_size = 11
+text = "AUDIO"
+
+[node name="SfxCheck" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/AudioSection/AudioVBox" instance=ExtResource("6_toggle")]
+layout_mode = 2
+title_text = "Sound Effects"
+subtitle_text = "Play fart bursts, splashes & victory fanfare"
+icon_name = "sound"
+icon_tint = Color(1, 0.42, 0.21, 1)
+
+[node name="GameplaySection" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
+
+[node name="GameplayVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GameplaySection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GameplayHeader" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GameplaySection/GameplayVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.098, 0.71, 0.996, 1)
+theme_override_font_sizes/font_size = 11
+text = "GAMEPLAY"
+
+[node name="MobileCheck" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GameplaySection/GameplayVBox" instance=ExtResource("6_toggle")]
+layout_mode = 2
+title_text = "Show On-Screen Touch Controls"
+subtitle_text = "Display virtual stick & action pads"
+icon_name = "fart"
+icon_tint = Color(0.098, 0.71, 0.996, 1)
+
+[node name="AutoCamCheck" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GameplaySection/GameplayVBox" instance=ExtResource("6_toggle")]
+layout_mode = 2
+title_text = "Auto-Follow Camera"
+subtitle_text = "Keep camera pointed down the track"
+icon_name = "play"
+icon_tint = Color(0.61, 0.43, 1, 1)
+
+[node name="GraphicsSection" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
+
+[node name="GraphicsVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GfxHeaderRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox"]
+layout_mode = 2
+
+[node name="GfxHeader" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GfxHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.61, 0.43, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "GRAPHICS"
+
+[node name="GfxStatusLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GfxHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 11
+text = "Balanced 3D & Shadows"
+
+[node name="GraphicsRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox" unique_id=1488132295]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LowBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GraphicsRow" unique_id=729098226]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="MedBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GraphicsRow" unique_id=1620741604]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="HighBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GraphicsRow" unique_id=1280810759]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="ModePanel" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea" unique_id=1278352706]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel" unique_id=1796107698]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/Header" unique_id=954696403]
+custom_minimum_size = Vector2(96, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+text = "Back"
+
+[node name="Title" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/Header" unique_id=535773801]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 24
+text = "CHOOSE YOUR ADVENTURE"
+
+[node name="AdventureSummaryPill" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.24, 0.34, 0.52, 1)
+theme_override_font_sizes/font_size = 13
+text = "Solo Practice  •  Normal  •  Tropical Waterfall Adventure"
+text_overrun_behavior = 3
+
+[node name="PlayAdventureBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/Header"]
+custom_minimum_size = Vector2(186, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 15
+text = "LAUNCH RACE"
+
+[node name="ContentScroll" type="ScrollContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="AdventureColumns" type="GridContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="LeftCol" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.42
+theme_override_constants/separation = 10
+
+[node name="ModeHeaderRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol"]
+layout_mode = 2
+
+[node name="ModeHeader" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "GAME MODE"
+
+[node name="ModeHint" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.098, 0.71, 0.996, 1)
+theme_override_font_sizes/font_size = 11
+text = "3 Ways to Ride"
+
+[node name="ModeRow" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol" unique_id=802088559]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="SoloBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeRow" unique_id=966997060]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="CoopBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeRow" unique_id=29738732]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="RaceBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeRow" unique_id=59319993]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="DiffHeaderRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol"]
+layout_mode = 2
+
+[node name="DiffHeader" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "DIFFICULTY"
+
+[node name="DiffEffectPill" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.67, 1)
+theme_override_font_sizes/font_size = 11
+text = "Balanced Physics & Hazards"
+
+[node name="DiffRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol" unique_id=300699437]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="EasyBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffRow" unique_id=1353860431]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="NormalBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffRow" unique_id=59458418]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="HardBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffRow" unique_id=187172218]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+
+[node name="RightCol" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.58
+theme_override_constants/separation = 10
+
+[node name="TrackHeaderRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/RightCol"]
+layout_mode = 2
+
+[node name="TrackHeader" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/RightCol/TrackHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "ADVENTURE TRACKS"
+
+[node name="TracksUnlockedPill" type="Label" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/RightCol/TrackHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.48, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tracks_pill")
+text = "1 / 4 Unlocked"
+
+[node name="TrackGrid" type="GridContainer" parent="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/RightCol" unique_id=1792673951]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="CharacterPanel" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea" unique_id=1837010121]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel" unique_id=1855319181]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/Header" unique_id=1692722366]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 22
+text = "CHARACTER CUSTOMIZATION"
+
+[node name="StudioSummaryPill" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.05, 0.48, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tracks_pill")
+text = "Shiba  •  Wooden Raft  •  Toxic Green"
+
+[node name="StudioColumns" type="BoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+vertical = false
+
+[node name="LeftPreviewCol" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.42
+theme_override_constants/separation = 10
+
+[node name="StageCard" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol"]
+custom_minimum_size = Vector2(280, 220)
+layout_mode = 2
+size_flags_vertical = 3
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
+
+[node name="StageViewportBox" type="SubViewportContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard"]
+custom_minimum_size = Vector2(260, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="StudioSubViewport" type="SubViewport" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageViewportBox"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(420, 290)
+render_target_update_mode = 3
+
+[node name="StageOverlay" type="MarginContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 18
+theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="ProfileLabel" type="Label" parent="SafeMargin/TopBar/ProfilePill"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Coins: 0   |   XP: 0"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CenterArea" type="Control" parent="SafeMargin"]
+[node name="OverlayVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="HomePanel" type="PanelContainer" parent="SafeMargin/CenterArea"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -150.0
-offset_right = 390.0
-offset_bottom = 175.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
-
-[node name="VBox" type="VBoxContainer" parent="SafeMargin/CenterArea/HomePanel"]
+[node name="TopBadges" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox"]
 layout_mode = 2
-theme_override_constants/separation = 14
+mouse_filter = 2
 
-[node name="MarginTop" type="Control" parent="SafeMargin/CenterArea/HomePanel/VBox"]
-custom_minimum_size = Vector2(0, 4)
+[node name="StageSelectedBadge" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/TopBadges"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "SELECTED"
 
-[node name="SelectedSummary" type="Label" parent="SafeMargin/CenterArea/HomePanel/VBox"]
+[node name="Spacer" type="Control" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/TopBadges"]
 layout_mode = 2
-horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.75, 0.96, 1, 1)
-theme_override_font_sizes/font_size = 15
-text = "Penguin  •  Solo  •  Sunny Lagoon"
+size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="PlayNowBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
-custom_minimum_size = Vector2(320, 66)
+[node name="CosmeticsBadge" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/TopBadges"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxFlat_play_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_play_btn")
-text = "PLAY NOW"
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_tagline_pill")
+text = "Cosmetics: None"
 
-[node name="LobbyBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
-custom_minimum_size = Vector2(320, 48)
+[node name="MidSpacer" type="Control" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_btn")
-text = "Multiplayer Lobby (LAN)"
+size_flags_vertical = 3
+mouse_filter = 2
 
-[node name="ModesBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
-custom_minimum_size = Vector2(320, 48)
+[node name="BottomControls" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_btn")
-text = "Game Modes & Tracks"
+mouse_filter = 2
 
-[node name="CharactersBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
-custom_minimum_size = Vector2(320, 48)
+[node name="RotateHintPill" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/BottomControls"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_btn")
-text = "Characters & Fart Style"
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.24, 0.34, 0.52, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_tagline_pill")
+text = "Drag to Spin"
 
-[node name="SettingsBtn" type="Button" parent="SafeMargin/CenterArea/HomePanel/VBox"]
-custom_minimum_size = Vector2(320, 44)
+[node name="Spacer" type="Control" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/BottomControls"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_btn")
-text = "Settings"
+size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="ModePanel" type="PanelContainer" parent="SafeMargin/CenterArea"]
-visible = false
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -170.0
-offset_right = 450.0
-offset_bottom = 190.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
-
-[node name="VBox" type="VBoxContainer" parent="SafeMargin/CenterArea/ModePanel"]
+[node name="PreviewPuffBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/BottomControls"]
+custom_minimum_size = Vector2(146, 36)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_font_sizes/font_size = 12
+text = "Toot Cloud!"
 
-[node name="Title" type="Label" parent="SafeMargin/CenterArea/ModePanel/VBox"]
+[node name="CharBioBox" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol"]
 layout_mode = 2
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 24
-text = "Select Mode & Track"
+theme_override_styles/panel = SubResource("StyleBoxFlat_loadout_box")
 
-[node name="Track1SoloBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(380, 52)
+[node name="InfoVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/CharBioBox"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_play_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
-text = "Solo Practice — Track 1: Sunny Lagoon"
+theme_override_constants/separation = 3
 
-[node name="Track2SoloBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(380, 46)
+[node name="NameRow" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/CharBioBox/InfoVBox"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-text = "Solo Practice — Track 2: Spiky Rapids"
-
-[node name="Track3SoloBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(380, 46)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-text = "Solo Practice — Track 3: Vortex Gauntlet"
-
-[node name="DiffRow" type="HBoxContainer" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 8
 
-[node name="EasyBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox/DiffRow"]
+[node name="CharNameLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/CharBioBox/InfoVBox/NameRow"]
 layout_mode = 2
-text = "Easy"
-
-[node name="NormalBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox/DiffRow"]
-layout_mode = 2
-text = "Normal"
-
-[node name="HardBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox/DiffRow"]
-layout_mode = 2
-text = "Hard"
-
-[node name="TeamSurvivalBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(380, 48)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-text = "Team Survival (Co-Op Practice)"
-
-[node name="RaftRumbleBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(380, 48)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
-text = "Raft Rumble 2v2 (Course Practice)"
-
-[node name="BackBtn" type="Button" parent="SafeMargin/CenterArea/ModePanel/VBox"]
-custom_minimum_size = Vector2(180, 42)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Back"
-
-[node name="CharacterPanel" type="PanelContainer" parent="SafeMargin/CenterArea"]
-visible = false
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -170.0
-offset_right = 460.0
-offset_bottom = 190.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
-
-[node name="VBox" type="VBoxContainer" parent="SafeMargin/CenterArea/CharacterPanel"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Title" type="Label" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
-layout_mode = 2
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 24
-text = "Characters & Fart Style"
-
-[node name="CharRow" type="HBoxContainer" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 8
-
-[node name="PenguinBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow"]
-custom_minimum_size = Vector2(92, 46)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 19
 text = "Shiba"
 
-[node name="PigBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow"]
-custom_minimum_size = Vector2(92, 46)
+[node name="CharStatePill" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/CharBioBox/InfoVBox/NameRow"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Monkey"
+theme_override_colors/font_color = Color(0.05, 0.48, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_tracks_pill")
+text = "SELECTED"
 
-[node name="FrogBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow"]
-custom_minimum_size = Vector2(92, 46)
+[node name="CharBioLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/CharBioBox/InfoVBox" unique_id=1638885730]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Penguin"
+theme_override_colors/font_color = Color(1, 0.42, 0.21, 1)
+theme_override_font_sizes/font_size = 13
+text = "Shiba — Loyal & goofy raft captain!"
+autowrap_mode = 3
 
-[node name="CatBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow"]
-custom_minimum_size = Vector2(96, 46)
+[node name="CharDescLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/CharBioBox/InfoVBox"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Frog"
+theme_override_colors/font_color = Color(0.32, 0.41, 0.56, 1)
+theme_override_font_sizes/font_size = 12
+text = "Steady paws on slippery log decks and always ready for a clutch boost."
+autowrap_mode = 3
 
-[node name="CharBioLabel" type="Label" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
+[node name="StudioScroll" type="ScrollContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns"]
 layout_mode = 2
-horizontal_alignment = 1
-text = "Penguin — Clumsy & adorable navigator!"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.58
+horizontal_scroll_mode = 0
 
-[node name="FartColorLabel" type="Label" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
+[node name="StudioBody" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll"]
 layout_mode = 2
-horizontal_alignment = 1
-text = "Fart Cloud Style: Toxic Green"
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
 
-[node name="ColorRow" type="HBoxContainer" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
+[node name="CharSection" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody"]
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="GreenBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow"]
-custom_minimum_size = Vector2(92, 42)
+[node name="CharSecHeader" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/CharSection"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Green"
 
-[node name="PinkBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow"]
-custom_minimum_size = Vector2(92, 42)
+[node name="Label" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/CharSection/CharSecHeader"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Pink"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "SELECT CHARACTER"
 
-[node name="GoldBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow"]
-custom_minimum_size = Vector2(92, 42)
+[node name="CountLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/CharSection/CharSecHeader"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Gold"
+theme_override_colors/font_color = Color(0.098, 0.71, 0.996, 1)
+theme_override_font_sizes/font_size = 11
+text = "8 Crewmates"
 
-[node name="CyanBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow"]
-custom_minimum_size = Vector2(92, 42)
+[node name="CharGrid" type="GridContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/CharSection"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Cyan"
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
 
-[node name="RaftRow" type="HBoxContainer" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
+[node name="FartSection" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody"]
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="WoodenBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow"]
-custom_minimum_size = Vector2(92, 40)
+[node name="FartSecHeader" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/FartSection"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Raft"
 
-[node name="FlamingoBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow"]
-custom_minimum_size = Vector2(92, 40)
+[node name="Title" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/FartSection/FartSecHeader"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Flamingo"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "FART CLOUD CUSTOMIZATION"
 
-[node name="SharkBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow"]
-custom_minimum_size = Vector2(92, 40)
+[node name="FartColorLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/FartSection/FartSecHeader" unique_id=1675103269]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Shark"
+theme_override_colors/font_color = Color(0.12, 0.65, 0.36, 1)
+theme_override_font_sizes/font_size = 11
+text = "Toxic Green"
 
-[node name="TubeBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow"]
-custom_minimum_size = Vector2(92, 40)
+[node name="ColorGrid" type="GridContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/FartSection"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_sec_btn")
-text = "Tube"
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
 
-[node name="BackBtn" type="Button" parent="SafeMargin/CenterArea/CharacterPanel/VBox"]
-custom_minimum_size = Vector2(180, 44)
+[node name="RaftSection" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_play_btn")
-text = "Done"
+theme_override_constants/separation = 6
 
-[node name="SettingsPanel" type="PanelContainer" parent="SafeMargin/CenterArea"]
-visible = false
+[node name="RaftSecHeader" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/RaftSection"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/RaftSection/RaftSecHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 12
+text = "RAFT SELECTION"
+
+[node name="CountLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/RaftSection/RaftSecHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.098, 0.71, 0.996, 1)
+theme_override_font_sizes/font_size = 11
+text = "4 Rides"
+
+[node name="RaftGrid" type="GridContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/StudioScroll/StudioBody/RaftSection"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="FooterActions" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackTopBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/FooterActions"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "BACK"
+
+[node name="FooterSpacer" type="Control" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/FooterActions"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/FooterActions" unique_id=196544480]
+custom_minimum_size = Vector2(210, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "DONE"
+
+[node name="StageOverlay" type="HBoxContainer" parent="SafeMargin/RootVBox/CenterArea"]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -150.0
-offset_right = 420.0
-offset_bottom = 160.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -54.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 10
 
-[node name="VBox" type="VBoxContainer" parent="SafeMargin/CenterArea/SettingsPanel"]
+[node name="StageNamePill" type="PanelContainer" parent="SafeMargin/RootVBox/CenterArea/StageOverlay"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_styles/panel = SubResource("StyleBoxFlat_profile_pill")
 
-[node name="Title" type="Label" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
+[node name="StageNameLabel" type="Label" parent="SafeMargin/RootVBox/CenterArea/StageOverlay/StageNamePill"]
 layout_mode = 2
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 24
-text = "Settings"
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 13
+text = "Shiba • Wooden Raft"
 
-[node name="SfxCheck" type="CheckButton" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
+[node name="StageTootBtn" type="Button" parent="SafeMargin/RootVBox/CenterArea/StageOverlay"]
+custom_minimum_size = Vector2(124, 44)
 layout_mode = 2
-button_pressed = true
-text = "Sound Effects (SFX)"
+theme_override_font_sizes/font_size = 14
+text = "Toot!"
 
-[node name="MobileCheck" type="CheckButton" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
-layout_mode = 2
-button_pressed = true
-text = "Show On-Screen Touch Controls"
-
-[node name="AutoCamCheck" type="CheckButton" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
-layout_mode = 2
-button_pressed = true
-text = "Auto-Follow Camera"
-
-[node name="GraphicsRow" type="HBoxContainer" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 8
-
-[node name="LowBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow"]
-layout_mode = 2
-text = "Low GFX"
-
-[node name="MedBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow"]
-layout_mode = 2
-text = "Medium GFX"
-
-[node name="HighBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow"]
-layout_mode = 2
-text = "High GFX"
-
-[node name="BackBtn" type="Button" parent="SafeMargin/CenterArea/SettingsPanel/VBox"]
-custom_minimum_size = Vector2(180, 44)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_play_btn")
-text = "Back"
-
-[connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/PlayNowBtn" to="." method="_on_play_now_pressed"]
-[connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/LobbyBtn" to="." method="_on_lobby_pressed"]
-[connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/ModesBtn" to="." method="_on_modes_pressed"]
-[connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/CharactersBtn" to="." method="_on_characters_pressed"]
-[connection signal="pressed" from="SafeMargin/CenterArea/HomePanel/VBox/SettingsBtn" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/Track1SoloBtn" to="." method="_on_select_track" binds= [0, "solo"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/Track2SoloBtn" to="." method="_on_select_track" binds= [1, "solo"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/Track3SoloBtn" to="." method="_on_select_track" binds= [2, "solo"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/DiffRow/EasyBtn" to="." method="_on_select_difficulty" binds= ["easy"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/DiffRow/NormalBtn" to="." method="_on_select_difficulty" binds= ["normal"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/DiffRow/HardBtn" to="." method="_on_select_difficulty" binds= ["hard"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow/LowBtn" to="." method="_on_select_graphics" binds= ["low"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow/MedBtn" to="." method="_on_select_graphics" binds= ["medium"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/GraphicsRow/HighBtn" to="." method="_on_select_graphics" binds= ["high"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/TeamSurvivalBtn" to="." method="_on_select_track" binds= [0, "team_survival"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/RaftRumbleBtn" to="." method="_on_select_track" binds= [1, "raft_rumble"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/ModePanel/VBox/BackBtn" to="." method="_on_back_home_pressed"]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/PenguinBtn" to="." method="_on_select_character" binds= ["shiba"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/PigBtn" to="." method="_on_select_character" binds= ["monkey"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/FrogBtn" to="." method="_on_select_character" binds= ["penguin"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/CharRow/CatBtn" to="." method="_on_select_character" binds= ["frog"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/WoodenBtn" to="." method="_on_select_raft" binds= ["wooden"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/FlamingoBtn" to="." method="_on_select_raft" binds= ["flamingo"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/SharkBtn" to="." method="_on_select_raft" binds= ["shark"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/RaftRow/TubeBtn" to="." method="_on_select_raft" binds= ["tube"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow/GreenBtn" to="." method="_on_select_fart_color" binds= ["toxic_green"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow/PinkBtn" to="." method="_on_select_fart_color" binds= ["bubblegum_pink"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow/GoldBtn" to="." method="_on_select_fart_color" binds= ["sunny_gold"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/ColorRow/CyanBtn" to="." method="_on_select_fart_color" binds= ["ocean_cyan"]]
-[connection signal="pressed" from="SafeMargin/CenterArea/CharacterPanel/VBox/BackBtn" to="." method="_on_back_home_pressed"]
-[connection signal="toggled" from="SafeMargin/CenterArea/SettingsPanel/VBox/SfxCheck" to="." method="_on_sfx_toggled"]
-[connection signal="toggled" from="SafeMargin/CenterArea/SettingsPanel/VBox/MobileCheck" to="." method="_on_mobile_toggled"]
-[connection signal="toggled" from="SafeMargin/CenterArea/SettingsPanel/VBox/AutoCamCheck" to="." method="_on_auto_cam_toggled"]
-[connection signal="pressed" from="SafeMargin/CenterArea/SettingsPanel/VBox/BackBtn" to="." method="_on_back_home_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/TopBar/RightNav/TopSettingsBtn" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/PlayNowBtn" to="." method="_on_play_now_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow1/ModesBtn" to="." method="_on_modes_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow1/LobbyBtn" to="." method="_on_lobby_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow2/CharactersBtn" to="." method="_on_characters_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/GridRow2/ShopBtn" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/HomePanel/Scroll/VBox/SettingsBtn" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/Header/BackBtn" to="." method="_on_back_home_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/Header/PlayAdventureBtn" to="." method="_on_play_now_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeRow/SoloBtn" to="." method="_on_select_mode_only" binds= ["solo"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeRow/CoopBtn" to="." method="_on_select_mode_only" binds= ["team_survival"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/ModeRow/RaceBtn" to="." method="_on_select_mode_only" binds= ["raft_rumble"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffRow/EasyBtn" to="." method="_on_select_difficulty" binds= ["easy"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffRow/NormalBtn" to="." method="_on_select_difficulty" binds= ["normal"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/ModePanel/VBox/ContentScroll/AdventureColumns/LeftCol/DiffRow/HardBtn" to="." method="_on_select_difficulty" binds= ["hard"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/FooterActions/BackTopBtn" to="." method="_on_back_home_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/StudioColumns/LeftPreviewCol/StageCard/StageOverlay/OverlayVBox/BottomControls/PreviewPuffBtn" to="." method="_on_stage_toot_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/CharacterPanel/VBox/FooterActions/BackBtn" to="." method="_on_studio_done_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/Header/BackBtn" to="." method="_on_back_home_pressed"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs/CatAllBtn" to="." method="_on_shop_category_pressed" binds= ["all"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs/CatHatsBtn" to="." method="_on_shop_category_pressed" binds= ["hat"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs/CatGlassesBtn" to="." method="_on_shop_category_pressed" binds= ["glasses"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/ShopPanel/VBox/ShopCategoryTabs/CatRaftsBtn" to="." method="_on_shop_category_pressed" binds= ["raft"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/Header/BackBtn" to="." method="_on_back_home_pressed"]
+[connection signal="toggled" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/AudioSection/AudioVBox/SfxCheck" to="." method="_on_sfx_toggled"]
+[connection signal="toggled" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GameplaySection/GameplayVBox/MobileCheck" to="." method="_on_mobile_toggled"]
+[connection signal="toggled" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GameplaySection/GameplayVBox/AutoCamCheck" to="." method="_on_auto_cam_toggled"]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GraphicsRow/LowBtn" to="." method="_on_select_graphics" binds= ["low"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GraphicsRow/MedBtn" to="." method="_on_select_graphics" binds= ["medium"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/LeftDock/SettingsPanel/VBox/SettingsScroll/SettingsBody/GraphicsSection/GraphicsVBox/GraphicsRow/HighBtn" to="." method="_on_select_graphics" binds= ["high"]]
+[connection signal="pressed" from="SafeMargin/RootVBox/CenterArea/StageOverlay/StageTootBtn" to="." method="_on_stage_toot_pressed"]

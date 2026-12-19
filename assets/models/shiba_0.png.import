@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1iwpox2ur8j6"
-path="res://.godot/imported/shiba_0.png-6fb585b1153a02e56651206db151734a.ctex"
+path.s3tc="res://.godot/imported/shiba_0.png-6fb585b1153a02e56651206db151734a.s3tc.ctex"
+path.etc2="res://.godot/imported/shiba_0.png-6fb585b1153a02e56651206db151734a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d02d1c42e2e40935667c0a208ac16a44"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/shiba_0.png"
-dest_files=["res://.godot/imported/shiba_0.png-6fb585b1153a02e56651206db151734a.ctex"]
+dest_files=["res://.godot/imported/shiba_0.png-6fb585b1153a02e56651206db151734a.s3tc.ctex", "res://.godot/imported/shiba_0.png-6fb585b1153a02e56651206db151734a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

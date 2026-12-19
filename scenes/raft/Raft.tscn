@@ -1,8 +1,8 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://bwbmdxwu5naeb"]
 
-[ext_resource type="Script" path="res://scripts/raft/raft_controller.gd" id="1_raft_script"]
-[ext_resource type="PackedScene" path="res://assets/models/raft.glb" id="2_raft_glb"]
-[ext_resource type="Script" path="res://scripts/gameplay/glb_auto_fit.gd" id="3_autofit"]
+[ext_resource type="Script" uid="uid://1sxdaai2xigl" path="res://scripts/raft/raft_controller.gd" id="1_raft_script"]
+[ext_resource type="PackedScene" uid="uid://di6b775377q5c" path="res://assets/models/raft.glb" id="2_raft_glb"]
+[ext_resource type="Script" uid="uid://dp88o657i3mxr" path="res://scripts/gameplay/glb_auto_fit.gd" id="3_autofit"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_raft"]
 friction = 0.85
@@ -11,23 +11,10 @@ bounce = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_raft_deck"]
 size = Vector3(4.2, 0.48, 4.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corner_pad"]
-transparency = 1
-albedo_color = Color(0.25, 0.92, 0.85, 0.38)
-roughness = 0.6
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_corner_pad"]
-material = SubResource("StandardMaterial3D_corner_pad")
-top_radius = 0.65
-bottom_radius = 0.65
-height = 0.04
-radial_segments = 16
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wake"]
 emission_shape = 3
 emission_box_extents = Vector3(1.9, 0.1, 2.1)
 direction = Vector3(0, 1, 0)
-spread = 45.0
 initial_velocity_min = 1.2
 initial_velocity_max = 2.6
 gravity = Vector3(0, -6.5, 0)
@@ -51,105 +38,80 @@ direction = Vector3(0, 1, 0)
 spread = 75.0
 initial_velocity_min = 3.5
 initial_velocity_max = 7.0
-gravity = Vector3(0, -9.8, 0)
 scale_min = 0.25
 scale_max = 0.65
 
-[node name="Raft" type="RigidBody3D" groups=["raft"]]
+[node name="Raft" type="RigidBody3D" unique_id=339691274 groups=["raft"]]
 collision_layer = 2
-collision_mask = 3
 mass = 35.0
 physics_material_override = SubResource("PhysicsMaterial_raft")
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, -0.15, 0)
 can_sleep = false
-contact_monitor = true
-max_contacts_reported = 4
 script = ExtResource("1_raft_script")
 
-[node name="DeckCollision" type="CollisionShape3D" parent="."]
+[node name="DeckCollision" type="CollisionShape3D" parent="." unique_id=1979536848]
 shape = SubResource("BoxShape3D_raft_deck")
 
-[node name="Visuals" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="." unique_id=1871117427]
 
-[node name="ModelHolder" type="Node3D" parent="Visuals"]
+[node name="ModelHolder" type="Node3D" parent="Visuals" unique_id=1428750003]
 
-[node name="RaftModel" type="Node3D" parent="Visuals/ModelHolder"]
+[node name="RaftModel" type="Node3D" parent="Visuals/ModelHolder" unique_id=366320736]
 script = ExtResource("3_autofit")
-target_width = 5.4
-bottom_y_offset = -1.1
+bottom_y_offset = -0.22
 
-[node name="Glb" parent="Visuals/ModelHolder/RaftModel" instance=ExtResource("2_raft_glb")]
+[node name="Glb" parent="Visuals/ModelHolder/RaftModel" unique_id=1755029080 instance=ExtResource("2_raft_glb")]
 
-[node name="CornerZones" type="Node3D" parent="Visuals"]
+[node name="BuoyancyProbes" type="Node3D" parent="." unique_id=791804790]
 
-[node name="CornerFL" type="MeshInstance3D" parent="Visuals/CornerZones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.25, -1.05)
-mesh = SubResource("CylinderMesh_corner_pad")
+[node name="ProbeFL" type="Marker3D" parent="BuoyancyProbes" unique_id=1189048460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.1, -2)
 
-[node name="CornerFR" type="MeshInstance3D" parent="Visuals/CornerZones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.25, -1.05)
-mesh = SubResource("CylinderMesh_corner_pad")
+[node name="ProbeFR" type="Marker3D" parent="BuoyancyProbes" unique_id=438777102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.1, -2)
 
-[node name="CornerBL" type="MeshInstance3D" parent="Visuals/CornerZones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.25, 1.05)
-mesh = SubResource("CylinderMesh_corner_pad")
+[node name="ProbeBL" type="Marker3D" parent="BuoyancyProbes" unique_id=196838052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.1, 2)
 
-[node name="CornerBR" type="MeshInstance3D" parent="Visuals/CornerZones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.25, 1.05)
-mesh = SubResource("CylinderMesh_corner_pad")
+[node name="ProbeBR" type="Marker3D" parent="BuoyancyProbes" unique_id=1438427796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.1, 2)
 
-[node name="SeatMarkers" type="Node3D" parent="."]
-
-[node name="Seat0" type="Marker3D" parent="SeatMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.38, -1.05)
-
-[node name="Seat1" type="Marker3D" parent="SeatMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.38, -1.05)
-
-[node name="Seat2" type="Marker3D" parent="SeatMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.38, 1.05)
-
-[node name="Seat3" type="Marker3D" parent="SeatMarkers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.38, 1.05)
-
-[node name="BuoyancyProbes" type="Node3D" parent="."]
-
-[node name="ProbeFL" type="Marker3D" parent="BuoyancyProbes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.1, -2.0)
-
-[node name="ProbeFR" type="Marker3D" parent="BuoyancyProbes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.1, -2.0)
-
-[node name="ProbeBL" type="Marker3D" parent="BuoyancyProbes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.1, 2.0)
-
-[node name="ProbeBR" type="Marker3D" parent="BuoyancyProbes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.1, 2.0)
-
-[node name="ProbeCenterF" type="Marker3D" parent="BuoyancyProbes"]
+[node name="ProbeCenterF" type="Marker3D" parent="BuoyancyProbes" unique_id=416622910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -2.1)
 
-[node name="ProbeCenterB" type="Marker3D" parent="BuoyancyProbes"]
+[node name="ProbeCenterB" type="Marker3D" parent="BuoyancyProbes" unique_id=548139268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 2.1)
 
-[node name="WakeSplashParticles" type="GPUParticles3D" parent="."]
+[node name="SeatMarkers" type="Node3D" parent="." unique_id=132685763]
+
+[node name="SeatBack" type="Marker3D" parent="SeatMarkers" unique_id=34758393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 1.2)
+
+[node name="SeatFront" type="Marker3D" parent="SeatMarkers" unique_id=620870225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -1.2)
+
+[node name="SeatLeft" type="Marker3D" parent="SeatMarkers" unique_id=1704330385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.38, 0)
+
+[node name="SeatRight" type="Marker3D" parent="SeatMarkers" unique_id=599058086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.38, 0)
+
+[node name="WakeSplashParticles" type="GPUParticles3D" parent="." unique_id=885899285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 emitting = false
 amount = 24
-visibility_aabb = AABB(-10, -4, -10, 20, 12, 20)
 lifetime = 0.55
-local_coords = false
+visibility_aabb = AABB(-10, -4, -10, 20, 12, 20)
 process_material = SubResource("ParticleProcessMaterial_wake")
 draw_pass_1 = SubResource("SphereMesh_splash_drop")
 
-[node name="ImpactSplashParticles" type="GPUParticles3D" parent="."]
+[node name="ImpactSplashParticles" type="GPUParticles3D" parent="." unique_id=901925728]
 emitting = false
 amount = 28
-visibility_aabb = AABB(-10, -4, -10, 20, 12, 20)
 lifetime = 0.65
 one_shot = true
 explosiveness = 0.9
-local_coords = false
+visibility_aabb = AABB(-10, -4, -10, 20, 12, 20)
 process_material = SubResource("ParticleProcessMaterial_impact")
 draw_pass_1 = SubResource("SphereMesh_splash_drop")

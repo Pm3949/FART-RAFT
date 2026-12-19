@@ -1,7 +1,266 @@
-[gd_scene load_steps=3 format=3 uid="uid://prototype_hud_scene"]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/prototype_hud.gd" id="1_hud_script"]
-[ext_resource type="PackedScene" uid="uid://mobile_controls_ui" path="res://scenes/ui/MobileControls.tscn" id="2_mobile_controls"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MobileControls.tscn" id="2_mobile_controls"]
+[ext_resource type="Theme" path="res://assets/materials/tropical_ui_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/ui/party_icon.gd" id="4_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_card"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.82, 0.88, 0.97, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.09, 0.14, 0.24, 0.14)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_pill"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.82, 0.88, 0.97, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.09, 0.14, 0.24, 0.14)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_blue"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.91, 0.96, 1, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_purple"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.95, 0.92, 1, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_green"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9, 0.985, 0.94, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_red"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.93, 0.945, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.89, 0.93, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.79, 0.85, 0.94, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.224, 0.851, 0.541, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prog_fill"]
+bg_color = Color(0.098, 0.71, 0.996, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crew_bg"]
+bg_color = Color(0.89, 0.93, 0.98, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crew_fill"]
+bg_color = Color(0.224, 0.851, 0.541, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner_pill"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(1, 0.98, 0.88, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.82, 0.4, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.09, 0.14, 0.24, 0.16)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hint_pill"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 1, 1, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.82, 0.88, 0.97, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_white"]
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+bg_color = Color(1, 1, 1, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.82, 0.88, 0.97, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.09, 0.14, 0.24, 0.24)
+shadow_size = 30
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emblem_bg"]
+bg_color = Color(1, 0.94, 0.78, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(1, 0.82, 0.4, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_stats"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.96, 0.973, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.9, 0.98, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(1, 0.42, 0.21, 1, 1, 0.82, 0.4, 1, 0.098, 0.71, 0.996, 1, 0.224, 0.851, 0.541, 1, 0.608, 0.427, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_new_record_pill"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.93, 0.72, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.58, 0.16, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_badge"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.93, 0.97, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.098, 0.71, 0.996, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result_stat_card"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.975, 0.985, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.84, 0.9, 0.98, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [node name="PrototypeHUD" type="CanvasLayer"]
 process_mode = 3
@@ -16,307 +275,1093 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 18
+theme = ExtResource("3_theme")
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
 
-[node name="TopLeft" type="VBoxContainer" parent="MarginContainer"]
+[node name="HudVBox" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
-size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/HudVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TopLeftCard" type="PanelContainer" parent="MarginContainer/HudVBox/TopBar"]
+layout_mode = 2
 size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="TopLeft" type="VBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopLeftCard"]
+layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/TopLeft"]
+[node name="HeaderRow" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/separation = 6
+
+[node name="BrandBadge" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.29, 0.05, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_new_record_pill")
 text = "FART RAFT"
 
-[node name="StaminaRow" type="HBoxContainer" parent="MarginContainer/TopLeft"]
+[node name="StatusLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/HeaderRow"]
 layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="MarginContainer/TopLeft/StaminaRow"]
-layout_mode = 2
-text = "Fart Stamina:"
-
-[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/TopLeft/StaminaRow"]
-custom_minimum_size = Vector2(200, 20)
-layout_mode = 2
-value = 100.0
-show_percentage = false
-
-[node name="StatusLabel" type="Label" parent="MarginContainer/TopLeft/StaminaRow"]
-layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.118, 0.608, 0.365, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_green")
 text = "READY"
 
-[node name="SpeedLabel" type="Label" parent="MarginContainer/TopLeft"]
-layout_mode = 2
-text = "Raft Speed: 0.0 m/s"
-
-[node name="ZoneLabel" type="Label" parent="MarginContainer/TopLeft"]
-layout_mode = 2
-text = "Raft Corner Zone: Center"
-
-[node name="CheckpointLabel" type="Label" parent="MarginContainer/TopLeft"]
-layout_mode = 2
-text = "Checkpoints: 0 / 3"
-
-[node name="CoinsLabel" type="Label" parent="MarginContainer/TopLeft"]
-layout_mode = 2
-text = "Coins: 0"
-
-[node name="CrewGasRow" type="HBoxContainer" parent="MarginContainer/TopLeft"]
+[node name="StaminaRow" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="MarginContainer/TopLeft/CrewGasRow"]
+[node name="GasIcon" type="Control" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/StaminaRow"]
+custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Crew Gas:"
+size_flags_vertical = 4
+script = ExtResource("4_icon")
+icon_name = "fart"
+icon_color = Color(0.224, 0.851, 0.541, 1)
 
-[node name="Seat0Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
-custom_minimum_size = Vector2(48, 14)
+[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/StaminaRow"]
+custom_minimum_size = Vector2(132, 13)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
 value = 100.0
 show_percentage = false
 
-[node name="Seat1Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
-custom_minimum_size = Vector2(48, 14)
+[node name="StaminaVal" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/StaminaRow"]
+custom_minimum_size = Vector2(36, 0)
 layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 11
+text = "100%"
+
+[node name="MetricsRow" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpeedLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/MetricsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.48, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "0.0 m/s"
+
+[node name="ZoneLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/MetricsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.24, 0.82, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_purple")
+text = "S1: ACCEL"
+
+[node name="CheckpointLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/MetricsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.118, 0.608, 0.365, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_green")
+text = "CP 0/4"
+
+[node name="CrewGasRow" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/CrewGasRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.353, 0.42, 0.549, 1)
+theme_override_font_sizes/font_size = 10
+text = "CREW"
+
+[node name="Seat0Bar" type="ProgressBar" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(36, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_crew_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_crew_fill")
 value = 100.0
 show_percentage = false
 
-[node name="Seat2Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
-custom_minimum_size = Vector2(48, 14)
+[node name="Seat1Bar" type="ProgressBar" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(36, 9)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_crew_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_crew_fill")
 value = 100.0
 show_percentage = false
 
-[node name="Seat3Bar" type="ProgressBar" parent="MarginContainer/TopLeft/CrewGasRow"]
-custom_minimum_size = Vector2(48, 14)
+[node name="Seat2Bar" type="ProgressBar" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(36, 9)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_crew_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_crew_fill")
 value = 100.0
 show_percentage = false
 
-[node name="TopRight" type="VBoxContainer" parent="MarginContainer"]
+[node name="Seat3Bar" type="ProgressBar" parent="MarginContainer/HudVBox/TopBar/TopLeftCard/TopLeft/CrewGasRow"]
+custom_minimum_size = Vector2(36, 9)
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_crew_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_crew_fill")
+value = 100.0
+show_percentage = false
+
+[node name="TopCenterProgress" type="VBoxContainer" parent="MarginContainer/HudVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 0
-theme_override_constants/separation = 6
+mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="TrackNameLabel" type="Label" parent="MarginContainer/TopRight"]
-layout_mode = 2
-horizontal_alignment = 2
-theme_override_font_sizes/font_size = 20
-text = "Track 1: Sunny Lagoon Run"
-
-[node name="TimerLabel" type="Label" parent="MarginContainer/TopRight"]
-layout_mode = 2
-horizontal_alignment = 2
-text = "Time: 0.0s"
-
-[node name="TrackButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
-layout_mode = 2
-alignment = 2
-theme_override_constants/separation = 6
-
-[node name="Track1Btn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Track 1"
-
-[node name="Track2Btn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Track 2"
-
-[node name="RestartBtn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Restart"
-
-[node name="PauseBtn" type="Button" parent="MarginContainer/TopRight/TrackButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Pause"
-
-[node name="CharacterButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
-layout_mode = 2
-alignment = 2
-theme_override_constants/separation = 6
-
-[node name="PenguinBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Shiba"
-
-[node name="PigBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Monkey"
-
-[node name="FrogBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Penguin"
-
-[node name="CatBtn" type="Button" parent="MarginContainer/TopRight/CharacterButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Frog"
-
-[node name="RaftButtons" type="HBoxContainer" parent="MarginContainer/TopRight"]
-layout_mode = 2
-alignment = 2
-theme_override_constants/separation = 6
-
-[node name="WoodenBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Raft"
-
-[node name="FlamingoBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Flamingo"
-
-[node name="SharkBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Shark"
-
-[node name="TubeBtn" type="Button" parent="MarginContainer/TopRight/RaftButtons"]
-layout_mode = 2
-focus_mode = 0
-text = "Tube"
-
-[node name="ControlsHint" type="Label" parent="MarginContainer"]
+[node name="ProgressPill" type="PanelContainer" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress"]
+custom_minimum_size = Vector2(220, 42)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_font_sizes/font_size = 14
-text = "WASD / Joystick: Move & Steer  |  SPACE / FART / BOOST: Boost  |  E / JUMP: Jump  |  Right-Drag: Orbit"
+theme_override_styles/panel = SubResource("StyleBoxFlat_progress_pill")
 
-[node name="ResultPanel" type="PanelContainer" parent="."]
+[node name="Row" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/ProgressPill"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FlagIcon" type="Control" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/ProgressPill/Row"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("4_icon")
+icon_name = "flag"
+icon_color = Color(1, 0.42, 0.21, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/ProgressPill/Row"]
+custom_minimum_size = Vector2(160, 14)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_prog_fill")
+value = 0.0
+show_percentage = false
+
+[node name="RaftMarker" type="Control" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/ProgressPill/Row/ProgressBar"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_top = -1.0
+offset_right = 16.0
+offset_bottom = 15.0
+mouse_filter = 2
+script = ExtResource("4_icon")
+icon_name = "captain"
+icon_color = Color(1, 0.42, 0.21, 1)
+
+[node name="ProgressLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/ProgressPill/Row"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "0%"
+horizontal_alignment = 2
+
+[node name="ProgressCpLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/ProgressPill/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.118, 0.608, 0.365, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_green")
+text = "CP 0/4"
+
+[node name="SyncBannerPill" type="PanelContainer" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress"]
 visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner_pill")
+
+[node name="SyncBanner" type="Label" parent="MarginContainer/HudVBox/TopBar/TopCenterProgress/SyncBannerPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 16
+text = "FART TOGETHER x2!"
+horizontal_alignment = 1
+
+[node name="TopRightCard" type="PanelContainer" parent="MarginContainer/HudVBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="TopRight" type="VBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopRightCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TrackInfoRow" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="TrackNameLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackInfoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Track 1/4: Sunny Lagoon"
+horizontal_alignment = 2
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackInfoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.48, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "0.0s"
+
+[node name="WipeoutsLabel" type="Label" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackInfoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.16, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_red")
+text = "0 Pops"
+
+[node name="TrackButtons" type="HBoxContainer" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Track1Btn" type="Button" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons"]
+custom_minimum_size = Vector2(52, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "PREV"
+
+[node name="Track2Btn" type="Button" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons"]
+custom_minimum_size = Vector2(52, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "NEXT"
+
+[node name="RestartBtn" type="Button" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons"]
+custom_minimum_size = Vector2(68, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "RESTART"
+
+[node name="PauseBtn" type="Button" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons"]
+custom_minimum_size = Vector2(58, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "PAUSE"
+
+[node name="TuneBtn" type="Button" parent="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons"]
+custom_minimum_size = Vector2(52, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "TUNE"
+
+[node name="Spacer" type="Control" parent="MarginContainer/HudVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ControlsHint" type="Label" parent="MarginContainer/HudVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 0.85)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_hint_pill")
+text = "A/D Slide | SPACE Fart | SHIFT Boost | E Jump | Q Slap"
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.137, 0.239, 0.44)
+
+[node name="ConfettiAnchor" type="Control" parent="."]
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -100.0
-offset_right = 220.0
-offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="VictoryConfetti" type="CPUParticles2D" parent="ConfettiAnchor"]
+position = Vector2(0, -120)
+emitting = false
+amount = 84
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.88
+emission_shape = 3
+emission_rect_extents = Vector2(240, 32)
+direction = Vector2(0, -1)
+spread = 115.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 240.0
+initial_velocity_max = 540.0
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+scale_amount_min = 6.0
+scale_amount_max = 12.0
+color_initial_ramp = SubResource("Gradient_confetti")
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(510, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_right = 255.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_white")
 
 [node name="Margin" type="MarginContainer" parent="ResultPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
 
 [node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
+
+[node name="NewRecordPill" type="PanelContainer" parent="ResultPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_new_record_pill")
+
+[node name="HBox" type="HBoxContainer" parent="ResultPanel/Margin/VBox/NewRecordPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StarIcon" type="Control" parent="ResultPanel/Margin/VBox/NewRecordPill/HBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+script = ExtResource("4_icon")
+icon_name = "trophy"
+icon_color = Color(1, 0.42, 0.21, 1)
+
+[node name="Label" type="Label" parent="ResultPanel/Margin/VBox/NewRecordPill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.29, 0.05, 1)
+theme_override_font_sizes/font_size = 13
+text = "NEW RECORD!"
+
+[node name="HeroRow" type="HBoxContainer" parent="ResultPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Emblem" type="PanelContainer" parent="ResultPanel/Margin/VBox/HeroRow"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_emblem_bg")
+
+[node name="Center" type="CenterContainer" parent="ResultPanel/Margin/VBox/HeroRow/Emblem"]
+layout_mode = 2
+
+[node name="EmblemIcon" type="Control" parent="ResultPanel/Margin/VBox/HeroRow/Emblem/Center"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+script = ExtResource("4_icon")
+icon_name = "trophy"
+icon_color = Color(1, 0.42, 0.21, 1)
+
+[node name="CharAvatarBadge" type="PanelContainer" parent="ResultPanel/Margin/VBox/HeroRow"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_badge")
+
+[node name="Center" type="CenterContainer" parent="ResultPanel/Margin/VBox/HeroRow/CharAvatarBadge"]
+layout_mode = 2
+
+[node name="CharAvatarTex" type="TextureRect" parent="ResultPanel/Margin/VBox/HeroRow/CharAvatarBadge/Center"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharFallbackIcon" type="Control" parent="ResultPanel/Margin/VBox/HeroRow/CharAvatarBadge/Center"]
+visible = false
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+script = ExtResource("4_icon")
+icon_name = "crown"
+icon_color = Color(0.098, 0.71, 0.996, 1)
 
 [node name="ResultTitle" type="Label" parent="ResultPanel/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 26
-text = "POPPED!"
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 27
+text = "FINISH! VICTORY!"
 
-[node name="ResultSub" type="Label" parent="ResultPanel/Margin/VBox"]
+[node name="StatsBox" type="PanelContainer" parent="ResultPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_stats")
+
+[node name="ResultSub" type="Label" parent="ResultPanel/Margin/VBox/StatsBox"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "Touched a Needle Wall!"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.34, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+text = "What a splashy finish!"
+
+[node name="VictoryStatsRow" type="HBoxContainer" parent="ResultPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimeCard" type="PanelContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow/TimeCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lbl" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/TimeCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "TIME"
+
+[node name="TimeVal" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/TimeCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 17
+text = "24.5s"
+
+[node name="XpCard" type="PanelContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow/XpCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lbl" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/XpCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "XP EARNED"
+
+[node name="XpVal" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/XpCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.42, 0.21, 1)
+theme_override_font_sizes/font_size = 17
+text = "+0 XP"
+
+[node name="LevelCard" type="PanelContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow/LevelCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lbl" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/LevelCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "LEVEL"
+
+[node name="LevelVal" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/LevelCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.608, 0.427, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Lv.1"
+
+[node name="CpCard" type="PanelContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin/VBox/VictoryStatsRow/CpCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lbl" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/CpCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "CHECKPOINTS"
+
+[node name="CpVal" type="Label" parent="ResultPanel/Margin/VBox/VictoryStatsRow/CpCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.14, 0.66, 0.4, 1)
+theme_override_font_sizes/font_size = 17
+text = "0 / 0"
+
+[node name="FailStatsBox" type="PanelContainer" parent="ResultPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin/VBox/FailStatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ReasonRow" type="HBoxContainer" parent="ResultPanel/Margin/VBox/FailStatsBox/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="WarnIcon" type="Control" parent="ResultPanel/Margin/VBox/FailStatsBox/VBox/ReasonRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+script = ExtResource("4_icon")
+icon_name = "warning"
+icon_color = Color(1, 0.35, 0.42, 1)
+
+[node name="FailReasonLabel" type="Label" parent="ResultPanel/Margin/VBox/FailStatsBox/VBox/ReasonRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 14
+text = "Raft popped on hazard!"
+
+[node name="FailCpLabel" type="Label" parent="ResultPanel/Margin/VBox/FailStatsBox/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.098, 0.54, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "Checkpoints Reached: 0 / 0"
 
 [node name="Buttons" type="HBoxContainer" parent="ResultPanel/Margin/VBox"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="RespawnBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(204, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Respawn at Checkpoint"
 
-[node name="RetryBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
-layout_mode = 2
-text = "Restart Track"
-
 [node name="NextTrackBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(164, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 15
 text = "Next Track"
 
-[node name="HomeBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+[node name="RetryBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(142, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Restart Track"
+
+[node name="HomeBtn" type="Button" parent="ResultPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Home"
 
 [node name="PausePanel" type="PanelContainer" parent="."]
 visible = false
+custom_minimum_size = Vector2(392, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -120.0
-offset_right = 180.0
-offset_bottom = 120.0
+offset_left = -196.0
+offset_right = 196.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_white")
 
 [node name="Margin" type="MarginContainer" parent="PausePanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
 
 [node name="VBox" type="VBoxContainer" parent="PausePanel/Margin"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
+
+[node name="PauseEmblem" type="PanelContainer" parent="PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_emblem_bg")
+
+[node name="Center" type="CenterContainer" parent="PausePanel/Margin/VBox/PauseEmblem"]
+layout_mode = 2
+
+[node name="Icon" type="Control" parent="PausePanel/Margin/VBox/PauseEmblem/Center"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+script = ExtResource("4_icon")
+icon_name = "pause"
+icon_color = Color(1, 0.42, 0.21, 1)
 
 [node name="Title" type="Label" parent="PausePanel/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
 theme_override_font_sizes/font_size = 26
 text = "PAUSED"
 
-[node name="ResumeBtn" type="Button" parent="PausePanel/Margin/VBox"]
+[node name="TrackBox" type="PanelContainer" parent="PausePanel/Margin/VBox"]
 layout_mode = 2
-text = "Resume"
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_stats")
 
-[node name="RestartPauseBtn" type="Button" parent="PausePanel/Margin/VBox"]
+[node name="PauseTrackLabel" type="Label" parent="PausePanel/Margin/VBox/TrackBox"]
 layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.24, 0.34, 0.52, 1)
+theme_override_font_sizes/font_size = 12
+text = "1/4: Tropical Waterfall Adventure"
+
+[node name="ResumeBtn" type="Button" parent="PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "RESUME"
+
+[node name="SfxToggleBtn" type="Button" parent="PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Sound Effects: ON"
+
+[node name="TouchToggleBtn" type="Button" parent="PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Touch Controls: ON"
+
+[node name="BottomRow" type="HBoxContainer" parent="PausePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RestartPauseBtn" type="Button" parent="PausePanel/Margin/VBox/BottomRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
 text = "Restart Track"
 
-[node name="HomePauseBtn" type="Button" parent="PausePanel/Margin/VBox"]
+[node name="HomePauseBtn" type="Button" parent="PausePanel/Margin/VBox/BottomRow"]
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
 text = "Main Menu"
 
-[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/Track1Btn" to="." method="_on_track_1_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/Track2Btn" to="." method="_on_track_2_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/RestartBtn" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/TrackButtons/PauseBtn" to="." method="_on_pause_pressed"]
-[connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/HomeBtn" to="." method="_on_home_pressed"]
-[connection signal="pressed" from="PausePanel/Margin/VBox/ResumeBtn" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="PausePanel/Margin/VBox/RestartPauseBtn" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="PausePanel/Margin/VBox/RestartPauseBtn" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="PausePanel/Margin/VBox/HomePauseBtn" to="." method="_on_home_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/PenguinBtn" to="." method="_on_char_penguin_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/PigBtn" to="." method="_on_char_pig_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/FrogBtn" to="." method="_on_char_frog_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/CharacterButtons/CatBtn" to="." method="_on_char_cat_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/WoodenBtn" to="." method="_on_raft_wooden_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/FlamingoBtn" to="." method="_on_raft_flamingo_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/SharkBtn" to="." method="_on_raft_shark_pressed"]
-[connection signal="pressed" from="MarginContainer/TopRight/RaftButtons/TubeBtn" to="." method="_on_raft_tube_pressed"]
+[node name="TuningPanel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(364, 0)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.44
+anchor_right = 1.0
+anchor_bottom = 0.44
+offset_left = -380.0
+offset_top = -215.0
+offset_right = -16.0
+offset_bottom = 215.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_white")
+
+[node name="Margin" type="MarginContainer" parent="TuningPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="VBox" type="VBoxContainer" parent="TuningPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="Control" parent="TuningPanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("4_icon")
+icon_name = "tune"
+icon_color = Color(0.608, 0.427, 1, 1)
+
+[node name="Title" type="Label" parent="TuningPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 16
+text = "PHYSICS TUNING"
+
+[node name="LiveBadge" type="Label" parent="TuningPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.24, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_purple")
+text = "LIVE"
+
+[node name="ThrustCard" type="PanelContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="TuningPanel/Margin/VBox/ThrustCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="TuningPanel/Margin/VBox/ThrustCard/VBox"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="TuningPanel/Margin/VBox/ThrustCard/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Thrust"
+
+[node name="Val" type="Label" parent="TuningPanel/Margin/VBox/ThrustCard/VBox/Top"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.07, 0.42, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "420"
+
+[node name="ThrustRow" type="HBoxContainer" parent="TuningPanel/Margin/VBox/ThrustCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinLbl" type="Label" parent="TuningPanel/Margin/VBox/ThrustCard/VBox/ThrustRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "150"
+
+[node name="Slider" type="HSlider" parent="TuningPanel/Margin/VBox/ThrustCard/VBox/ThrustRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 150.0
+max_value = 900.0
+step = 10.0
+value = 420.0
+
+[node name="MaxLbl" type="Label" parent="TuningPanel/Margin/VBox/ThrustCard/VBox/ThrustRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "900"
+
+[node name="SteerCard" type="PanelContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="TuningPanel/Margin/VBox/SteerCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="TuningPanel/Margin/VBox/SteerCard/VBox"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="TuningPanel/Margin/VBox/SteerCard/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Steer Torque"
+
+[node name="Val" type="Label" parent="TuningPanel/Margin/VBox/SteerCard/VBox/Top"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.07, 0.42, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "280"
+
+[node name="SteerRow" type="HBoxContainer" parent="TuningPanel/Margin/VBox/SteerCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinLbl" type="Label" parent="TuningPanel/Margin/VBox/SteerCard/VBox/SteerRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "80"
+
+[node name="Slider" type="HSlider" parent="TuningPanel/Margin/VBox/SteerCard/VBox/SteerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 80.0
+max_value = 700.0
+step = 10.0
+value = 280.0
+
+[node name="MaxLbl" type="Label" parent="TuningPanel/Margin/VBox/SteerCard/VBox/SteerRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "700"
+
+[node name="LinDampCard" type="PanelContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="TuningPanel/Margin/VBox/LinDampCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="TuningPanel/Margin/VBox/LinDampCard/VBox"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="TuningPanel/Margin/VBox/LinDampCard/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Linear Damp"
+
+[node name="Val" type="Label" parent="TuningPanel/Margin/VBox/LinDampCard/VBox/Top"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.07, 0.42, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "1.35"
+
+[node name="LinDampRow" type="HBoxContainer" parent="TuningPanel/Margin/VBox/LinDampCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinLbl" type="Label" parent="TuningPanel/Margin/VBox/LinDampCard/VBox/LinDampRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "0.2"
+
+[node name="Slider" type="HSlider" parent="TuningPanel/Margin/VBox/LinDampCard/VBox/LinDampRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 4.0
+step = 0.05
+value = 1.35
+
+[node name="MaxLbl" type="Label" parent="TuningPanel/Margin/VBox/LinDampCard/VBox/LinDampRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "4.0"
+
+[node name="AngDampCard" type="PanelContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="TuningPanel/Margin/VBox/AngDampCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="TuningPanel/Margin/VBox/AngDampCard/VBox"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="TuningPanel/Margin/VBox/AngDampCard/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Angular Damp"
+
+[node name="Val" type="Label" parent="TuningPanel/Margin/VBox/AngDampCard/VBox/Top"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.07, 0.42, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "2.4"
+
+[node name="AngDampRow" type="HBoxContainer" parent="TuningPanel/Margin/VBox/AngDampCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinLbl" type="Label" parent="TuningPanel/Margin/VBox/AngDampCard/VBox/AngDampRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "0.2"
+
+[node name="Slider" type="HSlider" parent="TuningPanel/Margin/VBox/AngDampCard/VBox/AngDampRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 6.0
+step = 0.1
+value = 2.4
+
+[node name="MaxLbl" type="Label" parent="TuningPanel/Margin/VBox/AngDampCard/VBox/AngDampRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "6.0"
+
+[node name="MaxSpdCard" type="PanelContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_stat_card")
+
+[node name="VBox" type="VBoxContainer" parent="TuningPanel/Margin/VBox/MaxSpdCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "Max Speed"
+
+[node name="Val" type="Label" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox/Top"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.07, 0.42, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_blue")
+text = "14.0"
+
+[node name="MaxSpdRow" type="HBoxContainer" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinLbl" type="Label" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox/MaxSpdRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "5.0"
+
+[node name="Slider" type="HSlider" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox/MaxSpdRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 5.0
+max_value = 25.0
+step = 0.5
+value = 14.0
+
+[node name="MaxLbl" type="Label" parent="TuningPanel/Margin/VBox/MaxSpdCard/VBox/MaxSpdRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.45, 0.53, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "25.0"
+
+[node name="TuneButtons" type="HBoxContainer" parent="TuningPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="ResetBtn" type="Button" parent="TuningPanel/Margin/VBox/TuneButtons"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "RESET DEFAULTS"
+
+[node name="CloseBtn" type="Button" parent="TuningPanel/Margin/VBox/TuneButtons"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "CLOSE"
+
+[connection signal="pressed" from="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons/Track1Btn" to="." method="_on_prev_track_pressed"]
+[connection signal="pressed" from="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons/Track2Btn" to="." method="_on_next_track_hud_pressed"]
+[connection signal="pressed" from="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons/RestartBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons/TuneBtn" to="." method="_on_tune_pressed"]
+[connection signal="pressed" from="MarginContainer/HudVBox/TopBar/TopRightCard/TopRight/TrackButtons/PauseBtn" to="." method="_on_pause_pressed"]
+[connection signal="value_changed" from="TuningPanel/Margin/VBox/ThrustCard/VBox/ThrustRow/Slider" to="." method="_on_thrust_changed"]
+[connection signal="value_changed" from="TuningPanel/Margin/VBox/SteerCard/VBox/SteerRow/Slider" to="." method="_on_steer_changed"]
+[connection signal="value_changed" from="TuningPanel/Margin/VBox/LinDampCard/VBox/LinDampRow/Slider" to="." method="_on_lin_damp_changed"]
+[connection signal="value_changed" from="TuningPanel/Margin/VBox/AngDampCard/VBox/AngDampRow/Slider" to="." method="_on_ang_damp_changed"]
+[connection signal="value_changed" from="TuningPanel/Margin/VBox/MaxSpdCard/VBox/MaxSpdRow/Slider" to="." method="_on_max_spd_changed"]
 [connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/RespawnBtn" to="." method="_on_respawn_pressed"]
 [connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/RetryBtn" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/NextTrackBtn" to="." method="_on_next_track_pressed"]
+[connection signal="pressed" from="ResultPanel/Margin/VBox/Buttons/HomeBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/ResumeBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/SfxToggleBtn" to="." method="_on_pause_sfx_toggled"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/TouchToggleBtn" to="." method="_on_pause_touch_toggled"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/BottomRow/RestartPauseBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/BottomRow/RestartPauseBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PausePanel/Margin/VBox/BottomRow/HomePauseBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="TuningPanel/Margin/VBox/TuneButtons/ResetBtn" to="." method="_on_tune_reset_pressed"]
+[connection signal="pressed" from="TuningPanel/Margin/VBox/TuneButtons/CloseBtn" to="." method="_on_tune_pressed"]

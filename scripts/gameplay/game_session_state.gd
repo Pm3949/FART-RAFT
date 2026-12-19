@@ -23,10 +23,14 @@ static var difficulty_id: String = "normal" # "easy", "normal", "hard"
 static var graphics_quality: String = "medium" # "low", "medium", "high"
 static var selected_hat_id: String = "none"
 static var selected_glasses_id: String = "none"
-static var unlocked_cosmetics: Array[String] = ["none"]
+static var unlocked_cosmetics: Array[String] = ["none", "wooden", "toxic_green"]
 
 static var total_coins: int = 0
 static var total_xp: int = 0
+static var matches_won: int = 0
+static var highest_unlocked_track: int = 1
+static var last_run_new_record: bool = false
+static var last_run_xp_earned: int = 0
 ## track_id (String) -> best finish time in seconds (float)
 static var best_times: Dictionary = {}
 
@@ -65,11 +69,40 @@ static func get_difficulty_hazard_multiplier() -> float:
 		_: return 1.0
 
 
-static func unlock_or_equip_cosmetic(item_id: String, cost: int, is_hat: bool) -> bool:
+static func get_bot_reaction_interval() -> float:
+	match difficulty_id:
+		"easy": return 0.35
+		"hard": return 0.04
+		_: return 0.14
+
+
+static func get_xp_level() -> int:
+	return 1 + (total_xp / 200)
+
+
+static func is_track_unlocked(track_idx: int) -> bool:
+	return track_idx < highest_unlocked_track
+
+
+static func unlock_next_track(finished_idx: int) -> void:
+	highest_unlocked_track = maxi(highest_unlocked_track, finished_idx + 2)
+	save_data()
+
+
+static func unlock_or_equip_shop_item(category: String, item_id: String, _cost: int = 0) -> bool:
 	if not unlocked_cosmetics.has(item_id):
-		if total_coins < cost:
-			return false
-		total_coins -= cost
+		unlocked_cosmetics.append(item_id)
+	match category:
+		"hat": selected_hat_id = item_id
+		"glasses": selected_glasses_id = item_id
+		"raft": selected_raft_id = item_id
+		"fart_color": selected_fart_color_id = item_id
+	save_data()
+	return true
+
+
+static func unlock_or_equip_cosmetic(item_id: String, _cost: int, is_hat: bool) -> bool:
+	if not unlocked_cosmetics.has(item_id):
 		unlocked_cosmetics.append(item_id)
 	if is_hat:
 		selected_hat_id = item_id
@@ -79,11 +112,12 @@ static func unlock_or_equip_cosmetic(item_id: String, cost: int, is_hat: bool) -
 	return true
 
 
-## Adds coins + XP for a finished match, saves, and returns the XP earned.
-static func award_match_rewards(coins: int, won: bool) -> int:
-	total_coins += maxi(coins, 0)
-	var earned_xp: int = 50 + coins * 10 + (100 if won else 0)
+## Adds XP for a finished match, saves, and returns the XP earned.
+static func award_match_rewards(_coins: int, won: bool) -> int:
+	var earned_xp: int = 50 + (100 if won else 0)
 	total_xp += earned_xp
+	if won:
+		matches_won += 1
 	save_data()
 	return earned_xp
 
@@ -118,12 +152,19 @@ static func save_data() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("profile", "total_coins", total_coins)
 	cfg.set_value("profile", "total_xp", total_xp)
+	cfg.set_value("profile", "matches_won", matches_won)
+	cfg.set_value("profile", "highest_unlocked_track", highest_unlocked_track)
 	cfg.set_value("profile", "best_times", best_times)
+	cfg.set_value("profile", "unlocked_cosmetics", unlocked_cosmetics)
 	cfg.set_value("selection", "character", selected_character_id)
 	cfg.set_value("selection", "raft", selected_raft_id)
 	cfg.set_value("selection", "fart_color", selected_fart_color_id)
 	cfg.set_value("selection", "track_index", selected_track_index)
 	cfg.set_value("selection", "mode", selected_mode_id)
+	cfg.set_value("selection", "difficulty", difficulty_id)
+	cfg.set_value("selection", "hat", selected_hat_id)
+	cfg.set_value("selection", "glasses", selected_glasses_id)
+	cfg.set_value("settings", "graphics_quality", graphics_quality)
 	cfg.set_value("settings", "sfx_enabled", sfx_enabled)
 	cfg.set_value("settings", "show_mobile_controls", show_mobile_controls)
 	cfg.set_value("settings", "auto_follow_camera", auto_follow_camera)
@@ -139,8 +180,15 @@ static func load_data() -> void:
 
 	total_coins = maxi(int(cfg.get_value("profile", "total_coins", 0)), 0)
 	total_xp = maxi(int(cfg.get_value("profile", "total_xp", 0)), 0)
+	matches_won = maxi(int(cfg.get_value("profile", "matches_won", 0)), 0)
+	highest_unlocked_track = maxi(int(cfg.get_value("profile", "highest_unlocked_track", 1)), 1)
 	var saved_times: Variant = cfg.get_value("profile", "best_times", {})
 	best_times = saved_times if saved_times is Dictionary else {}
+	var saved_cos: Variant = cfg.get_value("profile", "unlocked_cosmetics", ["none", "wooden", "toxic_green"])
+	if saved_cos is Array:
+		unlocked_cosmetics.clear()
+		for item: Variant in saved_cos:
+			unlocked_cosmetics.append(str(item))
 
 	selected_character_id = str(cfg.get_value("selection", "character", selected_character_id))
 	selected_raft_id = str(cfg.get_value("selection", "raft", selected_raft_id))
@@ -148,7 +196,15 @@ static func load_data() -> void:
 	selected_fart_color_id = color_id if FART_COLOR_PRESETS.has(color_id) else DEFAULT_FART_COLOR_ID
 	selected_track_index = maxi(int(cfg.get_value("selection", "track_index", 0)), 0)
 	selected_mode_id = str(cfg.get_value("selection", "mode", selected_mode_id))
+	var diff: String = str(cfg.get_value("selection", "difficulty", difficulty_id))
+	difficulty_id = diff if ["easy", "normal", "hard"].has(diff) else "normal"
+	var saved_hat: String = str(cfg.get_value("selection", "hat", "none"))
+	selected_hat_id = saved_hat if unlocked_cosmetics.has(saved_hat) else "none"
+	var saved_glasses: String = str(cfg.get_value("selection", "glasses", "none"))
+	selected_glasses_id = saved_glasses if unlocked_cosmetics.has(saved_glasses) else "none"
 
+	var gfx: String = str(cfg.get_value("settings", "graphics_quality", graphics_quality))
+	graphics_quality = gfx if ["low", "medium", "high"].has(gfx) else "medium"
 	sfx_enabled = bool(cfg.get_value("settings", "sfx_enabled", true))
 	show_mobile_controls = bool(cfg.get_value("settings", "show_mobile_controls", true))
 	auto_follow_camera = bool(cfg.get_value("settings", "auto_follow_camera", true))

@@ -37,10 +37,18 @@ func _ready() -> void:
 		_sync_shader_params()
 
 
-func _process(delta: float) -> void:
+## Wave time advances in FIXED physics steps, so the buoyancy the physics sees is the same on
+## every device and frame rate (and identical on host and clients in online play).
+func _physics_process(delta: float) -> void:
 	wave_time += delta
+
+
+## The picture is drawn between two physics steps, so add the in-between fraction. This keeps
+## the visible waves exactly in sync with the water the raft floats on.
+func _process(_delta: float) -> void:
 	if _ocean_material:
-		_ocean_material.set_shader_parameter("u_time", wave_time)
+		var visual_time: float = wave_time + Engine.get_physics_interpolation_fraction() / float(Engine.physics_ticks_per_second)
+		_ocean_material.set_shader_parameter("u_time", visual_time)
 	_update_ocean_mesh_follow()
 
 

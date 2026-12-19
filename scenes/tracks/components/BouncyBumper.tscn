@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bcb1d4s3pdh70"]
+
+[ext_resource type="Script" uid="uid://dcqcv2mp4v6x4" path="res://scripts/gameplay/bouncy_bumper.gd" id="1_bumper"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trigger"]
+height = 3.2
+radius = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bumper"]
+albedo_color = Color(1, 0.68, 0.08, 1)
+metallic = 0.15
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.98, 0.52, 0.04, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bumper"]
+material = SubResource("StandardMaterial3D_bumper")
+top_radius = 1.05
+bottom_radius = 1.15
+height = 3.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+albedo_color = Color(1, 0.97, 0.92, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.92, 0.72, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ring"]
+material = SubResource("StandardMaterial3D_ring")
+top_radius = 1.18
+bottom_radius = 1.18
+height = 0.45
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
+height = 3.2
+radius = 1.05
+
+[node name="BouncyBumper" type="Area3D" unique_id=837060884]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_bumper")
+
+[node name="TriggerShape" type="CollisionShape3D" parent="." unique_id=627719100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_trigger")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=573103613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("CylinderMesh_bumper")
+
+[node name="GlowRing" type="MeshInstance3D" parent="." unique_id=1942857101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("CylinderMesh_ring")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=5977682]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=144429121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_body")

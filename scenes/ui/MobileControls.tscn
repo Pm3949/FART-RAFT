@@ -1,75 +1,180 @@
-[gd_scene load_steps=9 format=3 uid="uid://mobile_controls_ui"]
+[gd_scene format=3 uid="uid://f4qg0vqyrob3"]
 
-[ext_resource type="Script" path="res://scripts/ui/mobile_controls.gd" id="1_mobile_script"]
+[ext_resource type="Script" uid="uid://di5gpicpaf4vh" path="res://scripts/ui/mobile_controls.gd" id="1_mobile_script"]
+[ext_resource type="Script" path="res://scripts/ui/party_icon.gd" id="2_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_glow"]
+bg_color = Color(0.098, 0.71, 0.996, 0.14)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.098, 0.71, 0.996, 0.38)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.098, 0.71, 0.996, 0.32)
+shadow_size = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_base"]
-bg_color = Color(0.08, 0.2, 0.32, 0.42)
+bg_color = Color(1, 1, 1, 0.28)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.7, 0.94, 1, 0.65)
-corner_radius_top_left = 80
-corner_radius_top_right = 80
-corner_radius_bottom_right = 80
-corner_radius_bottom_left = 80
+border_color = Color(1, 1, 1, 0.78)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.09, 0.14, 0.24, 0.16)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_knob"]
-bg_color = Color(0.32, 0.92, 0.98, 0.85)
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_right = 32
-corner_radius_bottom_left = 32
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.098, 0.71, 0.996, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.098, 0.71, 0.996, 0.35)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fart_btn"]
-bg_color = Color(0.32, 0.82, 0.24, 0.88)
+bg_color = Color(0.05, 0.54, 0.76, 0.58)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.88, 1, 0.68, 0.95)
-corner_radius_top_left = 56
-corner_radius_top_right = 56
-corner_radius_bottom_right = 56
-corner_radius_bottom_left = 56
+border_width_bottom = 5
+border_color = Color(0.55, 0.96, 1, 0.92)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0, 0.78, 1, 0.34)
+shadow_size = 16
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fart_pressed"]
-bg_color = Color(0.22, 0.64, 0.16, 0.95)
+bg_color = Color(0.12, 0.76, 0.96, 0.88)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(1, 1, 0.75, 1)
-corner_radius_top_left = 56
-corner_radius_top_right = 56
-corner_radius_bottom_right = 56
-corner_radius_bottom_left = 56
+border_color = Color(1, 1, 1, 0.98)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boost_btn"]
-bg_color = Color(0.98, 0.68, 0.14, 0.88)
+bg_color = Color(0.06, 0.44, 0.68, 0.58)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 0.95, 0.65, 0.95)
-corner_radius_top_left = 40
-corner_radius_top_right = 40
-corner_radius_bottom_right = 40
-corner_radius_bottom_left = 40
+border_width_bottom = 5
+border_color = Color(1, 0.84, 0.36, 0.92)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(1, 0.82, 0.4, 0.28)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boost_pressed"]
+bg_color = Color(1, 0.68, 0.2, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.95)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jump_btn"]
-bg_color = Color(0.18, 0.66, 0.96, 0.88)
+bg_color = Color(0.05, 0.46, 0.70, 0.56)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.75, 0.94, 1, 0.95)
-corner_radius_top_left = 36
-corner_radius_top_right = 36
-corner_radius_bottom_right = 36
-corner_radius_bottom_left = 36
+border_width_bottom = 5
+border_color = Color(0.42, 0.92, 1, 0.90)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0, 0.72, 0.96, 0.26)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
 
-[node name="MobileControls" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jump_pressed"]
+bg_color = Color(0.08, 0.72, 0.94, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.95)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slap_btn"]
+bg_color = Color(0.06, 0.44, 0.68, 0.56)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(1, 0.46, 0.58, 0.92)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(1, 0.3, 0.44, 0.26)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slap_pressed"]
+bg_color = Color(0.92, 0.22, 0.35, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.95)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_role_pill"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.05, 0.24, 0.44, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.24, 0.88, 1, 0.95)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+shadow_color = Color(0.09, 0.14, 0.24, 0.14)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[node name="MobileControls" type="Control" unique_id=1065049282]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,19 +184,35 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_mobile_script")
 
-[node name="JoystickArea" type="Control" parent="."]
+[node name="JoystickArea" type="Control" parent="." unique_id=2006944322]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 28.0
-offset_top = -210.0
-offset_right = 210.0
-offset_bottom = -28.0
+offset_left = 24.0
+offset_top = -196.0
+offset_right = 196.0
+offset_bottom = -24.0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="JoystickBase" type="Panel" parent="JoystickArea"]
+[node name="JoystickGlow" type="Panel" parent="JoystickArea"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -84.0
+offset_right = 84.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_glow")
+
+[node name="JoystickBase" type="Panel" parent="JoystickArea" unique_id=949563117]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -107,65 +228,225 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_joy_base")
 
-[node name="JoystickKnob" type="Panel" parent="JoystickArea/JoystickBase"]
+[node name="JoystickKnob" type="Panel" parent="JoystickArea/JoystickBase" unique_id=760994730]
 layout_mode = 0
-offset_left = 46.0
-offset_top = 46.0
-offset_right = 102.0
-offset_bottom = 102.0
+offset_left = 44.0
+offset_top = 44.0
+offset_right = 104.0
+offset_bottom = 104.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_joy_knob")
 
-[node name="ActionButtons" type="Control" parent="."]
+[node name="ActionButtons" type="Control" parent="." unique_id=172471302]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -280.0
-offset_top = -225.0
-offset_right = -24.0
-offset_bottom = -24.0
+offset_left = -336.0
+offset_top = -254.0
+offset_right = -18.0
+offset_bottom = -18.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="FartButton" type="Button" parent="ActionButtons"]
+[node name="FartButton" type="Button" parent="ActionButtons" unique_id=1649557025]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 74.0
-offset_right = 244.0
-offset_bottom = 186.0
+offset_left = 200.0
+offset_top = 112.0
+offset_right = 308.0
+offset_bottom = 220.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_fart_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fart_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fart_btn")
+text = ""
+
+[node name="Inner" type="VBoxContainer" parent="ActionButtons/FartButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="Icon" type="Control" parent="ActionButtons/FartButton/Inner"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon_name = "fart"
+icon_color = Color(1, 1, 1, 1)
+
+[node name="Lbl" type="Label" parent="ActionButtons/FartButton/Inner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
 text = "FART"
+horizontal_alignment = 1
 
-[node name="BoostButton" type="Button" parent="ActionButtons"]
+[node name="BoostButton" type="Button" parent="ActionButtons" unique_id=2115311903]
 layout_mode = 0
-offset_left = 34.0
-offset_top = 104.0
-offset_right = 116.0
-offset_bottom = 186.0
+offset_left = 104.0
+offset_top = 138.0
+offset_right = 186.0
+offset_bottom = 220.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_boost_btn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_boost_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_boost_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_boost_btn")
-text = "BOOST"
+text = ""
 
-[node name="JumpButton" type="Button" parent="ActionButtons"]
+[node name="Inner" type="VBoxContainer" parent="ActionButtons/BoostButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Icon" type="Control" parent="ActionButtons/BoostButton/Inner"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon_name = "boost"
+icon_color = Color(0.09, 0.137, 0.239, 1)
+
+[node name="Lbl" type="Label" parent="ActionButtons/BoostButton/Inner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "BOOST"
+horizontal_alignment = 1
+
+[node name="JumpButton" type="Button" parent="ActionButtons" unique_id=278462098]
 layout_mode = 0
-offset_left = 148.0
-offset_top = -12.0
-offset_right = 224.0
-offset_bottom = 64.0
+offset_left = 216.0
+offset_top = 20.0
+offset_right = 294.0
+offset_bottom = 98.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jump_btn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_jump_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jump_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_jump_btn")
+text = ""
+
+[node name="Inner" type="VBoxContainer" parent="ActionButtons/JumpButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Icon" type="Control" parent="ActionButtons/JumpButton/Inner"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon_name = "jump"
+icon_color = Color(1, 1, 1, 1)
+
+[node name="Lbl" type="Label" parent="ActionButtons/JumpButton/Inner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
 text = "JUMP"
+horizontal_alignment = 1
+
+[node name="SlapButton" type="Button" parent="ActionButtons" unique_id=625902966]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 52.0
+offset_right = 192.0
+offset_bottom = 122.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_slap_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_slap_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slap_btn")
+text = ""
+
+[node name="Inner" type="VBoxContainer" parent="ActionButtons/SlapButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Icon" type="Control" parent="ActionButtons/SlapButton/Inner"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon_name = "slap"
+icon_color = Color(1, 1, 1, 1)
+accent_color = Color(1, 0.82, 0.4, 1)
+
+[node name="Lbl" type="Label" parent="ActionButtons/SlapButton/Inner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "SLAP"
+horizontal_alignment = 1
+
+[node name="RolePill" type="PanelContainer" parent="ActionButtons"]
+layout_mode = 0
+offset_left = -22.0
+offset_top = 6.0
+offset_right = 136.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_role_pill")
+
+[node name="HBox" type="HBoxContainer" parent="ActionButtons/RolePill"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="RoleIcon" type="Control" parent="ActionButtons/RolePill/HBox"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon_name = "up"
+icon_color = Color(0.224, 0.851, 0.541, 1)
+
+[node name="RoleHintLabel" type="Label" parent="ActionButtons/RolePill/HBox" unique_id=26235605]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.09, 0.137, 0.239, 1)
+theme_override_font_sizes/font_size = 12
+text = "ACCELERATE"
+horizontal_alignment = 1
+vertical_alignment = 1

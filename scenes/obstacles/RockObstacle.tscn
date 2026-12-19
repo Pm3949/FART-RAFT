@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://rock_obstacle"]
+[gd_scene format=3 uid="uid://dcopwyqvutri8"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_rock"]
 radius = 1.65
@@ -9,15 +9,15 @@ roughness = 0.88
 
 [sub_resource type="SphereMesh" id="SphereMesh_rock"]
 material = SubResource("StandardMaterial3D_rock")
-radius = 1.75
+radius = 1.68
 height = 2.8
-radial_segments = 7
-rings = 3
+radial_segments = 8
+rings = 4
 
-[node name="RockObstacle" type="StaticBody3D"]
+[node name="RockObstacle" type="StaticBody3D" unique_id=279313959]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=723816759]
 shape = SubResource("SphereShape3D_rock")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1924179445]
 mesh = SubResource("SphereMesh_rock")
